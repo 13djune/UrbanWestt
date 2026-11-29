@@ -18,19 +18,20 @@
     <link
       rel="icon"
       type="image/png"
-      href="/assets/optimized/favicon-light.png"
+      href="./assets/optimized/favicon-light.png"
       media="(prefers-color-scheme: light)"
     />
     <link
       rel="icon"
       type="image/png"
-      href="/assets/optimized/favicon-dark.png"
+      href="./assets/optimized/favicon-dark.png"
       media="(prefers-color-scheme: dark)"
     />
     <script>
       (function () {
-        var lightHref = '/assets/optimized/favicon-light.png';
-        var darkHref = '/assets/optimized/favicon-dark.png';
+        if (!window.matchMedia) return;
+        var lightHref = './assets/optimized/favicon-light.png';
+        var darkHref = './assets/optimized/favicon-dark.png';
         var mq = window.matchMedia('(prefers-color-scheme: dark)');
         function syncFavicon(isDark) {
           var icon = document.getElementById('adaptive-favicon');

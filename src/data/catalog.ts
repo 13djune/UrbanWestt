@@ -1,33 +1,25 @@
 import { Product, ProductCategory } from '../types';
 
 export const BRAND_ASSETS = {
-  logoWhite: '/assets/optimized/logo-white.webp',
-  logoBlack: '/assets/optimized/logo-black.webp',
-  logoPoster: '/assets/aistudio/logo-dina4-_2__6344f0c8.png',
-  caballoRed: '/assets/aistudio/caballo_ROJO_fc279d01.png',
-  caballoPixel: '/assets/aistudio/Pi_xel_fb5dfbb3.png',
-  caballoBlack: '/assets/aistudio/caballo_6325c585.jpg',
-  herradura: '/assets/aistudio/herradura_2e721bbf.jpg',
-  vallas: '/assets/optimized/vallas.webp',
-  rejas: '/assets/aistudio/rejas_bacf43c8.jpg',
-  chincheta: '/assets/aistudio/Chincheta_67015c79.png',
-  specialTag: '/assets/aistudio/SPECIAL__47e26953.jpeg',
+  logoWhite: './assets/optimized/logo-white.webp',
+  logoBlack: './assets/optimized/logo-black.webp',
+  vallas: './assets/optimized/vallas.webp',
 } as const;
 
 export const PRODUCT_IMAGES = {
-  pufferFront: '/assets/optimized/puffer2_0f4eea39.webp',
-  pufferBack: '/assets/optimized/puffer_271da4b8.webp',
-  bomberPeriodico: '/assets/optimized/chaqueta_Periodico_c025d487.webp',
-  pantalonPeriodico: '/assets/optimized/pantalones_periodico_ce851c48.webp',
-  arkHoodieFront: '/assets/optimized/ark2_203554e3.webp',
-  arkHoodieSide: '/assets/optimized/ark3_e20f0652.webp',
-  arkPantsFront: '/assets/optimized/ark1_ca462932.webp',
-  chandalArkTop: '/assets/optimized/chandal-Ark_0601b604.webp',
-  chandalArkPants: '/assets/optimized/chandal-Ark2_b7bcf37c.webp',
-  mochilaCruzFront: '/assets/optimized/mochila1_72fedf49.webp',
-  mochilaCruzBase: '/assets/optimized/mochila2_a8646c52.webp',
-  mochilaCruzBack: '/assets/optimized/mochila3_456f031d.webp',
-  mochilaDenim: '/assets/optimized/mochila4_4be04b0d.webp',
+  pufferFront: './assets/optimized/puffer2_0f4eea39.webp',
+  pufferBack: './assets/optimized/puffer_271da4b8.webp',
+  bomberPeriodico: './assets/optimized/chaqueta_Periodico_c025d487.webp',
+  pantalonPeriodico: './assets/optimized/pantalones_periodico_ce851c48.webp',
+  arkHoodieFront: './assets/optimized/ark2_203554e3.webp',
+  arkHoodieSide: './assets/optimized/ark3_e20f0652.webp',
+  arkPantsFront: './assets/optimized/ark1_ca462932.webp',
+  chandalArkTop: './assets/optimized/chandal-Ark_0601b604.webp',
+  chandalArkPants: './assets/optimized/chandal-Ark2_b7bcf37c.webp',
+  mochilaCruzFront: './assets/optimized/mochila1_72fedf49.webp',
+  mochilaCruzBase: './assets/optimized/mochila2_a8646c52.webp',
+  mochilaCruzBack: './assets/optimized/mochila3_456f031d.webp',
+  mochilaDenim: './assets/optimized/mochila4_4be04b0d.webp',
 } as const;
 
 export const CATALOG_CATEGORIES: ('Todo' | ProductCategory)[] = [
