@@ -362,7 +362,7 @@ export function CartDrawer({
                   value={checkout.name}
                   onChange={(e) => setCheckout({ ...checkout, name: e.target.value })}
                   placeholder="Nombre y apellidos"
-                  className="w-full h-11 px-3 bg-black text-white border border-white/60 text-xs font-sans placeholder:text-neutral-500 focus:border-[#E60000]"
+                  className="w-full h-11 px-3 bg-black text-white border border-white/60 text-xs font-mono placeholder:text-neutral-500 focus:border-[#E60000]"
                 />
               </div>
 
@@ -402,7 +402,7 @@ export function CartDrawer({
                     setCheckout({ ...checkout, address: e.target.value })
                   }
                   placeholder="Calle, número, piso, código postal y ciudad"
-                  className="w-full p-3 bg-black text-white border border-white/60 text-xs font-sans placeholder:text-neutral-500 focus:border-[#E60000] resize-none"
+                  className="w-full p-3 bg-black text-white border border-white/60 text-xs font-mono placeholder:text-neutral-500 focus:border-[#E60000] resize-none"
                 />
               </div>
 
@@ -420,7 +420,7 @@ export function CartDrawer({
                   value={checkout.notes}
                   onChange={(e) => setCheckout({ ...checkout, notes: e.target.value })}
                   placeholder="Horario de entrega o comentario adicional"
-                  className="w-full p-3 bg-black text-white border border-white/60 text-xs font-sans placeholder:text-neutral-500 focus:border-[#E60000] resize-none"
+                  className="w-full p-3 bg-black text-white border border-white/60 text-xs font-mono placeholder:text-neutral-500 focus:border-[#E60000] resize-none"
                 />
               </div>
 

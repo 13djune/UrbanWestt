@@ -4,6 +4,7 @@ export const BRAND_ASSETS = {
   logoWhite: './assets/optimized/logo-white.webp',
   logoBlack: './assets/optimized/logo-black.webp',
   vallas: './assets/optimized/vallas.webp',
+  heroModelBw: './assets/optimized/hero-model-bw.webp',
 } as const;
 
 export const PRODUCT_IMAGES = {

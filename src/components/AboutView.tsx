@@ -1,0 +1,1134 @@
+import { useState } from 'react';
+import { motion } from 'motion/react';
+import albusFullBodyImg from '../assets/images/albus_fullbody_bw_1795990375154.jpg';
+import albusPortraitClipImg from '../assets/images/albus_portrait_clip_1795990377054.jpg';
+import {
+  AlbusSignatureSvg,
+  BrushMarkX,
+  HandDrawnCheckSvg,
+  PaperclipSvg,
+  StitchRuleDivider,
+} from './AtelierSketches';
+import { BrutalistReveal } from './BrutalistReveal';
+import { EditorialImage } from './EditorialImage';
+import { MaterialSymbol } from './MaterialSymbol';
+import { SectionDivider } from './SectionDivider';
+
+interface SkillBarItem {
+  name: string;
+  level: number;
+}
+
+const MANUAL_SKILLS: SkillBarItem[] = [
+  { name: 'Patronaje y corte', level: 90 },
+  { name: 'Confección y máquina', level: 95 },
+  { name: 'Intervención y desgastado', level: 95 },
+  { name: 'Bordado manual', level: 85 },
+  { name: 'Pintura textil y patchwork', level: 90 },
+];
+
+const SOFTWARE_SKILLS: SkillBarItem[] = [
+  { name: 'Adobe Photoshop', level: 90 },
+  { name: 'Adobe Illustrator', level: 85 },
+  { name: 'CLO 3D / Patronaje digital', level: 80 },
+  { name: 'After Effects / Edición', level: 75 },
+  { name: 'Blender', level: 70 },
+];
+
+const SOFT_SKILLS = [
+  {
+    title: 'Atención y asesoramiento',
+    detail:
+      'Trato directo en tienda, escucha activa y acompañamiento personalizado en cada encargo.',
+  },
+  {
+    title: 'Precisión y rigor técnico',
+    detail:
+      'Control meticuloso de costuras vistas, medidas, volúmenes y acabados de cada prenda.',
+  },
+  {
+    title: 'Dirección creativa y autonomía',
+    detail:
+      'Gestión completa desde el concepto y patronaje base hasta la entrega de piezas 1 of 1.',
+  },
+  {
+    title: 'Resolución y adaptabilidad',
+    detail:
+      'Capacidad para traducir referencias complejas en patrones viables y soluciones de taller.',
+  },
+];
+
+const EDUCATION_ITEMS = [
+  {
+    id: 'velez-per',
+    period: 'ene. 2023 - nov. 2026',
+    level: 'Especialización',
+    institution: 'Vélez Per',
+    degree: 'Título privado en Alta Costura',
+  },
+  {
+    id: 'campusfp',
+    period: 'sept. 2021 - jun. 2023',
+    level: 'Grado Superior',
+    institution: 'CampusFP',
+    degree: 'Ciclo Formativo de Grado Superior en Patronaje y Moda',
+  },
+  {
+    id: 'ortega-gasset',
+    period: 'sept. 2019 - jun. 2021',
+    level: 'Bachillerato',
+    institution: 'Colegio Ortega y Gasset',
+    degree: 'Bachillerato de Artes (Fine / Studio Arts)',
+  },
+];
+
+const EXPERIENCE_ITEMS = [
+  {
+    id: 'pertinez',
+    period: 'Actualidad',
+    location: 'Centro de Madrid',
+    company: 'Pertiñez',
+    role: 'Asesoramiento textil y atención en tienda',
+  },
+  {
+    id: 'urban-westt',
+    period: '2022 - Actualidad',
+    location: 'Proyecto propio',
+    company: 'URBAN_WESTT',
+    role: 'Fundadora, patronista y diseñadora (Albus Westt)',
+  },
+];
+
+type PaintToolId = 'pencil' | 'scissors' | 'needle' | 'ruler' | 'bucket';
+
+const PAINT_TOOLS: { id: PaintToolId; label: string; note: string }[] = [
+  { id: 'pencil', label: 'Lápiz de patrón', note: 'HERRAMIENTA: TRAZO DE PATRONAJE BASE' },
+  { id: 'scissors', label: 'Tijeras de sastre', note: 'HERRAMIENTA: CORTE EN DENIM Y FELPA 500 GSM' },
+  { id: 'needle', label: 'Aguja e hilo', note: 'HERRAMIENTA: PESPUNTE VISTO Y BORDADO MANUAL' },
+  { id: 'ruler', label: 'Regla escuadra', note: 'HERRAMIENTA: ESCALADO DE TALLAS Y MEDIDAS' },
+  { id: 'bucket', label: 'Bote de pintura', note: 'HERRAMIENTA: PINTURA TEXTIL Y TINTADO CRUDO' },
+];
+
+const PAINT_PALETTE = [
+  { hex: '#000000', label: 'Negro tinta' },
+  { hex: '#FFFFFF', label: 'Blanco patrón' },
+  { hex: '#E60000', label: 'Rojo hilo taller' },
+  { hex: '#262626', label: 'Grafito oscuro' },
+  { hex: '#525252', label: 'Gris técnico' },
+  { hex: '#A3A3A3', label: 'Acero aguja' },
+  { hex: '#E5E5E5', label: 'Papel archivo' },
+];
+
+function PaintToolIcon({ id }: { id: PaintToolId }) {
+  switch (id) {
+    case 'pencil':
+      return (
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="w-4 h-4">
+          <path d="M13.5 3.5L16.5 6.5L6.5 16.5L3 17L3.5 13.5L13.5 3.5Z" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+      );
+    case 'scissors':
+      return (
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="w-4 h-4">
+          <circle cx="5.5" cy="6" r="2.2" stroke="currentColor" strokeWidth="1.4" />
+          <circle cx="5.5" cy="14" r="2.2" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M7.5 7.2L17 14M7.5 12.8L17 6" stroke="currentColor" strokeWidth="1.4" />
+        </svg>
+      );
+    case 'needle':
+      return (
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="w-4 h-4">
+          <path d="M4 16L15.5 4.5" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="14.5" cy="5.5" r="1.2" fill="#E60000" />
+          <path d="M14.5 5.5C17 8 15 13 18 15.5" stroke="#E60000" strokeWidth="1.2" />
+        </svg>
+      );
+    case 'ruler':
+      return (
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="w-4 h-4">
+          <rect x="3" y="6" width="14" height="8" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M6.5 6V9.5M10 6V10.5M13.5 6V9.5" stroke="currentColor" strokeWidth="1.2" />
+        </svg>
+      );
+    case 'bucket':
+      return (
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="w-4 h-4">
+          <path d="M4 10.5L10.5 4L16 9.5L9.5 16L4 10.5Z" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M15.5 13C15.5 14.5 16.5 16 17 16C17.5 16 18.5 14.5 18.5 13C18.5 12 17 10.5 17 10.5C17 10.5 15.5 12 15.5 13Z" fill="#E60000" />
+        </svg>
+      );
+  }
+}
+
+function downloadWorkshopDossier() {
+  const dossierText = [
+    'URBAN_WESTT — EXPEDIENTE TÉCNICO Y DOSSIER DE TALLER (FILE NO. UW-2026)',
+    '======================================================================',
+    'Alba Romero Moral / ALBUS WESTT',
+    'Patronaje y Moda / Alta Costura / Intervención Textil',
+    'Madrid, España',
+    '',
+    'CONTACTO Y REDES',
+    '----------------------------------------------------------------------',
+    'Email:     urbanwesttcomunity@gmail.com',
+    'Instagram: https://www.instagram.com/urban_westt',
+    'TikTok:    https://www.tiktok.com/@urban_westt',
+    'LinkedIn:  https://www.linkedin.com/in/alba-romero-moral-257045144/',
+    'Horario:   Lunes a Viernes 10:00 - 19:00 / Sábados cita previa',
+    '',
+    'HABILIDADES MANUALES / TALLER',
+    '----------------------------------------------------------------------',
+    ...MANUAL_SKILLS.map((s) => `- ${s.name}: ${s.level}%`),
+    '',
+    'PROGRAMAS / SOFTWARE',
+    '----------------------------------------------------------------------',
+    ...SOFTWARE_SKILLS.map((s) => `- ${s.name}: ${s.level}%`),
+    '',
+    'EXPERIENCIA',
+    '----------------------------------------------------------------------',
+    '- Pertiñez (Actualidad / Centro de Madrid): Asesoramiento textil y atención en tienda.',
+    '- URBAN_WESTT (2022 - Actualidad / Proyecto propio): Fundadora, patronista y diseñadora (Albus Westt).',
+    '',
+    'EDUCACIÓN',
+    '----------------------------------------------------------------------',
+    '- Vélez Per (ene. 2023 - nov. 2026): Título privado en Alta Costura.',
+    '- CampusFP (sept. 2021 - jun. 2023): Grado Superior en Patronaje y Moda.',
+    '- Colegio Ortega y Gasset (sept. 2019 - jun. 2021): Bachillerato de Artes.',
+    '',
+    'SOFT SKILLS',
+    '----------------------------------------------------------------------',
+    ...SOFT_SKILLS.map((item) => `- ${item.title}: ${item.detail}`),
+    '',
+  ].join('\n');
+
+  const blob = new Blob([dossierText], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'URBAN_WESTT_Albus_Westt_Expediente_UW-2026.txt';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function AboutView() {
+  const [activeTool, setActiveTool] = useState<PaintToolId>('needle');
+  const [activeSwatch, setActiveSwatch] = useState<string>('#E60000');
+  const [mobileTab, setMobileTab] = useState<'experiencia' | 'educacion'>('experiencia');
+
+  const activeToolObj =
+    PAINT_TOOLS.find((tool) => tool.id === activeTool) ?? PAINT_TOOLS[0];
+
+  return (
+    <div id="sobre-mi" className="pt-16">
+      {/* ========================================================================= */}
+      {/* BLOQUE A: Cabecera estilo Expediente / Dossier ("PROFILE: [AW]")          */}
+      {/* ========================================================================= */}
+      <section
+        data-surface="light"
+        className="bg-white text-black border-b border-black"
+      >
+        <SectionDivider
+          title="Sobre mí"
+          meta="Expediente técnico"
+          surface="light"
+        />
+
+        <div className="w-full px-5 sm:px-10 lg:px-16 py-16 sm:py-24 lg:py-28">
+          <div className="max-w-6xl mx-auto">
+            {/* Folder top tab welded flush onto the dossier sheet */}
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="inline-flex items-center border-t border-x border-black bg-white">
+                <span className="px-4 sm:px-5 py-2 bg-black text-white font-mono text-[11px] font-bold uppercase tracking-[0.2em]">
+                  FILE NO. UW-2026
+                </span>
+                <span className="px-4 sm:px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#E60000]">
+                  PROFILE: [AW]
+                </span>
+              </div>
+              <span className="hidden sm:inline-block pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+                EXPEDIENTE DE DISEÑADOR / ARCHIVO MADRID
+              </span>
+            </div>
+
+            {/* Main hard 1px dossier sheet */}
+            <div className="border border-black bg-white grid grid-cols-1 lg:grid-cols-12">
+              {/* Left column: Full-body B&W cutout with red scanner HUD + paperclipped portrait */}
+              <div className="lg:col-span-5 relative border-b lg:border-b-0 lg:border-r border-black p-6 sm:p-8 flex flex-col justify-between bg-white">
+                {/* HUD top telemetry header */}
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-500 pb-4">
+                  <span className="text-[#E60000] font-bold">SCANNER HUD / 1:1</span>
+                  <span className="tabular-nums">40.4168 N / 3.7038 W</span>
+                </div>
+
+                {/* Full-body cutout + crimson targeting reticle + paperclipped portrait */}
+                <div className="relative flex-1 min-h-[420px] sm:min-h-[480px] border border-black/15 bg-white flex items-end justify-center overflow-visible">
+                  {/* Subtle red HUD corner brackets & fine crosshair lines */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-2.5 left-2.5 w-5 h-5 border-t-2 border-l-2 border-[#E60000] z-20"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-2.5 right-2.5 w-5 h-5 border-t-2 border-r-2 border-[#E60000] z-20"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-2.5 left-2.5 w-5 h-5 border-b-2 border-l-2 border-[#E60000] z-20"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-2.5 right-2.5 w-5 h-5 border-b-2 border-r-2 border-[#E60000] z-20"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-6 top-1/2 h-px border-t border-dashed border-[#E60000]/35 z-10"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-6 left-1/2 w-px border-l border-dashed border-[#E60000]/35 z-10"
+                  />
+
+                  {/* Full-body B&W studio cutout */}
+                  <img
+                    src={albusFullBodyImg}
+                    alt="Retrato de cuerpo entero en blanco y negro de Albus Westt"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                    referrerPolicy="no-referrer"
+                    className="relative z-10 w-full h-full max-h-[500px] object-contain object-bottom grayscale contrast-115 mix-blend-multiply select-none"
+                  />
+
+                  {/* Secondary portrait held with a metallic SVG paperclip in the top-left corner */}
+                  <div className="absolute -top-3 -left-2 sm:-left-3 z-30 w-24 sm:w-28 bg-white border border-black p-1 shadow-[4px_4px_0px_rgba(0,0,0,0.16)] -rotate-3">
+                    <PaperclipSvg className="absolute -top-5 left-4 w-5 h-10 z-40" />
+                    <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-900">
+                      <EditorialImage
+                        src={albusPortraitClipImg}
+                        alt="Retrato en taller de Alba Romero Moral (Albus Westt) con tijeras de sastre"
+                        fallbackTitle="AW"
+                        fallbackMeta="ID PHOTO"
+                        surface="dark"
+                        loading="eager"
+                        fetchPriority="high"
+                        width={240}
+                        height={320}
+                        className="w-full h-full object-cover object-top grayscale contrast-125"
+                      />
+                    </div>
+                    <p className="mt-1 font-mono text-[8px] uppercase tracking-widest text-center text-black">
+                      REF. AW-01
+                    </p>
+                  </div>
+
+                  {/* HUD bottom-left technical coordinates */}
+                  <div className="pointer-events-none absolute bottom-4 left-4 z-20 font-mono text-[9px] uppercase tracking-widest text-[#E60000] bg-white/85 px-1.5 py-0.5 tabular-nums">
+                    TARGET: ALBUS_WESTT
+                  </div>
+                </div>
+
+                {/* Dossier left-column footer strip */}
+                <div className="pt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-600 tabular-nums">
+                  <span>ESTATURA PATRÓN / B&amp;W</span>
+                  <span>MADRID, ES</span>
+                </div>
+              </div>
+
+              {/* Right column: Personal dossier fields (mono labels + raw handwritten entries) */}
+              <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 relative">
+                <BrushMarkX className="hidden sm:block absolute top-6 right-7 w-9 h-9 opacity-85" />
+
+                <div className="space-y-6">
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+                      PROFILE: [AW] / FICHA DE DIRECCIÓN CREATIVA
+                    </p>
+                    <BrutalistReveal immediate>
+                      <h1 className="mt-2 font-display uppercase text-3xl sm:text-4xl lg:text-5xl text-black tracking-[-0.02em] leading-[0.95]">
+                        Albus Westt
+                      </h1>
+                    </BrutalistReveal>
+                  </div>
+
+                  {/* Key-Value Dossier Grid with handwritten answers & black confidential redactions */}
+                  <div className="border-t border-b border-black divide-y divide-black/25">
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                      <span className="sm:col-span-4 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                        Nombre / Alias
+                      </span>
+                      <div className="sm:col-span-8 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span className="font-hand text-3xl sm:text-4xl font-bold leading-none text-black">
+                          ALBUS WESTT
+                        </span>
+                        <span className="font-mono text-[11px] uppercase text-neutral-600">
+                          (Alba Romero Moral)
+                        </span>
+                        <span
+                          aria-label="Dato confidencial tachado"
+                          className="inline-block bg-black text-black px-2.5 py-0.5 font-mono text-[10px] select-none"
+                        >
+                          CONFIDENCIAL
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                      <span className="sm:col-span-4 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                        Base / Registro
+                      </span>
+                      <div className="sm:col-span-8 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span className="font-hand text-2xl sm:text-3xl leading-none text-black">
+                          Madrid — Taller independiente
+                        </span>
+                        <span
+                          aria-label="Código interno tachado"
+                          className="inline-block bg-black text-black px-2 py-0.5 font-mono text-[10px] select-none"
+                        >
+                          28013-AW
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
+                      <span className="sm:col-span-4 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                        Especialidad
+                      </span>
+                      <div className="sm:col-span-8">
+                        <span className="font-hand text-2xl sm:text-3xl leading-none text-black">
+                          Patronaje industrial, alta costura e intervención textil
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Brief Manifesto */}
+                  <div className="space-y-2">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                      Enfoque / Manifiesto
+                    </p>
+                    <p className="text-sm sm:text-base leading-relaxed text-neutral-800 max-w-xl">
+                      Diseño prendas urbanas desde el{' '}
+                      <strong className="font-semibold text-black">patrón en plano</strong>{' '}
+                      hasta el acabado manual. Combino{' '}
+                      <strong className="font-semibold text-black">alta costura</strong>,
+                      acolchado escultórico y{' '}
+                      <strong className="font-semibold text-black">
+                        apliques en crudo
+                      </strong>{' '}
+                      para construir piezas 1 of 1 y encargos custom con identidad propia.
+                    </p>
+                  </div>
+
+                  {/* Square 1px checkboxes with hand-drawn crimson checks */}
+                  <div className="pt-1 space-y-2.5">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-black">
+                      Modo de trabajo:
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs uppercase tracking-wider">
+                      <div className="inline-flex items-center gap-2.5">
+                        <span className="relative w-5 h-5 border border-black bg-white inline-flex items-center justify-center shrink-0">
+                          <HandDrawnCheckSvg className="w-5 h-5 -mt-0.5 -mr-0.5" />
+                        </span>
+                        <strong className="text-black">Taller propio</strong>
+                      </div>
+
+                      <div className="inline-flex items-center gap-2.5">
+                        <span className="relative w-5 h-5 border border-black bg-white inline-flex items-center justify-center shrink-0">
+                          <HandDrawnCheckSvg className="w-5 h-5 -mt-0.5 -mr-0.5" />
+                        </span>
+                        <strong className="text-black">1 of 1</strong>
+                      </div>
+
+                      <div className="inline-flex items-center gap-2.5 text-neutral-400">
+                        <span className="w-5 h-5 border border-black bg-white inline-flex items-center justify-center shrink-0" />
+                        <span className="line-through">Producción masiva</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Dossier footer: Handwritten SVG signature + vertical barcode */}
+                <div className="pt-6 border-t border-dashed border-black flex items-end justify-between gap-6">
+                  <div className="space-y-1">
+                    <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                      Firma autorizada / Dirección creativa
+                    </p>
+                    <AlbusSignatureSvg className="w-44 sm:w-52 h-auto" />
+                  </div>
+
+                  {/* Vertical barcode */}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-neutral-500 [writing-mode:vertical-rl] rotate-180 tabular-nums">
+                      UW-AW-2026
+                    </span>
+                    <svg
+                      viewBox="0 0 28 84"
+                      aria-hidden="true"
+                      className="w-7 h-20 text-black"
+                    >
+                      <g fill="currentColor">
+                        <rect x="0" y="0" width="28" height="3" />
+                        <rect x="0" y="5" width="28" height="1.5" />
+                        <rect x="0" y="9" width="28" height="4" />
+                        <rect x="0" y="16" width="28" height="1.5" />
+                        <rect x="0" y="20" width="28" height="2.5" />
+                        <rect x="0" y="25" width="28" height="5" />
+                        <rect x="0" y="33" width="28" height="1.5" />
+                        <rect x="0" y="37" width="28" height="3" />
+                        <rect x="0" y="43" width="28" height="2" />
+                        <rect x="0" y="48" width="28" height="4.5" />
+                        <rect x="0" y="55" width="28" height="1.5" />
+                        <rect x="0" y="59" width="28" height="3.5" />
+                        <rect x="0" y="65" width="28" height="2" />
+                        <rect x="0" y="70" width="28" height="5" />
+                        <rect x="0" y="78" width="28" height="2" />
+                        <rect x="0" y="82" width="28" height="2" />
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* BLOQUE B: Habilidades estilo Ventana "Paint" Brutalista + Datos HUD       */}
+      {/* ========================================================================= */}
+      <section
+        data-surface="dark"
+        className="bg-black text-white border-b border-white/25"
+      >
+        <div className="w-full px-5 sm:px-10 lg:px-16 py-20 sm:py-24 lg:py-32">
+          <div className="max-w-6xl mx-auto">
+            <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E60000] font-bold">
+                  Matriz de destreza técnica
+                </p>
+                <BrutalistReveal>
+                  <h2 className="mt-2 font-display uppercase text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.02em] leading-[0.95]">
+                    Skills &amp; Software
+                  </h2>
+                </BrutalistReveal>
+              </div>
+              <p className="font-mono text-xs uppercase tracking-wider text-neutral-400">
+                Taller manual + herramientas digitales
+              </p>
+            </div>
+
+            {/* Retro Brutalist "Paint" Application Window */}
+            <div
+              data-surface="light"
+              className="border border-white bg-white text-black shadow-[8px_8px_0px_#E60000]"
+            >
+              {/* Classic solid black title bar with minimalist _, □, X controls */}
+              <div className="bg-black text-white px-3.5 py-2 border-b border-black flex items-center justify-between gap-4 select-none">
+                <div className="flex items-center gap-2.5 font-mono text-xs tracking-wider min-w-0">
+                  <span className="inline-block w-3 h-3 bg-[#E60000] border border-white shrink-0" />
+                  <span className="truncate font-bold">albus_skills.exe - Paint</span>
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="flex items-center gap-1 shrink-0 font-mono text-[11px] leading-none"
+                >
+                  <span className="w-6 h-5 border border-white/70 bg-black text-white inline-flex items-center justify-center">
+                    _
+                  </span>
+                  <span className="w-6 h-5 border border-white/70 bg-black text-white inline-flex items-center justify-center">
+                    □
+                  </span>
+                  <span className="w-6 h-5 border border-[#E60000] bg-[#E60000] text-white inline-flex items-center justify-center font-bold">
+                    X
+                  </span>
+                </div>
+              </div>
+
+              {/* Classic menu bar */}
+              <div className="px-4 py-1.5 border-b border-black bg-neutral-100 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-black">
+                <div className="flex items-center gap-4 sm:gap-6">
+                  <span>Archivo</span>
+                  <span>Edición</span>
+                  <span>Ver</span>
+                  <span className="hidden sm:inline">Imagen</span>
+                  <span className="hidden sm:inline">Herramientas</span>
+                  <span className="hidden md:inline">Ayuda</span>
+                </div>
+                <span className="text-[10px] uppercase tracking-widest text-[#E60000] font-bold tabular-nums">
+                  HUD: 100% CALIBRADO
+                </span>
+              </div>
+
+              {/* Main workspace: narrow left tool sidebar + two-column skills canvas */}
+              <div className="flex flex-col sm:flex-row">
+                {/* Narrow Left Tool Strip (Pencil, Scissors, Needle, Ruler, Paint Bucket) */}
+                <div
+                  role="toolbar"
+                  aria-label="Herramientas de taller"
+                  className="sm:w-14 border-b sm:border-b-0 sm:border-r border-black bg-neutral-100 p-2 flex sm:flex-col items-center justify-center sm:justify-start gap-1.5 shrink-0"
+                >
+                  {PAINT_TOOLS.map((tool) => {
+                    const isSelected = activeTool === tool.id;
+                    return (
+                      <button
+                        key={tool.id}
+                        type="button"
+                        title={tool.label}
+                        aria-label={tool.label}
+                        aria-pressed={isSelected}
+                        onClick={() => setActiveTool(tool.id)}
+                        className={`w-9 h-9 border border-black inline-flex items-center justify-center transition-colors duration-150 ${
+                          isSelected
+                            ? 'bg-black text-white'
+                            : 'bg-white text-black hover:bg-neutral-200'
+                        }`}
+                      >
+                        <PaintToolIcon id={tool.id} />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Central White Canvas: 2 clear columns with brutalist rectangular progress bars */}
+                <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-black bg-white">
+                  {/* Column 1: Habilidades Manuales / Taller (Crimson #E60000 fill) */}
+                  <div className="p-6 sm:p-8 lg:p-10 space-y-6">
+                    <div className="flex items-center justify-between gap-3 pb-3 border-b border-black">
+                      <h3 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-black">
+                        Habilidades manuales / Taller
+                      </h3>
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E60000]">
+                        OFICIO
+                      </span>
+                    </div>
+
+                    <div className="space-y-5">
+                      {MANUAL_SKILLS.map((skill) => (
+                        <div key={skill.name} className="space-y-2">
+                          <div className="flex items-baseline justify-between gap-4 font-mono text-xs">
+                            <span className="text-black font-medium">{skill.name}</span>
+                            <strong className="text-[#E60000] font-bold tabular-nums shrink-0">
+                              {skill.level}%
+                            </strong>
+                          </div>
+                          <div
+                            role="progressbar"
+                            aria-label={skill.name}
+                            aria-valuenow={skill.level}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            className="relative h-3.5 w-full border border-black bg-white overflow-hidden"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-y-0 left-1/4 w-px bg-black/15 z-10"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-y-0 left-2/4 w-px bg-black/15 z-10"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-y-0 left-3/4 w-px bg-black/15 z-10"
+                            />
+                            <motion.div
+                              initial={{ scaleX: 0 }}
+                              whileInView={{ scaleX: skill.level / 100 }}
+                              viewport={{ once: true, amount: 0.25 }}
+                              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                              className="h-full w-full origin-left bg-[#E60000]"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Column 2: Programas / Software (Solid Black #000000 fill) */}
+                  <div className="p-6 sm:p-8 lg:p-10 space-y-6">
+                    <div className="flex items-center justify-between gap-3 pb-3 border-b border-black">
+                      <h3 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-black">
+                        Programas / Software
+                      </h3>
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-600">
+                        DIGITAL
+                      </span>
+                    </div>
+
+                    <div className="space-y-5">
+                      {SOFTWARE_SKILLS.map((skill) => (
+                        <div key={skill.name} className="space-y-2">
+                          <div className="flex items-baseline justify-between gap-4 font-mono text-xs">
+                            <span className="text-black font-medium">{skill.name}</span>
+                            <strong className="text-black font-bold tabular-nums shrink-0">
+                              {skill.level}%
+                            </strong>
+                          </div>
+                          <div
+                            role="progressbar"
+                            aria-label={skill.name}
+                            aria-valuenow={skill.level}
+                            aria-valuemin={0}
+                            aria-valuemax={100}
+                            className="relative h-3.5 w-full border border-black bg-white overflow-hidden"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-y-0 left-1/4 w-px bg-black/15 z-10"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-y-0 left-2/4 w-px bg-black/15 z-10"
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-y-0 left-3/4 w-px bg-black/15 z-10"
+                            />
+                            <motion.div
+                              initial={{ scaleX: 0 }}
+                              whileInView={{ scaleX: skill.level / 100 }}
+                              viewport={{ once: true, amount: 0.25 }}
+                              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                              className="h-full w-full origin-left bg-black"
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Color Palette Strip + Solid Crimson DESCARGAR DOSSIER CTA */}
+              <div className="border-t border-black bg-neutral-100 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  {/* Active swatch dual-square indicator */}
+                  <div
+                    aria-hidden="true"
+                    className="relative w-8 h-8 border border-black bg-white shrink-0"
+                  >
+                    <span
+                      className="absolute top-1 left-1 w-4 h-4 border border-black"
+                      style={{ backgroundColor: activeSwatch }}
+                    />
+                    <span className="absolute bottom-1 right-1 w-3.5 h-3.5 border border-black bg-black" />
+                  </div>
+
+                  {/* Brand color palette swatches */}
+                  <div
+                    role="group"
+                    aria-label="Paleta de colores de marca"
+                    className="flex items-center gap-1"
+                  >
+                    {PAINT_PALETTE.map((swatch) => (
+                      <button
+                        key={swatch.hex}
+                        type="button"
+                        title={`${swatch.label} (${swatch.hex})`}
+                        aria-label={`${swatch.label} ${swatch.hex}`}
+                        onClick={() => setActiveSwatch(swatch.hex)}
+                        className={`w-6 h-6 border border-black transition-transform duration-150 ${
+                          activeSwatch === swatch.hex ? 'scale-110 ring-1 ring-[#E60000]' : ''
+                        }`}
+                        style={{ backgroundColor: swatch.hex }}
+                      />
+                    ))}
+                  </div>
+
+                  <span className="hidden md:inline font-mono text-[10px] uppercase tracking-wider text-neutral-600 pl-2">
+                    {activeToolObj.note}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={downloadWorkshopDossier}
+                  className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 h-10 px-5 bg-[#E60000] text-white font-mono text-xs font-bold uppercase tracking-wider border border-[#E60000] hover:border-black transition-colors duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap"
+                >
+                  <MaterialSymbol name="download" className="w-4 h-4 shrink-0" />
+                  <span>Descargar dossier</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* BLOQUE C: Trayectoria (Experiencia / Educación), Soft Skills y Redes      */}
+      {/* ========================================================================= */}
+      <section
+        id="cv"
+        data-surface="dark"
+        className="bg-black text-white"
+      >
+        <div className="w-full px-5 sm:px-10 lg:px-16 py-20 sm:py-24 lg:py-28 space-y-14">
+          <div className="max-w-6xl mx-auto space-y-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E60000] font-bold">
+                  Trayectoria y formación
+                </p>
+                <BrutalistReveal>
+                  <h2 className="mt-2 font-display uppercase text-3xl sm:text-4xl lg:text-5xl text-white tracking-[-0.02em] leading-[0.95]">
+                    Experiencia y Educación
+                  </h2>
+                </BrutalistReveal>
+              </div>
+              <a
+                href="https://www.linkedin.com/in/alba-romero-moral-257045144/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="uw-btn-slide uw-btn-slide-white inline-flex items-center justify-center gap-2 h-10 px-5 bg-black text-white hover:text-black font-mono text-xs uppercase tracking-wider border border-white transition-colors duration-150 whitespace-nowrap self-start sm:self-auto"
+              >
+                <MaterialSymbol name="person" className="w-4 h-4 shrink-0" />
+                <span>LinkedIn</span>
+              </a>
+            </div>
+
+            {/* Mobile segmented tab switcher */}
+            <div
+              role="tablist"
+              aria-label="Alternar experiencia y educación"
+              className="grid grid-cols-2 lg:hidden border border-white/30 bg-neutral-950"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mobileTab === 'experiencia'}
+                onClick={() => setMobileTab('experiencia')}
+                className={`h-11 px-4 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border-r border-white/25 transition-colors duration-150 ${
+                  mobileTab === 'experiencia'
+                    ? 'bg-[#E60000] text-white'
+                    : 'bg-black text-neutral-300 hover:text-white'
+                }`}
+              >
+                <MaterialSymbol name="work" className="w-4 h-4 shrink-0" />
+                <span>Experiencia ({EXPERIENCE_ITEMS.length})</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mobileTab === 'educacion'}
+                onClick={() => setMobileTab('educacion')}
+                className={`h-11 px-4 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors duration-150 ${
+                  mobileTab === 'educacion'
+                    ? 'bg-white text-black'
+                    : 'bg-black text-neutral-300 hover:text-white'
+                }`}
+              >
+                <MaterialSymbol name="school" className="w-4 h-4 shrink-0" />
+                <span>Educación ({EDUCATION_ITEMS.length})</span>
+              </button>
+            </div>
+
+            {/* Two high-contrast 1px-bordered containers */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              {/* Experience Container — Dark Black + Crimson Header */}
+              <div
+                className={`lg:col-span-5 border border-white/45 bg-black text-white flex-col ${
+                  mobileTab === 'experiencia' ? 'flex' : 'hidden lg:flex'
+                }`}
+              >
+                <div className="px-6 py-4 border-b border-white/45 bg-[#E60000] text-white flex items-center justify-between gap-2.5">
+                  <div className="inline-flex items-center gap-2.5">
+                    <MaterialSymbol name="work" className="w-4 h-4 text-white shrink-0" />
+                    <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-white">
+                      Experiencia
+                    </h3>
+                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-white/90">
+                    Práctica y taller
+                  </span>
+                </div>
+
+                <div className="divide-y divide-white/25 flex-1">
+                  {EXPERIENCE_ITEMS.map((item) => (
+                    <article
+                      key={item.id}
+                      data-interactive="true"
+                      className="group relative px-6 py-7 space-y-2.5 transition-colors duration-200 hover:bg-neutral-950"
+                    >
+                      <div className="uw-seam-bar absolute bottom-0 inset-x-0 h-[3px] bg-[#E60000]" />
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-white/15">
+                        <strong className="font-mono text-xs font-bold uppercase tracking-wider text-[#E60000] tabular-nums">
+                          {item.period}
+                        </strong>
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+                          {item.location}
+                        </span>
+                      </div>
+
+                      <div className="space-y-1">
+                        <h4 className="font-display uppercase text-xl text-white tracking-tight transition-transform duration-200 group-hover:translate-x-1.5">
+                          {item.company}
+                        </h4>
+                        <p className="font-mono text-xs uppercase tracking-wider text-white">
+                          <strong className="font-bold">{item.role}</strong>
+                        </p>
+                      </div>
+
+                      <p className="text-sm leading-relaxed text-neutral-300">
+                        {item.company === 'Pertiñez' ? (
+                          <>
+                            Trabajo en{' '}
+                            <strong className="text-white font-semibold">Pertiñez</strong>,
+                            tienda situada en el{' '}
+                            <strong className="text-white font-semibold">
+                              centro de Madrid
+                            </strong>
+                            . Atención directa, asesoramiento de producto y gestión diaria
+                            de tienda.
+                          </>
+                        ) : (
+                          <>
+                            Dirección creativa,{' '}
+                            <strong className="text-white font-semibold">
+                              patronaje propio
+                            </strong>
+                            , intervención textil y producción de{' '}
+                            <strong className="text-white font-semibold">
+                              piezas 1 of 1 y encargos custom
+                            </strong>
+                            .
+                          </>
+                        )}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {/* Education Container — Inverted Pure White + Black Header */}
+              <div
+                data-surface="light"
+                className={`lg:col-span-7 border border-white bg-white text-black flex-col ${
+                  mobileTab === 'educacion' ? 'flex' : 'hidden lg:flex'
+                }`}
+              >
+                <div className="px-6 py-4 border-b border-black bg-black text-white flex items-center justify-between gap-2.5">
+                  <div className="inline-flex items-center gap-2.5">
+                    <MaterialSymbol name="school" className="w-4 h-4 text-white shrink-0" />
+                    <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-white">
+                      Educación
+                    </h3>
+                  </div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-300">
+                    Formación académica
+                  </span>
+                </div>
+
+                <div className="divide-y divide-black flex-1">
+                  {EDUCATION_ITEMS.map((edu) => (
+                    <article
+                      key={edu.id}
+                      data-interactive="true"
+                      className="group relative grid grid-cols-1 sm:grid-cols-12 transition-colors duration-200 hover:bg-neutral-50"
+                    >
+                      <div className="uw-seam-bar absolute bottom-0 inset-x-0 h-[3px] bg-[#E60000]" />
+                      <div className="sm:col-span-4 px-5 py-5 border-b sm:border-b-0 sm:border-r border-black/20 bg-neutral-100/80 flex sm:flex-col justify-between items-baseline sm:items-start gap-2">
+                        <strong className="font-mono text-xs font-bold uppercase tracking-wider text-black tabular-nums leading-snug">
+                          {edu.period}
+                        </strong>
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-600">
+                          {edu.level}
+                        </span>
+                      </div>
+
+                      <div className="sm:col-span-8 px-6 py-5 space-y-1.5">
+                        <h4 className="font-display uppercase text-lg sm:text-xl text-black tracking-tight transition-transform duration-200 group-hover:translate-x-1.5">
+                          {edu.institution}
+                        </h4>
+                        <p className="font-mono text-xs uppercase tracking-wide text-[#E60000]">
+                          <strong className="font-bold">{edu.degree}</strong>
+                        </p>
+                        <p className="pt-0.5 text-sm leading-relaxed text-neutral-800">
+                          {edu.institution === 'Vélez Per' && (
+                            <>
+                              Ejecución de técnicas de{' '}
+                              <strong className="text-black font-semibold">
+                                alta costura
+                              </strong>
+                              ,{' '}
+                              <strong className="text-black font-semibold">
+                                conocimiento técnico de tejidos
+                              </strong>{' '}
+                              y acabados manuales.
+                            </>
+                          )}
+                          {edu.institution === 'CampusFP' && (
+                            <>
+                              <strong className="text-black font-semibold">
+                                Patronaje industrial en textil y piel
+                              </strong>
+                              : elaboración y ajuste de patrones base,{' '}
+                              <strong className="text-black font-semibold">
+                                industrialización y escalado
+                              </strong>{' '}
+                              para tallas y series de producción.
+                            </>
+                          )}
+                          {edu.institution === 'Colegio Ortega y Gasset' && (
+                            <>
+                              Formación en{' '}
+                              <strong className="text-black font-semibold">
+                                artes plásticas
+                              </strong>
+                              , composición visual y fundamentos de dibujo y volumen.
+                            </>
+                          )}
+                        </p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <StitchRuleDivider surface="dark" />
+
+            {/* Soft Skills 4-column hairline grid */}
+            <div className="border border-white/25 bg-black">
+              <div className="px-6 py-3.5 border-b border-white/25 bg-neutral-950 flex items-center justify-between gap-4">
+                <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-white">
+                  Soft Skills
+                </h3>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+                  Metodología y trato en taller
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-white/20 gap-[1px]">
+                {SOFT_SKILLS.map((soft) => (
+                  <div
+                    key={soft.title}
+                    data-interactive="true"
+                    className="group bg-black p-6 space-y-2.5 transition-colors duration-200 hover:bg-white hover:text-black"
+                  >
+                    <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#E60000]">
+                      {soft.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm leading-relaxed text-neutral-300 group-hover:text-neutral-800 transition-colors duration-200">
+                      {soft.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Lower brutalist 1px-divided vertical social & atelier contact grid */}
+        <div className="border-t border-white/25 grid grid-cols-2 lg:grid-cols-12 divide-x divide-white/25">
+          {/* Vertical rotated INSTAGRAM column */}
+          <a
+            href="https://www.instagram.com/urban_westt"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lg:col-span-3 group relative min-h-[250px] sm:min-h-[290px] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 border-white/25 hover:bg-[#E60000] transition-colors duration-200"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 group-hover:text-white">
+              @urban_westt
+            </span>
+            <div className="flex-1 flex items-center justify-center py-4">
+              <span className="font-display uppercase text-2xl sm:text-3xl lg:text-4xl tracking-[-0.02em] text-white [writing-mode:vertical-rl] rotate-180 leading-none select-none">
+                INSTAGRAM
+              </span>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 group-hover:text-white">
+              Abrir perfil
+            </span>
+          </a>
+
+          {/* Vertical rotated TIKTOK column */}
+          <a
+            href="https://www.tiktok.com/@urban_westt"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lg:col-span-3 group relative min-h-[250px] sm:min-h-[290px] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 border-white/25 hover:bg-[#E60000] transition-colors duration-200"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 group-hover:text-white">
+              @urban_westt
+            </span>
+            <div className="flex-1 flex items-center justify-center py-4">
+              <span className="font-display uppercase text-2xl sm:text-3xl lg:text-4xl tracking-[-0.02em] text-white [writing-mode:vertical-rl] rotate-180 leading-none select-none">
+                TIKTOK
+              </span>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 group-hover:text-white">
+              Ver proceso
+            </span>
+          </a>
+
+          {/* Clean CONTACTO column */}
+          <div className="col-span-2 sm:col-span-1 lg:col-span-3 p-6 sm:p-8 flex flex-col justify-between gap-6 border-b sm:border-b-0 border-white/25 font-mono text-xs">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E60000]">
+              Contacto
+            </h3>
+            <div className="space-y-4">
+              <div>
+                <p className="text-[10px] uppercase tracking-wider text-neutral-500">
+                  Email taller
+                </p>
+                <a
+                  href="mailto:urbanwesttcomunity@gmail.com"
+                  className="mt-1 inline-block text-white hover:text-[#E60000] transition-colors duration-150 break-all"
+                >
+                  urbanwesttcomunity@gmail.com
+                </a>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-wider text-neutral-500">
+                  LinkedIn
+                </p>
+                <a
+                  href="https://www.linkedin.com/in/alba-romero-moral-257045144/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-block text-white hover:text-[#E60000] transition-colors duration-150"
+                >
+                  Alba Romero Moral
+                </a>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-wider text-neutral-500">
+                  Ubicación
+                </p>
+                <p className="mt-1 text-neutral-300">Madrid, España</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Clean HORARIO column */}
+          <div className="col-span-2 sm:col-span-1 lg:col-span-3 p-6 sm:p-8 flex flex-col justify-between gap-6 font-mono text-xs">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E60000]">
+              Horario
+            </h3>
+            <div className="space-y-3.5">
+              <div className="flex items-baseline justify-between gap-3 border-b border-white/15 pb-2">
+                <span className="text-neutral-400 uppercase">Lun - Vie</span>
+                <span className="text-white tabular-nums">10:00 - 19:00</span>
+              </div>
+              <div className="flex items-baseline justify-between gap-3 border-b border-white/15 pb-2">
+                <span className="text-neutral-400 uppercase">Sábados</span>
+                <span className="text-white">Cita previa</span>
+              </div>
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-neutral-400 uppercase">Domingos</span>
+                <span className="text-neutral-500">Cerrado</span>
+              </div>
+              <p className="pt-1 text-[11px] text-neutral-400 leading-relaxed">
+                Atención a <strong className="text-white">pedidos custom</strong> y
+                pruebas de taller bajo confirmación por email.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

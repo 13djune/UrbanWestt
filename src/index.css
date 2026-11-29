@@ -4,6 +4,7 @@
   --font-display: "Archivo Black", "Archivo", sans-serif;
   --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-hand: "Caveat", "Reenie Beanie", cursive;
   --color-crimson: #E60000;
 }
 
@@ -146,3 +147,20 @@
     transition: none;
   }
 }
+
+/* Hide horizontal scrollbar on mobile swipe filter bars */
+.uw-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.uw-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Offscreen containment so below-the-fold catalog cards do not block initial main-thread paint */
+.uw-lazy-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 240px 340px;
+}
+

@@ -1,3 +1,5 @@
+export type AppView = 'tienda' | 'proyecto' | 'sobre-mi';
+
 export type ProductCategory =
   | 'Chaquetas'
   | 'Sudaderas'
@@ -77,6 +79,7 @@ export interface CustomOrderFormData {
   fullName: string;
   email: string;
   instagram: string;
+  shippingAddress: string;
   baseGarment: BaseGarmentOption;
   size: string;
   interventions: InterventionOption[];

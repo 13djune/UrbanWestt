@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import { useFrame } from '../hooks/useFrame';
 import { NeedleEngine } from '../lib/needleEngine';
 
 const INTERACTIVE_SELECTOR =
@@ -6,6 +7,58 @@ const INTERACTIVE_SELECTOR =
 
 export function NeedleCursor() {
   const hostRef = useRef<HTMLDivElement | null>(null);
+  const fallbackEngineRef = useRef<NeedleEngine | null>(null);
+  const workerRef = useRef<Worker | null>(null);
+
+  // Coalesced pointer packet queued at most once per animation frame
+  const pendingMoveRef = useRef<{
+    dirty: boolean;
+    x: number;
+    y: number;
+    interactive: boolean;
+    light: boolean;
+  }>({
+    dirty: false,
+    x: 0,
+    y: 0,
+    interactive: false,
+    light: false,
+  });
+
+  // Zero-re-render requestAnimationFrame loop via useFrame:
+  // - Flushes coalesced pointer packets to the Web Worker (eliminating 1000Hz postMessage flooding)
+  // - Or advances main-thread Verlet thread interpolation directly on NeedleEngine fallback
+  const onFrame = useCallback((now: number) => {
+    const pending = pendingMoveRef.current;
+    const worker = workerRef.current;
+
+    if (worker) {
+      if (pending.dirty) {
+        pending.dirty = false;
+        worker.postMessage({
+          type: 'move',
+          x: pending.x,
+          y: pending.y,
+          interactive: pending.interactive,
+          light: pending.light,
+        });
+      }
+      // Worker runs its own internal rAF loop; main-thread hook sleeps immediately
+      return false;
+    }
+
+    const engine = fallbackEngineRef.current;
+    if (!engine) return false;
+
+    if (pending.dirty) {
+      pending.dirty = false;
+      engine.move(pending.x, pending.y, pending.interactive, pending.light);
+    }
+
+    return engine.step(now);
+  }, []);
+
+  const { wake, stop } = useFrame(onFrame);
 
   useEffect(() => {
     const finePointerQuery = window.matchMedia('(pointer: fine)');
@@ -18,7 +71,7 @@ export function NeedleCursor() {
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // Create a fresh GPU-composited canvas per mount so React StrictMode remounts
+    // Create a fresh GPU-composited canvas per mount so StrictMode remounts
     // can safely call transferControlToOffscreen() without InvalidStateError.
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
@@ -31,39 +84,6 @@ export function NeedleCursor() {
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    let worker: Worker | null = null;
-    let fallbackEngine: NeedleEngine | null = null;
-    let fallbackRafId = 0;
-    let fallbackRunning = false;
-
-    const wakeFallback = () => {
-      if (!fallbackEngine || fallbackRunning) return;
-      fallbackRunning = true;
-      fallbackEngine.resetTimestamp(performance.now());
-      const tick = (now: number) => {
-        if (!fallbackEngine) {
-          fallbackRunning = false;
-          return;
-        }
-        if (fallbackEngine.step(now)) {
-          fallbackRafId = window.requestAnimationFrame(tick);
-        } else {
-          fallbackRunning = false;
-          fallbackRafId = 0;
-        }
-      };
-      fallbackRafId = window.requestAnimationFrame(tick);
-    };
-
-    const stopFallback = () => {
-      if (fallbackRafId) {
-        window.cancelAnimationFrame(fallbackRafId);
-        fallbackRafId = 0;
-      }
-      fallbackRunning = false;
-    };
-
-    // Prefer off-main-thread OffscreenCanvas Web Worker when supported
     let offscreenActive = false;
     if (
       typeof Worker !== 'undefined' &&
@@ -71,7 +91,7 @@ export function NeedleCursor() {
     ) {
       try {
         const offscreen = canvas.transferControlToOffscreen();
-        worker = new Worker(
+        const worker = new Worker(
           new URL('../workers/needleCursor.worker.ts', import.meta.url),
           { type: 'module' }
         );
@@ -86,10 +106,11 @@ export function NeedleCursor() {
           },
           [offscreen]
         );
+        workerRef.current = worker;
         offscreenActive = true;
       } catch {
-        worker?.terminate();
-        worker = null;
+        workerRef.current?.terminate();
+        workerRef.current = null;
         offscreenActive = false;
       }
     }
@@ -101,7 +122,7 @@ export function NeedleCursor() {
         document.documentElement.classList.remove('uw-needle-cursor');
         return;
       }
-      fallbackEngine = new NeedleEngine(
+      fallbackEngineRef.current = new NeedleEngine(
         canvas,
         ctx,
         width,
@@ -140,10 +161,10 @@ export function NeedleCursor() {
       width = window.innerWidth;
       height = window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (worker) {
-        worker.postMessage({ type: 'resize', width, height, dpr });
+      if (workerRef.current) {
+        workerRef.current.postMessage({ type: 'resize', width, height, dpr });
       } else {
-        fallbackEngine?.resize(width, height, dpr);
+        fallbackEngineRef.current?.resize(width, height, dpr);
       }
     };
 
@@ -154,18 +175,17 @@ export function NeedleCursor() {
       visible = true;
       inspectTarget(e.target);
 
-      if (worker) {
-        worker.postMessage({
-          type: 'move',
-          x: lastX,
-          y: lastY,
-          interactive: isInteractive,
-          light: isLightSurface,
-        });
-      } else if (fallbackEngine) {
-        fallbackEngine.move(lastX, lastY, isInteractive, isLightSurface);
-        wakeFallback();
+      const pending = pendingMoveRef.current;
+      pending.x = lastX;
+      pending.y = lastY;
+      pending.interactive = isInteractive;
+      pending.light = isLightSurface;
+      pending.dirty = true;
+
+      if (fallbackEngineRef.current) {
+        fallbackEngineRef.current.resetTimestamp(performance.now());
       }
+      wake();
     };
 
     const handlePointerDown = (e: PointerEvent) => {
@@ -174,27 +194,29 @@ export function NeedleCursor() {
       lastY = e.clientY;
       visible = true;
       inspectTarget(e.target, true);
+      pendingMoveRef.current.dirty = false;
 
-      if (worker) {
-        worker.postMessage({
+      if (workerRef.current) {
+        workerRef.current.postMessage({
           type: 'down',
           x: lastX,
           y: lastY,
           interactive: isInteractive,
           light: isLightSurface,
         });
-      } else if (fallbackEngine) {
-        fallbackEngine.down(lastX, lastY, isInteractive, isLightSurface);
-        wakeFallback();
+      } else if (fallbackEngineRef.current) {
+        fallbackEngineRef.current.down(lastX, lastY, isInteractive, isLightSurface);
+        fallbackEngineRef.current.resetTimestamp(performance.now());
+        wake();
       }
     };
 
     const handlePointerUp = () => {
-      if (worker) {
-        worker.postMessage({ type: 'up' });
-      } else if (fallbackEngine) {
-        fallbackEngine.up();
-        wakeFallback();
+      if (workerRef.current) {
+        workerRef.current.postMessage({ type: 'up' });
+      } else if (fallbackEngineRef.current) {
+        fallbackEngineRef.current.up();
+        wake();
       }
     };
 
@@ -216,15 +238,15 @@ export function NeedleCursor() {
         inspectTarget(el, true);
 
         if (prevInteractive !== isInteractive || prevLight !== isLightSurface) {
-          if (worker) {
-            worker.postMessage({
+          if (workerRef.current) {
+            workerRef.current.postMessage({
               type: 'context',
               interactive: isInteractive,
               light: isLightSurface,
             });
-          } else if (fallbackEngine) {
-            fallbackEngine.setContext(isInteractive, isLightSurface);
-            wakeFallback();
+          } else if (fallbackEngineRef.current) {
+            fallbackEngineRef.current.setContext(isInteractive, isLightSurface);
+            wake();
           }
         }
       });
@@ -232,40 +254,43 @@ export function NeedleCursor() {
 
     const handleMouseLeave = () => {
       visible = false;
-      if (worker) {
-        worker.postMessage({ type: 'leave' });
+      pendingMoveRef.current.dirty = false;
+      if (workerRef.current) {
+        workerRef.current.postMessage({ type: 'leave' });
       } else {
-        fallbackEngine?.leave();
-        stopFallback();
+        fallbackEngineRef.current?.leave();
+        stop();
       }
     };
 
     const handleMouseEnter = () => {
       visible = true;
-      if (worker) {
-        worker.postMessage({ type: 'enter' });
-      } else if (fallbackEngine) {
-        fallbackEngine.enter();
-        wakeFallback();
+      if (workerRef.current) {
+        workerRef.current.postMessage({ type: 'enter' });
+      } else if (fallbackEngineRef.current) {
+        fallbackEngineRef.current.enter();
+        fallbackEngineRef.current.resetTimestamp(performance.now());
+        wake();
       }
     };
 
     const handleReducedMotionChange = (e: MediaQueryListEvent) => {
-      if (worker) {
-        worker.postMessage({ type: 'reduced', value: e.matches });
+      if (workerRef.current) {
+        workerRef.current.postMessage({ type: 'reduced', value: e.matches });
       } else {
-        fallbackEngine?.setReducedMotion(e.matches);
+        fallbackEngineRef.current?.setReducedMotion(e.matches);
       }
     };
 
     const handleFinePointerChange = (e: MediaQueryListEvent) => {
       if (!e.matches) {
         visible = false;
-        if (worker) {
-          worker.postMessage({ type: 'leave' });
+        pendingMoveRef.current.dirty = false;
+        if (workerRef.current) {
+          workerRef.current.postMessage({ type: 'leave' });
         } else {
-          fallbackEngine?.leave();
-          stopFallback();
+          fallbackEngineRef.current?.leave();
+          stop();
         }
         document.documentElement.classList.remove('uw-needle-cursor');
       } else {
@@ -284,7 +309,7 @@ export function NeedleCursor() {
     finePointerQuery.addEventListener('change', handleFinePointerChange);
 
     return () => {
-      stopFallback();
+      stop();
       if (scrollCheckRaf) window.cancelAnimationFrame(scrollCheckRaf);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('pointermove', handlePointerMove);
@@ -295,11 +320,13 @@ export function NeedleCursor() {
       document.removeEventListener('mouseenter', handleMouseEnter);
       reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
       finePointerQuery.removeEventListener('change', handleFinePointerChange);
-      worker?.terminate();
+      workerRef.current?.terminate();
+      workerRef.current = null;
+      fallbackEngineRef.current = null;
       canvas.remove();
       document.documentElement.classList.remove('uw-needle-cursor');
     };
-  }, []);
+  }, [wake, stop]);
 
   return (
     <div

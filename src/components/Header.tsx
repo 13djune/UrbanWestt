@@ -1,13 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import { BRAND_ASSETS } from '../data/catalog';
+import { AppView } from '../types';
 import { MaterialSymbol } from './MaterialSymbol';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
+  activeView: AppView;
+  onNavigate: (view: AppView, sectionId?: string) => void;
   cartCount: number;
   onOpenCart: () => void;
 }
 
-export function Header({ cartCount, onOpenCart }: HeaderProps) {
+const NAV_VIEWS: { id: AppView; label: string }[] = [
+  { id: 'tienda', label: 'Tienda' },
+  { id: 'proyecto', label: 'El Proyecto' },
+  { id: 'sobre-mi', label: 'Sobre mí' },
+];
+
+export function Header({
+  activeView,
+  onNavigate,
+  cartCount,
+  onOpenCart,
+}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const progressRef = useRef<HTMLDivElement | null>(null);
 
@@ -41,10 +56,11 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, []);
+  }, [activeView]);
 
-  const handleNavClick = () => {
+  const handleSelectView = (view: AppView) => {
     setMobileMenuOpen(false);
+    onNavigate(view);
   };
 
   return (
@@ -54,10 +70,10 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
     >
       <div className="w-full h-16 px-5 sm:px-10 lg:px-14 flex items-center justify-between gap-8">
         {/* Zone 1: Authentic white liquid URBAN WEST brand mark */}
-        <a
-          href="#inicio"
-          onClick={handleNavClick}
-          aria-label="URBAN_WESTT Inicio"
+        <button
+          type="button"
+          onClick={() => handleSelectView('tienda')}
+          aria-label="URBAN_WESTT Tienda Inicio"
           className="inline-flex items-center shrink-0 py-1 transition-opacity duration-150 hover:opacity-80"
         >
           <img
@@ -69,33 +85,43 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
             referrerPolicy="no-referrer"
             className="h-11 w-auto object-contain shrink-0"
           />
-        </a>
+        </button>
 
-        {/* Zone 2: Clean single-line editorial navigation */}
+        {/* Zone 2: Clean 3-view single-line editorial navigation */}
         <nav
           aria-label="Navegación principal"
-          className="hidden md:flex items-center gap-8 text-sm font-medium text-white"
+          className="hidden md:flex items-center gap-10 text-sm font-medium text-white"
         >
-          {[
-            { href: '#proyecto', label: 'Sobre mí' },
-            { href: '#catalogo', label: 'Catálogo' },
-            { href: '#custom', label: 'Custom' },
-            { href: '#cv', label: 'CV' },
-            { href: '#faqs', label: 'FAQs' },
-          ].map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="group relative whitespace-nowrap shrink-0 py-1 text-white transition-colors duration-150"
-            >
-              <span>{link.label}</span>
-              <span className="uw-seam-bar absolute bottom-0 left-0 right-0 h-[2px] bg-[#E60000]" />
-            </a>
-          ))}
+          {NAV_VIEWS.map((view) => {
+            const isActive = activeView === view.id;
+            return (
+              <button
+                key={view.id}
+                type="button"
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => handleSelectView(view.id)}
+                className={`group relative whitespace-nowrap shrink-0 py-1.5 font-mono text-xs uppercase tracking-[0.14em] transition-colors duration-150 ${
+                  isActive ? 'text-white font-bold' : 'text-neutral-300 hover:text-white'
+                }`}
+              >
+                <span>{view.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute bottom-0 left-0 right-0 h-[2px] bg-[#E60000] transition-transform duration-200 origin-left ${
+                    isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                  }`}
+                />
+              </button>
+            );
+          })}
         </nav>
 
-        {/* Zone 3: Primary action + mobile menu */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Bolsa + install prompt + mobile menu */}
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="hidden sm:flex">
+            <PWAInstallButton variant="header" />
+          </div>
+
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -132,43 +158,28 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
       {mobileMenuOpen && (
         <nav
           aria-label="Navegación móvil"
-          className="md:hidden bg-black border-t border-white/25 px-4 py-4 flex flex-col gap-3 font-mono text-sm uppercase"
+          className="md:hidden bg-black border-t border-white/25 px-5 py-5 flex flex-col gap-3 font-mono text-sm uppercase"
         >
-          <a
-            href="#proyecto"
-            onClick={handleNavClick}
-            className="py-2 border-b border-white/15 text-white hover:text-[#E60000]"
-          >
-            Sobre mí
-          </a>
-          <a
-            href="#catalogo"
-            onClick={handleNavClick}
-            className="py-2 border-b border-white/15 text-white hover:text-[#E60000]"
-          >
-            Catálogo
-          </a>
-          <a
-            href="#custom"
-            onClick={handleNavClick}
-            className="py-2 border-b border-white/15 text-white hover:text-[#E60000]"
-          >
-            Custom
-          </a>
-          <a
-            href="#cv"
-            onClick={handleNavClick}
-            className="py-2 border-b border-white/15 text-white hover:text-[#E60000]"
-          >
-            CV
-          </a>
-          <a
-            href="#faqs"
-            onClick={handleNavClick}
-            className="py-2 text-white hover:text-[#E60000]"
-          >
-            FAQs
-          </a>
+          {NAV_VIEWS.map((view) => {
+            const isActive = activeView === view.id;
+            return (
+              <button
+                key={view.id}
+                type="button"
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => handleSelectView(view.id)}
+                className={`py-2.5 text-left border-b border-white/15 flex items-center justify-between transition-colors duration-150 ${
+                  isActive ? 'text-[#E60000] font-bold' : 'text-white hover:text-[#E60000]'
+                }`}
+              >
+                <span>{view.label}</span>
+                {isActive && <span className="text-[10px] tracking-widest">ACTIVA</span>}
+              </button>
+            );
+          })}
+          <div className="pt-2">
+            <PWAInstallButton variant="header" />
+          </div>
         </nav>
       )}
     </header>

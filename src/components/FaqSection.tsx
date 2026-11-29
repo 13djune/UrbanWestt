@@ -1,6 +1,9 @@
 import { ReactNode, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { BrutalistReveal } from './BrutalistReveal';
+import { StitchRuleDivider } from './AtelierSketches';
 import { MaterialSymbol } from './MaterialSymbol';
+import { SectionDivider } from './SectionDivider';
 
 interface FaqItem {
   id: string;
@@ -110,7 +113,7 @@ const FAQ_ITEMS: FaqItem[] = [
 ];
 
 export function FaqSection() {
-  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
+  const [openId, setOpenId] = useState<string | null>(null);
 
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -120,14 +123,20 @@ export function FaqSection() {
     <section
       id="faqs"
       data-surface="light"
-      className="bg-white text-black border-b border-black"
+      className="scroll-mt-16 bg-white text-black border-b border-black"
     >
+      <SectionDivider
+        title="FAQs"
+        meta="Dudas frecuentes"
+        surface="light"
+      />
+
       <div className="w-full grid grid-cols-1 lg:grid-cols-12">
         {/* Left header column */}
         <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-black flex flex-col justify-between">
-          <div className="px-5 sm:px-10 lg:px-14 py-12 sm:py-16">
+          <div className="px-6 sm:px-10 lg:px-16 py-14 sm:py-20 lg:py-24">
             <BrutalistReveal>
-              <h2 className="font-display uppercase text-black leading-[0.95] tracking-[-0.02em] text-3xl sm:text-5xl">
+              <h2 className="font-display uppercase text-black leading-[0.95] tracking-[-0.02em] text-3xl sm:text-4xl lg:text-5xl">
                 FAQs
               </h2>
             </BrutalistReveal>
@@ -141,22 +150,25 @@ export function FaqSection() {
             </p>
           </div>
 
-          <div className="px-5 sm:px-10 lg:px-14 py-8 border-t border-black space-y-3">
-            <p className="font-mono text-xs uppercase tracking-wider text-neutral-600">
-              ¿Tienes otra consulta?
-            </p>
-            <a
-              href="mailto:urbanwesttcomunity@gmail.com"
-              className="uw-btn-slide uw-btn-slide-red inline-flex items-center justify-center gap-2 h-11 px-5 bg-black text-white font-mono text-xs uppercase tracking-wider border border-black hover:border-[#E60000] transition-colors duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap"
-            >
-              <MaterialSymbol name="mail" className="w-4 h-4 shrink-0" />
-              <span>Escribir al taller</span>
-            </a>
+          <div>
+            <StitchRuleDivider surface="light" />
+            <div className="px-6 sm:px-10 lg:px-16 py-8 sm:py-10 flex items-center justify-between lg:flex-col lg:items-start gap-4">
+              <p className="font-mono text-xs uppercase tracking-wider text-neutral-600">
+                ¿Tienes otra consulta?
+              </p>
+              <a
+                href="mailto:urbanwesttcomunity@gmail.com"
+                className="uw-btn-slide uw-btn-slide-red inline-flex items-center justify-center gap-2 h-11 px-5 bg-black text-white font-mono text-xs uppercase tracking-wider border border-black hover:border-[#E60000] transition-colors duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap shrink-0"
+              >
+                <MaterialSymbol name="mail" className="w-4 h-4 shrink-0" />
+                <span>Escribir al taller</span>
+              </a>
+            </div>
           </div>
         </div>
 
         {/* Right accordion list */}
-        <div className="lg:col-span-8 divide-y divide-black">
+        <div className="lg:col-span-8 divide-y divide-black py-6 lg:py-12">
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             return (
@@ -166,13 +178,13 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${item.id}`}
                   onClick={() => toggleItem(item.id)}
-                  className="w-full px-5 sm:px-10 lg:px-12 py-6 flex items-center justify-between gap-6 text-left transition-colors duration-150 hover:bg-neutral-100"
+                  className="w-full px-6 sm:px-10 lg:px-14 py-6 sm:py-7 flex items-center justify-between gap-4 sm:gap-6 text-left transition-colors duration-150 hover:bg-neutral-100"
                 >
-                  <span className="font-sans text-base sm:text-lg font-semibold text-black leading-snug">
+                  <span className="font-sans text-sm sm:text-base font-semibold text-black leading-snug">
                     {item.question}
                   </span>
                   <span
-                    className={`w-8 h-8 border border-black flex items-center justify-center shrink-0 transition-colors duration-150 ${
+                    className={`w-7 h-7 sm:w-8 sm:h-8 border border-black flex items-center justify-center shrink-0 transition-colors duration-150 ${
                       isOpen
                         ? 'bg-[#E60000] border-[#E60000] text-white'
                         : 'bg-white text-black'
@@ -185,14 +197,22 @@ export function FaqSection() {
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div
-                    id={`faq-panel-${item.id}`}
-                    className="px-5 sm:px-10 lg:px-12 pb-6 pt-1 text-sm sm:text-base text-neutral-800 leading-relaxed max-w-3xl"
-                  >
-                    {item.answer}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`faq-panel-${item.id}`}
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 sm:px-10 lg:px-12 pb-5 pt-0.5 text-sm sm:text-base text-neutral-800 leading-relaxed max-w-3xl">
+                        {item.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
