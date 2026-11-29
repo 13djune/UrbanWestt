@@ -63,6 +63,9 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
           <img
             src={BRAND_ASSETS.logoWhite}
             alt="URBAN WEST"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
             referrerPolicy="no-referrer"
             className="h-11 w-auto object-contain shrink-0"
           />

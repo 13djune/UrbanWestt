@@ -91,14 +91,18 @@ export function HeroSection() {
             src={BRAND_ASSETS.vallas}
             alt=""
             aria-hidden="true"
+            loading="eager"
             decoding="async"
+            fetchPriority="high"
             referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover object-center translate-x-[4%] scale-[1.12] opacity-35 pointer-events-none select-none"
           />
           <img
             src={BRAND_ASSETS.logoBlack}
             alt="Logo URBAN WEST en negro sobre fondo de valla"
+            loading="eager"
             decoding="async"
+            fetchPriority="high"
             referrerPolicy="no-referrer"
             className="relative z-10 w-[40%] sm:w-[42%] max-w-[225px] h-auto object-contain select-none"
           />

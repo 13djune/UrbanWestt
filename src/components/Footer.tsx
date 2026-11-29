@@ -107,6 +107,17 @@ export function Footer() {
 
         <div className="px-5 sm:px-10 lg:px-14 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-neutral-600">
           <span>URBAN_WESTT — Albus Westt</span>
+          <span>
+            Web creada por{' '}
+            <a
+              href="https://belencastillo.netlify.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-black font-semibold underline underline-offset-4 hover:text-[#E60000] transition-colors duration-150"
+            >
+              June Castillo
+            </a>
+          </span>
           <span className="tabular-nums">{year} Todos los derechos reservados</span>
         </div>
       </div>

@@ -10,6 +10,31 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig(() => {
   return {
     base: './',
+    worker: {
+      format: 'es' as const,
+    },
+    build: {
+      target: 'es2022',
+      cssMinify: true,
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'react-vendor',
+                test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                priority: 20,
+              },
+              {
+                name: 'motion-vendor',
+                test: /node_modules[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/,
+                priority: 15,
+              },
+            ],
+          },
+        },
+      },
+    },
     plugins: [
       react(),
       tailwindcss(),

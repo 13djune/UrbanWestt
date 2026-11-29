@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
-import { CartDrawer } from './components/CartDrawer';
 import { CatalogSection } from './components/CatalogSection';
 import { CustomOrderSection } from './components/CustomOrderSection';
 import { CvSection } from './components/CvSection';
@@ -9,10 +8,16 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { NeedleCursor } from './components/NeedleCursor';
-import { ProductModal } from './components/ProductModal';
 import { ProjectSection } from './components/ProjectSection';
 import { PRODUCTS } from './data/catalog';
 import { CartItem, Product } from './types';
+
+const ProductModal = lazy(() =>
+  import('./components/ProductModal').then((m) => ({ default: m.ProductModal }))
+);
+const CartDrawer = lazy(() =>
+  import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
+);
 
 const CART_STORAGE_KEY = 'urban_westt_cart_v2';
 
@@ -124,20 +129,26 @@ export default function App() {
 
         <Footer />
 
-        <ProductModal
-          product={selectedProduct}
-          onClose={() => setSelectedProduct(null)}
-          onAddToCart={handleAddToCart}
-        />
+        <Suspense fallback={null}>
+          {selectedProduct && (
+            <ProductModal
+              product={selectedProduct}
+              onClose={() => setSelectedProduct(null)}
+              onAddToCart={handleAddToCart}
+            />
+          )}
 
-        <CartDrawer
-          open={cartOpen}
-          items={cart}
-          onClose={() => setCartOpen(false)}
-          onUpdateQuantity={handleUpdateQuantity}
-          onRemoveItem={handleRemoveItem}
-          onClearCart={handleClearCart}
-        />
+          {cartOpen && (
+            <CartDrawer
+              open={cartOpen}
+              items={cart}
+              onClose={() => setCartOpen(false)}
+              onUpdateQuantity={handleUpdateQuantity}
+              onRemoveItem={handleRemoveItem}
+              onClearCart={handleClearCart}
+            />
+          )}
+        </Suspense>
       </div>
     </MotionConfig>
   );
