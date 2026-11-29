@@ -15,34 +15,48 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link
       rel="icon"
       type="image/png"
+      sizes="128x128"
       href="./assets/optimized/favicon-light.png"
       media="(prefers-color-scheme: light)"
     />
     <link
       rel="icon"
       type="image/png"
+      sizes="128x128"
       href="./assets/optimized/favicon-dark.png"
       media="(prefers-color-scheme: dark)"
     />
+    <link rel="apple-touch-icon" href="./assets/optimized/favicon-light.png" />
     <script>
       (function () {
         if (!window.matchMedia) return;
-        var lightHref = './assets/optimized/favicon-light.png';
-        var darkHref = './assets/optimized/favicon-dark.png';
+        var lightHref = './assets/optimized/favicon-light.png?theme=light';
+        var darkHref = './assets/optimized/favicon-dark.png?theme=dark';
         var mq = window.matchMedia('(prefers-color-scheme: dark)');
         function syncFavicon(isDark) {
-          var icon = document.getElementById('adaptive-favicon');
-          if (!icon) {
-            icon = document.createElement('link');
-            icon.id = 'adaptive-favicon';
-            icon.rel = 'icon';
-            icon.type = 'image/png';
-            document.head.appendChild(icon);
+          var href = isDark ? darkHref : lightHref;
+          var oldNodes = document.querySelectorAll(
+            'link[rel="icon"][type="image/png"], link[rel="shortcut icon"]'
+          );
+          for (var i = 0; i < oldNodes.length; i++) {
+            oldNodes[i].parentNode.removeChild(oldNodes[i]);
           }
-          icon.href = isDark ? darkHref : lightHref;
+          var pngIcon = document.createElement('link');
+          pngIcon.rel = 'icon';
+          pngIcon.type = 'image/png';
+          pngIcon.sizes = '128x128';
+          pngIcon.href = href;
+          document.head.appendChild(pngIcon);
+
+          var shortcutIcon = document.createElement('link');
+          shortcutIcon.rel = 'shortcut icon';
+          shortcutIcon.type = 'image/png';
+          shortcutIcon.href = href;
+          document.head.appendChild(shortcutIcon);
         }
         syncFavicon(mq.matches);
         if (mq.addEventListener) {
