@@ -7,6 +7,7 @@ interface EditorialImageProps {
   fallbackTitle?: string;
   fallbackMeta?: string;
   surface?: 'dark' | 'light';
+  loading?: 'lazy' | 'eager';
 }
 
 export function EditorialImage({
@@ -16,6 +17,7 @@ export function EditorialImage({
   fallbackTitle = 'URBAN_WESTT',
   fallbackMeta = 'ARCHIVO TEXTIL',
   surface = 'dark',
+  loading = 'lazy',
 }: EditorialImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -45,6 +47,8 @@ export function EditorialImage({
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

@@ -7,9 +7,9 @@ interface StitchMark {
   life: number;
 }
 
-const NODE_COUNT = 19;
-const SEGMENT_LENGTH = 5.4;
-const BASE_ITERATIONS = 6;
+const NODE_COUNT = 13;
+const SEGMENT_LENGTH = 7.2;
+const BASE_ITERATIONS = 4;
 const NEEDLE_LENGTH = 34;
 
 function lerp(a: number, b: number, t: number): number {
@@ -28,7 +28,8 @@ export function NeedleCursor() {
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+    // Standard vsync-synced 2D context (avoid desynchronized tearing/stutter over composited DOM)
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
     document.documentElement.classList.add('uw-needle-cursor');
@@ -36,6 +37,13 @@ export function NeedleCursor() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // Dirty rectangle tracking to avoid clearing the entire 4K viewport every frame
+    let hasDirtyRect = false;
+    let dirtyMinX = 0;
+    let dirtyMinY = 0;
+    let dirtyMaxX = 0;
+    let dirtyMaxY = 0;
 
     const resize = () => {
       width = window.innerWidth;
@@ -46,11 +54,12 @@ export function NeedleCursor() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      hasDirtyRect = false;
     };
 
     resize();
 
-    // Zero-allocation typed arrays for high-FPS Verlet thread physics
+    // Zero-allocation typed arrays for smooth Verlet thread physics
     const nx = new Float32Array(NODE_COUNT);
     const ny = new Float32Array(NODE_COUNT);
     const ox = new Float32Array(NODE_COUNT);
@@ -83,12 +92,27 @@ export function NeedleCursor() {
     let running = false;
     let idleFrames = 0;
     let lastTimestamp = performance.now();
+    let lastScrollCheck = 0;
+    let scrollCheckRaf = 0;
 
     const stitchMarks: StitchMark[] = [];
 
+    const clearDirty = () => {
+      if (!hasDirtyRect) return;
+      const pad = 22;
+      const x = Math.max(0, Math.floor(dirtyMinX - pad));
+      const y = Math.max(0, Math.floor(dirtyMinY - pad));
+      const w = Math.min(width - x, Math.ceil(dirtyMaxX + pad) - x);
+      const h = Math.min(height - y, Math.ceil(dirtyMaxY + pad) - y);
+      if (w > 0 && h > 0) {
+        ctx.clearRect(x, y, w, h);
+      }
+      hasDirtyRect = false;
+    };
+
     const initNodesAt = (eyeX: number, eyeY: number) => {
       for (let i = 0; i < NODE_COUNT; i++) {
-        const px = eyeX + i * 1.2;
+        const px = eyeX + i * 1.4;
         const py = eyeY + i * SEGMENT_LENGTH;
         nx[i] = px;
         ny[i] = py;
@@ -160,8 +184,8 @@ export function NeedleCursor() {
       targetY = e.clientY;
       isPressed = true;
       clickBlend = 1;
-      threadPluck = 1.45;
-      angularVelocity += 0.17;
+      threadPluck = 1.4;
+      angularVelocity += 0.16;
       detectContext(e.target, true);
 
       stitchMarks.push({
@@ -170,14 +194,14 @@ export function NeedleCursor() {
         angle: currentAngle,
         life: 1,
       });
-      if (stitchMarks.length > 6) {
+      if (stitchMarks.length > 5) {
         stitchMarks.shift();
       }
 
       const perpX = -Math.sin(currentAngle);
       const perpY = Math.cos(currentAngle);
-      for (let i = 1; i <= 6 && i < NODE_COUNT; i++) {
-        const impulse = Math.sin((i / 6) * Math.PI) * 2.1;
+      for (let i = 1; i <= 5 && i < NODE_COUNT; i++) {
+        const impulse = Math.sin((i / 5) * Math.PI) * 2.0;
         ox[i] -= perpX * impulse;
         oy[i] -= perpY * impulse;
       }
@@ -190,19 +214,27 @@ export function NeedleCursor() {
       wakeLoop();
     };
 
+    // Throttled scroll surface check so elementFromPoint never blocks scroll frames
     const handleScroll = () => {
-      if (!visible) return;
-      // Re-check surface luminance underneath stationary pointer when scrolling between dark/light blocks
-      const el = document.elementFromPoint(targetX, targetY);
-      if (el) {
-        detectContext(el, true);
-        wakeLoop();
-      }
+      if (!visible || scrollCheckRaf) return;
+      const now = performance.now();
+      if (now - lastScrollCheck < 140) return;
+
+      scrollCheckRaf = window.requestAnimationFrame(() => {
+        scrollCheckRaf = 0;
+        lastScrollCheck = performance.now();
+        if (!visible) return;
+        const el = document.elementFromPoint(targetX, targetY);
+        if (el) {
+          detectContext(el, true);
+          wakeLoop();
+        }
+      });
     };
 
     const handleMouseLeave = () => {
       visible = false;
-      ctx.clearRect(0, 0, width, height);
+      clearDirty();
       running = false;
       window.cancelAnimationFrame(rafId);
     };
@@ -219,7 +251,7 @@ export function NeedleCursor() {
         visible = false;
         running = false;
         window.cancelAnimationFrame(rafId);
-        ctx.clearRect(0, 0, width, height);
+        clearDirty();
         document.documentElement.classList.remove('uw-needle-cursor');
       } else {
         document.documentElement.classList.add('uw-needle-cursor');
@@ -241,15 +273,14 @@ export function NeedleCursor() {
         return;
       }
 
-      const dt = Math.min((now - lastTimestamp) / 1000, 0.04);
+      const dt = Math.min((now - lastTimestamp) / 1000, 0.034);
       const frameScale = Math.max(0.25, dt * 60);
       lastTimestamp = now;
 
       const reduced = reducedMotionQuery.matches;
 
-      // Crisp, high-accuracy tip lerp (zero sluggish drag when aiming at controls)
-      // while organic fluidity comes from velocity-filtered needle pivot & Verlet thread
-      const stiffness = isPressed ? 48 : isInteractive ? 40 : 30;
+      // High-responsiveness tip lerp so pointer stays tightly locked to hand motion
+      const stiffness = isPressed ? 78 : isInteractive ? 68 : 56;
       const posAlpha = reduced ? 1 : 1 - Math.exp(-stiffness * dt);
 
       prevTrackX = tipTrackX;
@@ -259,44 +290,43 @@ export function NeedleCursor() {
 
       const instVx = (tipTrackX - prevTrackX) / frameScale;
       const instVy = (tipTrackY - prevTrackY) / frameScale;
-      const velAlpha = 1 - Math.exp(-16 * dt);
+      const velAlpha = 1 - Math.exp(-18 * dt);
       smoothVx = lerp(smoothVx, instVx, velAlpha);
       smoothVy = lerp(smoothVy, instVy, velAlpha);
-      const speed = Math.hypot(smoothVx, smoothVy);
+      const speed = Math.sqrt(smoothVx * smoothVx + smoothVy * smoothVy);
 
-      const stateAlpha = 1 - Math.exp(-16 * dt);
+      const stateAlpha = 1 - Math.exp(-18 * dt);
       hoverBlend = lerp(hoverBlend, isInteractive ? 1 : 0, stateAlpha);
-      clickBlend = lerp(clickBlend, isPressed ? 1 : 0, 1 - Math.exp(-22 * dt));
+      clickBlend = lerp(clickBlend, isPressed ? 1 : 0, 1 - Math.exp(-24 * dt));
       threadPluck *= Math.pow(0.89, frameScale);
 
-      // Ergonomic resting angle -> rotated stitch angle on hover -> press plunge
       const restAngle = -0.84;
       const hoverAngle = -0.18;
       let targetAngle = lerp(restAngle, hoverAngle, hoverBlend);
 
       if (!reduced && speed > 0.08) {
-        const steerX = Math.max(-0.56, Math.min(0.56, smoothVx * 0.036));
-        const steerY = Math.max(-0.3, Math.min(0.3, smoothVy * 0.02));
+        const steerX = Math.max(-0.54, Math.min(0.54, smoothVx * 0.034));
+        const steerY = Math.max(-0.28, Math.min(0.28, smoothVy * 0.018));
         const motionWeight = 1 - hoverBlend * 0.55;
         targetAngle += (steerX + steerY) * motionWeight;
       }
 
-      targetAngle += clickBlend * 0.26;
+      targetAngle += clickBlend * 0.25;
 
       if (reduced) {
         currentAngle = targetAngle;
         angularVelocity = 0;
       } else {
-        const springK = 0.16 * frameScale;
+        const springK = 0.18 * frameScale;
         const springDamp = Math.pow(0.75, frameScale);
         angularVelocity = (angularVelocity + (targetAngle - currentAngle) * springK) * springDamp;
         currentAngle += angularVelocity;
       }
 
-      const targetPlunge = hoverBlend * 2.4 + clickBlend * 6.8;
+      const targetPlunge = hoverBlend * 2.2 + clickBlend * 6.4;
       currentPlunge = reduced
         ? targetPlunge
-        : lerp(currentPlunge, targetPlunge, 1 - Math.exp(-24 * dt));
+        : lerp(currentPlunge, targetPlunge, 1 - Math.exp(-26 * dt));
 
       const cosA = Math.cos(currentAngle);
       const sinA = Math.sin(currentAngle);
@@ -307,10 +337,10 @@ export function NeedleCursor() {
       const eyeX = tipX + cosA * eyeDist;
       const eyeY = tipY + sinA * eyeDist;
 
-      // Verlet sewing thread update
+      // Lightweight Verlet sewing thread update
       const tension = Math.min(1, hoverBlend * 0.85 + clickBlend * 0.65);
-      const damping = lerp(0.92, 0.865, tension);
-      const gravity = reduced ? 0.12 : lerp(0.35, 0.13, tension);
+      const damping = lerp(0.915, 0.86, tension);
+      const gravity = reduced ? 0.14 : lerp(0.42, 0.16, tension);
       const activeSegLen = SEGMENT_LENGTH * lerp(1, 0.9, tension);
 
       nx[0] = eyeX;
@@ -320,7 +350,7 @@ export function NeedleCursor() {
 
       const vibrationAmp = reduced
         ? 0
-        : (hoverBlend * 0.36 + threadPluck * 1.1) * Math.min(1.4, 0.55 + speed * 0.08);
+        : (hoverBlend * 0.34 + threadPluck * 1.05) * Math.min(1.35, 0.55 + speed * 0.08);
       const perpX = -sinA;
       const perpY = cosA;
 
@@ -332,21 +362,19 @@ export function NeedleCursor() {
         ox[i] = nx[i];
         oy[i] = ny[i];
 
-        const exitBias = i <= 3 ? (4 - i) * lerp(0.14, 0.32, tension) : 0;
+        const exitBias = i <= 2 ? (3 - i) * lerp(0.18, 0.36, tension) : 0;
         const envelope = Math.sin((i / (NODE_COUNT - 1)) * Math.PI);
         const harmonic =
           vibrationAmp > 0.015
-            ? Math.sin(now * 0.038 - i * 0.65) * vibrationAmp * envelope
+            ? Math.sin(now * 0.038 - i * 0.82) * vibrationAmp * envelope
             : 0;
 
-        const dxStep = vx + cosA * exitBias + perpX * harmonic;
-        const dyStep = vy + gravity + sinA * exitBias + perpY * harmonic;
-        nx[i] += dxStep;
-        ny[i] += dyStep;
+        nx[i] += vx + cosA * exitBias + perpX * harmonic;
+        ny[i] += vy + gravity + sinA * exitBias + perpY * harmonic;
         threadMotionEnergy += Math.abs(vx) + Math.abs(vy);
       }
 
-      const iterations = Math.round(lerp(BASE_ITERATIONS, BASE_ITERATIONS + 5, tension));
+      const iterations = Math.round(lerp(BASE_ITERATIONS, BASE_ITERATIONS + 3, tension));
       for (let iter = 0; iter < iterations; iter++) {
         nx[0] = eyeX;
         ny[0] = eyeY;
@@ -354,7 +382,7 @@ export function NeedleCursor() {
         for (let i = 0; i < NODE_COUNT - 1; i++) {
           const dx = nx[i + 1] - nx[i];
           const dy = ny[i + 1] - ny[i];
-          const dist = Math.hypot(dx, dy) || 0.0001;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 0.0001;
           const diff = (dist - activeSegLen) / dist;
 
           if (i === 0) {
@@ -371,18 +399,38 @@ export function NeedleCursor() {
         }
       }
 
-      // Draw frame
-      ctx.clearRect(0, 0, width, height);
+      // Clear ONLY the tiny dirty rectangle from the previous frame
+      clearDirty();
+
+      // Compute new dirty bounding box for this frame
+      const buttX = tipX + cosA * NEEDLE_LENGTH;
+      const buttY = tipY + sinA * NEEDLE_LENGTH;
+      let minX = Math.min(tipX, buttX, targetX);
+      let minY = Math.min(tipY, buttY, targetY);
+      let maxX = Math.max(tipX, buttX, targetX);
+      let maxY = Math.max(tipY, buttY, targetY);
+
+      for (let i = 0; i < NODE_COUNT; i++) {
+        if (nx[i] < minX) minX = nx[i];
+        if (ny[i] < minY) minY = ny[i];
+        if (nx[i] > maxX) maxX = nx[i];
+        if (ny[i] > maxY) maxY = ny[i];
+      }
 
       // 1. Temporary red cross-stitch click marks
       for (let i = stitchMarks.length - 1; i >= 0; i--) {
         const mark = stitchMarks[i];
-        mark.life -= (reduced ? 0.09 : 0.05) * frameScale;
+        mark.life -= (reduced ? 0.09 : 0.055) * frameScale;
         if (mark.life <= 0) {
           stitchMarks.splice(i, 1);
           continue;
         }
         const len = 5 + (1 - mark.life) * 3.8;
+        if (mark.x - len < minX) minX = mark.x - len;
+        if (mark.y - len < minY) minY = mark.y - len;
+        if (mark.x + len > maxX) maxX = mark.x + len;
+        if (mark.y + len > maxY) maxY = mark.y + len;
+
         ctx.save();
         ctx.translate(mark.x, mark.y);
         ctx.rotate(mark.angle);
@@ -506,11 +554,19 @@ export function NeedleCursor() {
 
       ctx.restore();
 
-      // Auto-sleep RAF when pointer & thread have completely settled to save CPU/battery
+      dirtyMinX = minX;
+      dirtyMinY = minY;
+      dirtyMaxX = maxX;
+      dirtyMaxY = maxY;
+      hasDirtyRect = true;
+
+      // Auto-sleep RAF when pointer & thread have settled
+      const dxTip = targetX - tipTrackX;
+      const dyTip = targetY - tipTrackY;
       const pointerSettled =
-        Math.hypot(targetX - tipTrackX, targetY - tipTrackY) < 0.08 &&
+        dxTip * dxTip + dyTip * dyTip < 0.01 &&
         Math.abs(angularVelocity) < 0.0008 &&
-        threadMotionEnergy < 0.18 &&
+        threadMotionEnergy < 0.16 &&
         stitchMarks.length === 0 &&
         !isInteractive &&
         !isPressed &&
@@ -522,7 +578,7 @@ export function NeedleCursor() {
         idleFrames = 0;
       }
 
-      if (idleFrames > 24) {
+      if (idleFrames > 18) {
         running = false;
         return;
       }
@@ -532,6 +588,7 @@ export function NeedleCursor() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      if (scrollCheckRaf) window.cancelAnimationFrame(scrollCheckRaf);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerdown', handlePointerDown);

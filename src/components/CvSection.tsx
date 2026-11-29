@@ -1,4 +1,3 @@
-import { BRAND_ASSETS } from '../data/catalog';
 import { BrutalistReveal } from './BrutalistReveal';
 import { MaterialSymbol } from './MaterialSymbol';
 
@@ -94,28 +93,12 @@ export function CvSection() {
             </div>
           </div>
 
-          <div className="relative overflow-hidden lg:col-span-5 px-5 sm:px-10 lg:px-14 py-10 sm:py-16 flex flex-col justify-between gap-6">
-            <img
-              src={BRAND_ASSETS.vallas}
-              alt=""
-              aria-hidden="true"
-              referrerPolicy="no-referrer"
-              className="pointer-events-none select-none absolute -right-10 -top-8 w-56 h-auto invert opacity-[0.14]"
-            />
-
-            <div className="relative z-10 flex items-start justify-between gap-4">
-              <div className="font-mono text-xs space-y-1.5">
-                <p className="uppercase tracking-wider text-neutral-400">
-                  Alba Romero Moral
-                </p>
-                <p className="text-white">Patronaje y Moda / Alta Costura / Madrid</p>
-              </div>
-              <img
-                src={BRAND_ASSETS.caballoRed}
-                alt="Emblema URBAN_WESTT"
-                referrerPolicy="no-referrer"
-                className="w-16 h-auto object-contain shrink-0 select-none"
-              />
+          <div className="lg:col-span-5 px-5 sm:px-10 lg:px-14 py-10 sm:py-16 flex flex-col justify-between gap-6">
+            <div className="font-mono text-xs space-y-1.5">
+              <p className="uppercase tracking-wider text-neutral-400">
+                Alba Romero Moral
+              </p>
+              <p className="text-white">Patronaje y Moda / Alta Costura / Madrid</p>
             </div>
 
             <div className="relative z-10 flex flex-wrap gap-3">
@@ -129,8 +112,8 @@ export function CvSection() {
                 <span>Ver perfil en LinkedIn</span>
               </a>
               <a
-                href="mailto:pedidos@urbanwestt.com"
-                className="uw-btn-slide uw-btn-slide-white inline-flex items-center justify-center gap-2 h-11 px-6 bg-black text-white hover:text-black font-mono text-xs uppercase tracking-wider border border-white transition-all duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap"
+                href="mailto:urbanwesttcomunity@gmail.com"
+                className="uw-btn-slide uw-btn-slide-white inline-flex items-center justify-center gap-2 h-11 px-6 bg-black text-white hover:text-black font-mono text-xs uppercase tracking-wider border border-white transition-colors duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap"
               >
                 <MaterialSymbol name="mail" className="w-4 h-4 shrink-0" />
                 <span>Contactar por email</span>

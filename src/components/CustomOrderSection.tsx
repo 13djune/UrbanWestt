@@ -10,7 +10,6 @@ import {
   CustomOrderFormData,
   InterventionOption,
 } from '../types';
-import { BRAND_ASSETS } from '../data/catalog';
 import { BrutalistReveal } from './BrutalistReveal';
 import { MaterialSymbol } from './MaterialSymbol';
 
@@ -594,16 +593,9 @@ export function CustomOrderSection() {
             )}
           </div>
 
-          {/* Right column: Sticky live workshop technical summary pinned with red pushpin */}
+          {/* Right column: Sticky live workshop technical summary */}
           <div className="lg:col-span-5 px-5 sm:px-10 lg:px-12 py-10 sm:py-12 lg:sticky lg:top-20">
-            <div className="relative border border-black bg-white">
-              <img
-                src={BRAND_ASSETS.chincheta}
-                alt=""
-                aria-hidden="true"
-                referrerPolicy="no-referrer"
-                className="pointer-events-none select-none absolute -top-6 left-1/2 -translate-x-1/2 w-10 h-auto z-20"
-              />
+            <div className="border border-black bg-white">
               <div className="bg-black text-white px-5 py-4 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-wider">
                 <span className="inline-flex items-center gap-2">
                   <MaterialSymbol name="content_cut" className="w-4 h-4 text-[#E60000]" />
@@ -707,20 +699,12 @@ export function CustomOrderSection() {
                 )}
               </div>
 
-              <div className="p-4 border-t border-black bg-neutral-100 flex items-center justify-between gap-4 font-mono text-[11px] leading-relaxed text-neutral-800">
-                <div className="flex items-start gap-2">
-                  <MaterialSymbol name="schedule" className="w-4 h-4 text-[#E60000] shrink-0 mt-0.5" />
-                  <p>
-                    <strong className="text-black">Plazo orientativo:</strong> entre 2 y 4
-                    semanas desde confirmación de presupuesto.
-                  </p>
-                </div>
-                <img
-                  src={BRAND_ASSETS.herradura}
-                  alt="Sello Good Luck de taller"
-                  referrerPolicy="no-referrer"
-                  className="w-11 h-auto object-contain shrink-0 mix-blend-multiply select-none"
-                />
+              <div className="p-4 border-t border-black bg-neutral-100 flex items-start gap-2 font-mono text-[11px] leading-relaxed text-neutral-800">
+                <MaterialSymbol name="schedule" className="w-4 h-4 text-[#E60000] shrink-0 mt-0.5" />
+                <p>
+                  <strong className="text-black">Plazo orientativo:</strong> entre 2 y 4
+                  semanas desde confirmación de presupuesto.
+                </p>
               </div>
             </div>
           </div>

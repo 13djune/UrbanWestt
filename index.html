@@ -15,6 +15,46 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/optimized/favicon-light.png"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/optimized/favicon-dark.png"
+      media="(prefers-color-scheme: dark)"
+    />
+    <script>
+      (function () {
+        var lightHref = '/assets/optimized/favicon-light.png';
+        var darkHref = '/assets/optimized/favicon-dark.png';
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        function syncFavicon(isDark) {
+          var icon = document.getElementById('adaptive-favicon');
+          if (!icon) {
+            icon = document.createElement('link');
+            icon.id = 'adaptive-favicon';
+            icon.rel = 'icon';
+            icon.type = 'image/png';
+            document.head.appendChild(icon);
+          }
+          icon.href = isDark ? darkHref : lightHref;
+        }
+        syncFavicon(mq.matches);
+        if (mq.addEventListener) {
+          mq.addEventListener('change', function (e) {
+            syncFavicon(e.matches);
+          });
+        } else if (mq.addListener) {
+          mq.addListener(function (e) {
+            syncFavicon(e.matches);
+          });
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

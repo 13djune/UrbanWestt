@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { BRAND_ASSETS, formatEur } from '../data/catalog';
+import { formatEur } from '../data/catalog';
 import { Product } from '../types';
 import { EditorialImage } from './EditorialImage';
 import { GarmentBlueprint } from './GarmentBlueprint';
@@ -105,26 +105,16 @@ export function ProductModal({ product, onClose, onAddToCart }: ProductModalProp
 
           <div className="relative h-[280px] sm:h-[340px] lg:h-auto lg:flex-1 w-full overflow-hidden bg-white">
             {currentPhoto ? (
-              <>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-1/2 w-[1px] bg-black/[0.06]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-1/2 h-[1px] bg-black/[0.06]"
-                />
-                <EditorialImage
-                  src={currentPhoto.src}
-                  alt={`${product.name} — ${currentPhoto.label}`}
-                  fallbackTitle={product.name}
-                  fallbackMeta={product.sku}
-                  surface="light"
-                  className={`relative z-10 w-full h-full ${
-                    currentPhoto.className ?? 'object-contain p-4'
-                  }`}
-                />
-              </>
+              <EditorialImage
+                src={currentPhoto.src}
+                alt={`${product.name} — ${currentPhoto.label}`}
+                fallbackTitle={product.name}
+                fallbackMeta={product.sku}
+                surface="light"
+                className={`w-full h-full ${
+                  currentPhoto.className ?? 'object-cover object-center'
+                }`}
+              />
             ) : (
               <GarmentBlueprint
                 kind={product.blueprintKind}
@@ -134,18 +124,9 @@ export function ProductModal({ product, onClose, onAddToCart }: ProductModalProp
             )}
 
             {product.isOneOfOne && activeMediaIndex !== 'blueprint' && (
-              <>
-                <span className="absolute top-0 left-0 z-20 bg-[#E60000] text-white font-mono text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 border-r border-b border-black">
-                  1 OF 1
-                </span>
-                <img
-                  src={BRAND_ASSETS.specialTag}
-                  alt=""
-                  aria-hidden="true"
-                  referrerPolicy="no-referrer"
-                  className="pointer-events-none select-none absolute top-2.5 right-2.5 z-20 w-14 h-auto rotate-[7deg] mix-blend-multiply"
-                />
-              </>
+              <span className="absolute top-0 left-0 z-20 bg-[#E60000] text-white font-mono text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 border-r border-b border-black">
+                1 OF 1
+              </span>
             )}
           </div>
         </div>

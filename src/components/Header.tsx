@@ -78,6 +78,7 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
             { href: '#catalogo', label: 'Catálogo' },
             { href: '#custom', label: 'Custom' },
             { href: '#cv', label: 'CV' },
+            { href: '#faqs', label: 'FAQs' },
           ].map((link) => (
             <a
               key={link.href}
@@ -154,9 +155,16 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
           <a
             href="#cv"
             onClick={handleNavClick}
-            className="py-2 text-white hover:text-[#E60000]"
+            className="py-2 border-b border-white/15 text-white hover:text-[#E60000]"
           >
             CV
+          </a>
+          <a
+            href="#faqs"
+            onClick={handleNavClick}
+            className="py-2 text-white hover:text-[#E60000]"
+          >
+            FAQs
           </a>
         </nav>
       )}

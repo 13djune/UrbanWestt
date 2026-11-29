@@ -1,4 +1,4 @@
-import { BRAND_ASSETS, PRODUCT_IMAGES } from '../data/catalog';
+import { PRODUCT_IMAGES } from '../data/catalog';
 import { BrutalistReveal } from './BrutalistReveal';
 import { EditorialImage } from './EditorialImage';
 import { MaterialSymbol } from './MaterialSymbol';
@@ -30,26 +30,18 @@ export function ProjectSection() {
       className="bg-white text-black border-b border-black"
     >
       <div className="max-w-[1440px] mx-auto">
-        {/* Asymmetric top About split */}
+        {/* Asymmetric top About split — clean typography, zero overlapping graphics */}
         <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-black">
           <div className="lg:col-span-5 px-5 sm:px-10 lg:px-14 py-12 sm:py-16 border-b lg:border-b-0 lg:border-r border-black flex flex-col justify-between gap-8">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <BrutalistReveal>
-                  <h2 className="font-display uppercase text-black leading-[0.96] tracking-[-0.02em] text-3xl sm:text-5xl">
-                    Sobre mí
-                  </h2>
-                </BrutalistReveal>
-                <p className="mt-3 font-mono text-xs uppercase tracking-wider text-neutral-600">
-                  Alba Romero Moral / Albus Westt
-                </p>
-              </div>
-              <img
-                src={BRAND_ASSETS.caballoBlack}
-                alt="Gráfico caballo en trama de URBAN_WESTT"
-                referrerPolicy="no-referrer"
-                className="w-20 sm:w-24 h-auto object-contain mix-blend-multiply shrink-0 select-none"
-              />
+            <div>
+              <BrutalistReveal>
+                <h2 className="font-display uppercase text-black leading-[0.96] tracking-[-0.02em] text-3xl sm:text-5xl">
+                  Sobre mí
+                </h2>
+              </BrutalistReveal>
+              <p className="mt-3 font-mono text-xs uppercase tracking-wider text-neutral-600">
+                Alba Romero Moral / Albus Westt
+              </p>
             </div>
 
             <div className="flex flex-wrap gap-3">
@@ -87,64 +79,31 @@ export function ProjectSection() {
           </div>
         </div>
 
-        {/* Lower asymmetric atelier graphic board + high-contrast interactive Aptitudes grid */}
+        {/* Lower asymmetric Archivo de confección plate + interactive Aptitudes grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-black flex flex-col group bg-white">
-            <div className="relative flex-1 min-h-[360px] sm:min-h-[430px] overflow-hidden bg-white p-6 sm:p-8 flex items-center justify-center">
-              {/* Halftone chain-link fence workshop backdrop */}
-              <img
-                src={BRAND_ASSETS.rejas}
-                alt=""
-                aria-hidden="true"
-                referrerPolicy="no-referrer"
-                className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover opacity-[0.14] mix-blend-multiply"
+            <div className="px-5 sm:px-10 py-4 border-b border-black bg-neutral-100 flex items-center justify-between gap-4">
+              <span className="font-mono text-xs font-bold uppercase tracking-widest text-black">
+                Archivo de confección
+              </span>
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[#E60000] font-semibold">
+                Telaraña / 1 of 1
+              </span>
+            </div>
+
+            <div className="relative flex-1 min-h-[320px] sm:min-h-[380px] overflow-hidden bg-white">
+              <EditorialImage
+                src={PRODUCT_IMAGES.pufferBack}
+                alt="Detalle de acolchado en telaraña en la espalda de la chaqueta Puffer de URBAN_WESTT"
+                fallbackTitle="PUFFER TELARAÑA"
+                fallbackMeta="DETALLE ESPALDA"
+                surface="light"
+                className="w-full h-full object-cover object-[52%_20%] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
-
-              {/* Pinned archive sheet featuring large spiderweb puffer back detail + Good Luck stamp */}
-              <div className="relative z-10 w-full max-w-[440px] bg-white border border-black p-4 sm:p-5 transition-transform duration-300 ease-out group-hover:-translate-y-1">
-                <img
-                  src={BRAND_ASSETS.chincheta}
-                  alt=""
-                  aria-hidden="true"
-                  referrerPolicy="no-referrer"
-                  className="pointer-events-none select-none absolute -top-6 left-1/2 -translate-x-1/2 w-11 h-auto z-20"
-                />
-
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-600 border-b border-black pb-2 mb-3">
-                  <span>ARCHIVO DE CONFECCIÓN</span>
-                  <span className="text-[#E60000] font-bold">TELARAÑA / 1 OF 1</span>
-                </div>
-
-                <div className="relative aspect-[4/3] w-full bg-white border border-black/20 overflow-hidden">
-                  <EditorialImage
-                    src={PRODUCT_IMAGES.pufferBack}
-                    alt="Detalle de acolchado en telaraña en la espalda de la chaqueta Puffer de URBAN_WESTT"
-                    fallbackTitle="PUFFER TELARAÑA"
-                    fallbackMeta="DETALLE ESPALDA"
-                    surface="light"
-                    className="w-full h-full object-cover object-[52%_20%] transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                  />
-
-                  <img
-                    src={BRAND_ASSETS.herradura}
-                    alt="Sello herradura Good Luck de URBAN_WESTT"
-                    referrerPolicy="no-referrer"
-                    className="pointer-events-none select-none absolute top-2.5 right-2.5 w-14 h-auto object-contain mix-blend-multiply"
-                  />
-                </div>
-
-                {/* Tilted archival SPECIAL price tag detail */}
-                <img
-                  src={BRAND_ASSETS.specialTag}
-                  alt="Etiqueta de archivo SPECIAL"
-                  referrerPolicy="no-referrer"
-                  className="pointer-events-none select-none absolute -bottom-4 -right-3 w-16 sm:w-20 h-auto rotate-[-6deg] mix-blend-multiply"
-                />
-              </div>
             </div>
 
             <div className="px-5 sm:px-10 py-3 border-t border-black flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-wider text-neutral-700 bg-white">
-              <span>Mesa de corte y archivo gráfico</span>
+              <span>Acolchado escultórico en taller</span>
               <span>Madrid</span>
             </div>
           </div>

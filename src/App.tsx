@@ -4,6 +4,7 @@ import { CartDrawer } from './components/CartDrawer';
 import { CatalogSection } from './components/CatalogSection';
 import { CustomOrderSection } from './components/CustomOrderSection';
 import { CvSection } from './components/CvSection';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -118,6 +119,7 @@ export default function App() {
           />
           <CustomOrderSection />
           <CvSection />
+          <FaqSection />
         </main>
 
         <Footer />
