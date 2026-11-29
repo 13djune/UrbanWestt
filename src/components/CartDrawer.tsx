@@ -179,11 +179,17 @@ export function CartDrawer({
 
                 <p className="font-sans text-sm text-neutral-200 leading-relaxed">
                   Hemos registrado tu solicitud de compra a nombre de{' '}
-                  <strong className="text-white">{orderReceipt.customerName}</strong>.
-                  Recibirás la confirmación y los datos de pago y envío en{' '}
-                  <span className="font-mono text-white">
+                  <strong className="font-semibold text-white">
+                    {orderReceipt.customerName}
+                  </strong>
+                  . Recibirás la{' '}
+                  <strong className="font-semibold text-white">
+                    confirmación y los datos de pago y envío
+                  </strong>{' '}
+                  en{' '}
+                  <strong className="font-mono font-semibold text-white">
                     {orderReceipt.customerEmail}
-                  </span>
+                  </strong>
                   .
                 </p>
 
@@ -201,9 +207,10 @@ export function CartDrawer({
 
               {orderReceipt.result.mode === 'simulated' && (
                 <p className="text-[11px] text-neutral-300 border border-white/30 p-4 leading-relaxed">
-                  Envío simulado en vista previa. Sustituye TU_ENDPOINT_AQUI en el
-                  conector de Formspree para recibir los pedidos directamente por
-                  correo electrónico.
+                  Envío simulado en vista previa. Sustituye{' '}
+                  <strong className="text-white">TU_ENDPOINT_AQUI</strong> en el conector
+                  de Formspree para recibir los pedidos directamente por correo
+                  electrónico.
                 </p>
               )}
 
@@ -222,8 +229,10 @@ export function CartDrawer({
           ) : items.length === 0 ? (
             <div className="p-8 h-full flex flex-col justify-center items-start space-y-5">
               <p className="font-sans text-base text-neutral-200 leading-relaxed">
-                Tu bolsa está vacía. Selecciona prendas del catálogo para preparar
-                tu ticket de pedido.
+                Tu bolsa está vacía. Selecciona prendas del{' '}
+                <strong className="font-semibold text-white">catálogo</strong> para
+                preparar el{' '}
+                <strong className="font-semibold text-white">resumen de tu pedido</strong>.
               </p>
               <a
                 href="#catalogo"

@@ -73,8 +73,9 @@ export function CvSection() {
               (Albus Westt). Formación en{' '}
               <strong className="text-white font-semibold">alta costura</strong> y{' '}
               <strong className="text-white font-semibold">patronaje industrial</strong>{' '}
-              combinada con experiencia en tienda en el centro de Madrid y dirección de
-              marca propia.
+              combinada con experiencia en tienda en el{' '}
+              <strong className="text-white font-semibold">centro de Madrid</strong> y{' '}
+              <strong className="text-white font-semibold">dirección de marca propia</strong>.
             </p>
 
             {/* Static compact fashion skill tags (non-interactive) */}

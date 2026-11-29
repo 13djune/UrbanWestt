@@ -230,9 +230,15 @@ export function CustomOrderSection() {
             </h2>
           </BrutalistReveal>
           <p className="mt-3 text-sm sm:text-base text-neutral-800 max-w-2xl leading-relaxed">
-            Encargos de <strong className="font-semibold text-black">intervención textil</strong> o{' '}
-            <strong className="font-semibold text-black">confección a medida</strong>. Sube tus fotos
-            de referencia directamente desde aquí y revisa el resumen técnico en vivo.
+            Encargos de{' '}
+            <strong className="font-semibold text-black">intervención textil</strong> o{' '}
+            <strong className="font-semibold text-black">confección a medida</strong>. Sube
+            tus <strong className="font-semibold text-black">fotos de referencia</strong>{' '}
+            directamente desde aquí y comprueba el{' '}
+            <strong className="font-semibold text-black">
+              resumen de tu pedido en tiempo real
+            </strong>{' '}
+            antes de enviarlo.
           </p>
         </div>
 
@@ -243,7 +249,7 @@ export function CustomOrderSection() {
               <div className="border border-black p-6 sm:p-8 space-y-5 bg-white">
                 <div className="border-b border-black pb-4 flex flex-wrap items-center justify-between gap-4">
                   <h3 className="font-display uppercase text-2xl text-black">
-                    Hoja de pedido registrada
+                    Resumen de pedido enviado
                   </h3>
                   <span className="font-mono text-xs font-bold uppercase tracking-wider bg-[#E60000] text-white px-3 py-1 tabular-nums">
                     {submittedResult.result.referenceCode}
@@ -256,16 +262,21 @@ export function CustomOrderSection() {
                     {submittedResult.snapshot.fullName}
                   </strong>
                   . Te responderemos a{' '}
-                  <span className="font-mono text-black">
+                  <strong className="font-mono font-semibold text-black">
                     {submittedResult.snapshot.email}
-                  </span>{' '}
-                  con presupuesto cerrado y plazo de taller.
+                  </strong>{' '}
+                  con{' '}
+                  <strong className="font-semibold text-black">
+                    presupuesto cerrado y plazo de taller
+                  </strong>
+                  .
                 </p>
 
                 {submittedResult.result.mode === 'simulated' && (
                   <p className="font-mono text-xs text-neutral-700 border border-black p-4 bg-neutral-100 leading-relaxed">
-                    Vista previa activa: sustituye TU_ENDPOINT_AQUI en Formspree para
-                    recibir las hojas de pedido y las fotos adjuntas por correo.
+                    Vista previa activa: sustituye{' '}
+                    <strong className="text-black">TU_ENDPOINT_AQUI</strong> en Formspree
+                    para recibir los resúmenes de pedido y las fotos adjuntas por correo.
                   </p>
                 )}
 
@@ -281,6 +292,7 @@ export function CustomOrderSection() {
               </div>
             ) : (
               <form
+                id="custom-order-form"
                 action={FORMSPREE_ENDPOINT}
                 method="POST"
                 encType="multipart/form-data"
@@ -573,7 +585,7 @@ export function CustomOrderSection() {
                 {errorMessage && (
                   <p
                     role="alert"
-                    className="font-mono text-xs uppercase tracking-wider text-[#E60000] border border-[#E60000] px-4 py-3 bg-white"
+                    className="hidden lg:block font-mono text-xs uppercase tracking-wider text-[#E60000] border border-[#E60000] px-4 py-3 bg-white"
                   >
                     {errorMessage}
                   </p>
@@ -582,30 +594,41 @@ export function CustomOrderSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="uw-btn-slide uw-btn-slide-red inline-flex items-center justify-center gap-2 w-full sm:w-auto h-12 px-8 bg-black text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider border border-black hover:border-[#E60000] disabled:opacity-50 transition-colors duration-150 whitespace-nowrap"
+                  className="hidden lg:inline-flex uw-btn-slide uw-btn-slide-red items-center justify-center gap-2 h-12 px-8 bg-black text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider border border-black hover:border-[#E60000] disabled:opacity-50 transition-colors duration-150 whitespace-nowrap"
                 >
                   <MaterialSymbol name="content_cut" className="w-4 h-4 shrink-0" />
                   <span>
-                    {isSubmitting ? 'Enviando solicitud...' : 'Enviar hoja de pedido'}
+                    {isSubmitting ? 'Enviando solicitud...' : 'Enviar resumen del pedido'}
                   </span>
                 </button>
               </form>
             )}
           </div>
 
-          {/* Right column: Sticky live workshop technical summary */}
+          {/* Right column: Sticky live client order summary (+ mobile submit button directly underneath) */}
           <div className="lg:col-span-5 px-5 sm:px-10 lg:px-12 py-10 sm:py-12 lg:sticky lg:top-20">
             <div className="border border-black bg-white">
               <div className="bg-black text-white px-5 py-4 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-wider">
                 <span className="inline-flex items-center gap-2">
                   <MaterialSymbol name="content_cut" className="w-4 h-4 text-[#E60000]" />
-                  <span>Hoja técnica de taller</span>
+                  <span>Resumen de tu pedido</span>
                 </span>
                 <span className="text-[#E60000] font-bold">
                   {submittedResult
                     ? submittedResult.result.referenceCode
-                    : 'BORRADOR EN VIVO'}
+                    : 'EN VIVO'}
                 </span>
+              </div>
+
+              <div className="px-4 py-3 border-b border-black bg-neutral-100 text-xs text-neutral-800 leading-relaxed">
+                Aquí ves el{' '}
+                <strong className="font-semibold text-black">
+                  resumen completo de tu encargo
+                </strong>{' '}
+                con lo que recibiremos en el taller.{' '}
+                <strong className="font-semibold text-black">
+                  Revísalo antes de enviarlo.
+                </strong>
               </div>
 
               <div className="divide-y divide-black font-mono text-xs">
@@ -702,11 +725,38 @@ export function CustomOrderSection() {
               <div className="p-4 border-t border-black bg-neutral-100 flex items-start gap-2 font-mono text-[11px] leading-relaxed text-neutral-800">
                 <MaterialSymbol name="schedule" className="w-4 h-4 text-[#E60000] shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-black">Plazo orientativo:</strong> entre 2 y 4
-                  semanas desde confirmación de presupuesto.
+                  <strong className="text-black">Plazo orientativo:</strong> entre{' '}
+                  <strong className="text-black">2 y 4 semanas</strong> desde confirmación
+                  de presupuesto.
                 </p>
               </div>
             </div>
+
+            {/* Mobile submit action placed AFTER the order summary so customers review before sending */}
+            {!submittedResult && (
+              <div className="lg:hidden mt-6 space-y-3">
+                {errorMessage && (
+                  <p
+                    role="alert"
+                    className="font-mono text-xs uppercase tracking-wider text-[#E60000] border border-[#E60000] px-4 py-3 bg-white"
+                  >
+                    {errorMessage}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  form="custom-order-form"
+                  disabled={isSubmitting}
+                  className="uw-btn-slide uw-btn-slide-red inline-flex items-center justify-center gap-2 w-full h-12 px-6 bg-black text-white font-mono text-xs font-bold uppercase tracking-wider border border-black hover:border-[#E60000] disabled:opacity-50 transition-colors duration-150 whitespace-nowrap"
+                >
+                  <MaterialSymbol name="content_cut" className="w-4 h-4 shrink-0" />
+                  <span>
+                    {isSubmitting ? 'Enviando solicitud...' : 'Enviar resumen del pedido'}
+                  </span>
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

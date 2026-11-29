@@ -42,7 +42,11 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
               <p className="mt-3 text-sm sm:text-base text-neutral-300 max-w-xl">
                 <strong className="text-white font-semibold">Tiradas cortas</strong> y{' '}
                 <strong className="text-white font-semibold">piezas únicas 1 of 1</strong>.
-                Pulsa cualquier prenda para ver sus detalles, medidas y elegir talla.
+                Pulsa cualquier prenda para ver sus{' '}
+                <strong className="text-white font-semibold">
+                  detalles, medidas y elegir talla
+                </strong>
+                .
               </p>
             </div>
 

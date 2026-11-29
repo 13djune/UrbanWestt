@@ -162,7 +162,24 @@ export function ProductModal({ product, onClose, onAddToCart }: ProductModalProp
               </div>
 
               <p className="text-xs sm:text-sm leading-relaxed text-neutral-800">
-                {product.description}
+                {(() => {
+                  const splitIdx = product.description.indexOf('. ');
+                  if (splitIdx === -1) {
+                    return (
+                      <strong className="font-semibold text-black">
+                        {product.description}
+                      </strong>
+                    );
+                  }
+                  return (
+                    <>
+                      <strong className="font-semibold text-black">
+                        {product.description.slice(0, splitIdx + 1)}
+                      </strong>
+                      {product.description.slice(splitIdx + 1)}
+                    </>
+                  );
+                })()}
               </p>
 
               {/* Compact 2-column technical specs grid */}

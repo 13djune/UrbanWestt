@@ -72,9 +72,16 @@ export function ProjectSection() {
               <strong className="font-bold">alta costura</strong> con el trabajo diario en taller.
             </p>
             <p className="text-sm sm:text-base leading-relaxed text-neutral-800 max-w-2xl">
-              Diseño <strong className="font-semibold text-black">siluetas urbanas escultóricas</strong>,
-              prendas intervenidas a mano y <strong className="font-semibold text-black">piezas 1 of 1</strong>{' '}
-              donde el acolchado, los apliques crudos y el corte definen toda la identidad.
+              Diseño{' '}
+              <strong className="font-semibold text-black">
+                siluetas urbanas escultóricas
+              </strong>
+              , prendas intervenidas a mano y{' '}
+              <strong className="font-semibold text-black">piezas 1 of 1</strong> donde el{' '}
+              <strong className="font-semibold text-black">
+                acolchado, los apliques crudos y el corte
+              </strong>{' '}
+              definen toda la identidad.
             </p>
           </div>
         </div>

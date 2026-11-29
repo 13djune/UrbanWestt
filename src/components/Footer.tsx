@@ -25,7 +25,11 @@ export function Footer() {
               <strong className="font-semibold text-black">
                 Moda urbana e intervención textil
               </strong>{' '}
-              por Alba Romero Moral (Albus Westt).
+              por{' '}
+              <strong className="font-semibold text-black">
+                Alba Romero Moral (Albus Westt)
+              </strong>
+              .
             </p>
           </div>
 

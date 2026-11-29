@@ -38,21 +38,23 @@ export function HeroSection() {
               </strong>{' '}
               por <strong className="text-white font-semibold">Albus Westt</strong>.
               Volúmenes escultóricos,{' '}
-              <strong className="text-white font-semibold">felpa pesada</strong>, denim
-              crudo y confección de taller en tiradas cortas.
+              <strong className="text-white font-semibold">felpa pesada</strong>,{' '}
+              <strong className="text-white font-semibold">denim crudo</strong> y
+              confección de taller en{' '}
+              <strong className="text-white font-semibold">tiradas cortas</strong>.
             </p>
 
             <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4">
               <a
                 href="#catalogo"
-                className="uw-btn-slide uw-btn-slide-white inline-flex items-center justify-center gap-2 h-12 px-7 bg-[#E60000] text-white hover:text-black font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider border border-[#E60000] hover:border-white transition-all duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap shrink-0"
+                className="uw-btn-slide uw-btn-slide-white inline-flex items-center justify-center gap-2 h-12 px-7 bg-[#E60000] text-white hover:text-black font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider border border-[#E60000] hover:border-white transition-colors duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap shrink-0"
               >
                 <MaterialSymbol name="checkroom" className="w-4 h-4 shrink-0" />
                 <span>Ver catálogo</span>
               </a>
               <a
                 href="#custom"
-                className="uw-btn-slide uw-btn-slide-white inline-flex items-center justify-center gap-2 h-12 px-7 bg-black text-white hover:text-black font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider border border-white transition-all duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap shrink-0"
+                className="uw-btn-slide uw-btn-slide-white inline-flex items-center justify-center gap-2 h-12 px-7 bg-black text-white hover:text-black font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider border border-white transition-colors duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap shrink-0"
               >
                 <MaterialSymbol name="content_cut" className="w-4 h-4 shrink-0" />
                 <span>Pedir custom</span>
@@ -65,11 +67,17 @@ export function HeroSection() {
               <p className="text-neutral-400 uppercase tracking-wider">
                 Dirección y taller
               </p>
-              <p className="mt-1 text-white">Alba Romero Moral / Albus Westt</p>
+              <p className="mt-1 text-white">
+                <strong className="font-semibold text-white">Alba Romero Moral</strong> /
+                Albus Westt
+              </p>
             </div>
             <div className="px-5 sm:px-10 lg:px-14 py-5">
               <p className="text-neutral-400 uppercase tracking-wider">Producción</p>
-              <p className="mt-1 text-white">Ediciones cortas y piezas 1 of 1</p>
+              <p className="mt-1 text-white">
+                <strong className="font-semibold text-white">Ediciones cortas</strong> y{' '}
+                <strong className="font-semibold text-white">piezas 1 of 1</strong>
+              </p>
             </div>
           </div>
         </div>
