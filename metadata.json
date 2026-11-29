@@ -1,0 +1,6 @@
+{
+  "name": "URBAN_WESTT — Albus Westt",
+  "description": "Moda urbana, intervención textil y piezas limitadas hechas en taller por Albus Westt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo Black", "Archivo", sans-serif;
+  --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-crimson: #E60000;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-radius: 0px !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: #000000;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-offset: 2px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #E60000;
+  }
+}
+
+@media (pointer: fine) {
+  html.uw-needle-cursor,
+  html.uw-needle-cursor *,
+  html.uw-needle-cursor *::before,
+  html.uw-needle-cursor *::after {
+    cursor: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brutalist kinetic marquee ribbon (compositor-only GPU transform) */
+@keyframes uw-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.uw-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: uw-marquee 28s linear infinite;
+}
+
+.uw-marquee-wrap:hover .uw-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Brutalist sliding ink-curtain button animation */
+.uw-btn-slide {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.uw-btn-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.uw-btn-slide:hover::before,
+.uw-btn-slide:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.uw-btn-slide-white::before {
+  background-color: #ffffff;
+}
+
+.uw-btn-slide-red::before {
+  background-color: #E60000;
+}
+
+.uw-btn-slide-black::before {
+  background-color: #000000;
+}
+
+/* Sliding crimson stitch seam underline on cards and CV rows */
+.uw-seam-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .uw-seam-bar,
+.group:focus-within .uw-seam-bar {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uw-marquee-track {
+    animation: none;
+  }
+  .uw-btn-slide::before,
+  .uw-seam-bar {
+    transition: none;
+  }
+}
