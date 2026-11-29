@@ -57,7 +57,7 @@ export function CvSection() {
       data-surface="dark"
       className="bg-black text-white border-b border-white"
     >
-      <div className="max-w-[1440px] mx-auto">
+      <div className="w-full">
         {/* Top CV header row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-white/25">
           <div className="lg:col-span-7 px-5 sm:px-10 lg:px-14 py-12 sm:py-16 border-b lg:border-b-0 lg:border-r border-white/25">

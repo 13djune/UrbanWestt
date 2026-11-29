@@ -6,7 +6,7 @@ export function Footer() {
 
   return (
     <footer data-surface="light" className="bg-white text-black">
-      <div className="max-w-[1440px] mx-auto">
+      <div className="w-full">
         <div className="grid grid-cols-1 md:grid-cols-12 border-b border-black">
           <div className="md:col-span-5 px-5 sm:px-10 lg:px-14 py-10 border-b md:border-b-0 md:border-r border-black">
             <a

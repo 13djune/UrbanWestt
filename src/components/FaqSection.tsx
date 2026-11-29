@@ -122,10 +122,10 @@ export function FaqSection() {
       data-surface="light"
       className="bg-white text-black border-b border-black"
     >
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12">
         {/* Left header column */}
-        <div className="lg:col-span-4 px-5 sm:px-10 lg:px-14 py-12 sm:py-16 border-b lg:border-b-0 lg:border-r border-black flex flex-col justify-between gap-8">
-          <div>
+        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-black flex flex-col justify-between">
+          <div className="px-5 sm:px-10 lg:px-14 py-12 sm:py-16">
             <BrutalistReveal>
               <h2 className="font-display uppercase text-black leading-[0.95] tracking-[-0.02em] text-3xl sm:text-5xl">
                 FAQs
@@ -141,7 +141,7 @@ export function FaqSection() {
             </p>
           </div>
 
-          <div className="pt-4 border-t border-black/20 space-y-3">
+          <div className="px-5 sm:px-10 lg:px-14 py-8 border-t border-black space-y-3">
             <p className="font-mono text-xs uppercase tracking-wider text-neutral-600">
               ¿Tienes otra consulta?
             </p>

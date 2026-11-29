@@ -222,7 +222,7 @@ export function CustomOrderSection() {
       data-surface="light"
       className="bg-white text-black border-b border-black"
     >
-      <div className="max-w-[1440px] mx-auto">
+      <div className="w-full">
         <div className="px-5 sm:px-10 lg:px-14 pt-14 sm:pt-18 pb-8 border-b border-black">
           <BrutalistReveal>
             <h2 className="font-display uppercase text-black leading-[0.95] tracking-[-0.02em] text-3xl sm:text-5xl">
@@ -242,7 +242,7 @@ export function CustomOrderSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Left column: Interactive workshop order form */}
           <div className="lg:col-span-7 px-5 sm:px-10 lg:px-14 py-10 sm:py-12 border-b lg:border-b-0 lg:border-r border-black">
             {submittedResult ? (
@@ -605,9 +605,9 @@ export function CustomOrderSection() {
             )}
           </div>
 
-          {/* Right column: Sticky live client order summary (+ mobile submit button directly underneath) */}
-          <div className="lg:col-span-5 px-5 sm:px-10 lg:px-12 py-10 sm:py-12 lg:sticky lg:top-20">
-            <div className="border border-black bg-white">
+          {/* Right column: Live client order summary (+ mobile submit button directly underneath) */}
+          <div className="lg:col-span-5 px-5 sm:px-10 lg:px-12 py-10 sm:py-12">
+            <div className="border border-black bg-white lg:sticky lg:top-20">
               <div className="bg-black text-white px-5 py-4 flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-wider">
                 <span className="inline-flex items-center gap-2">
                   <MaterialSymbol name="content_cut" className="w-4 h-4 text-[#E60000]" />

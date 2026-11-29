@@ -52,7 +52,7 @@ export function Header({ cartCount, onOpenCart }: HeaderProps) {
       data-surface="dark"
       className="fixed top-0 inset-x-0 z-40 bg-black text-white border-b border-white/25"
     >
-      <div className="max-w-[1440px] mx-auto h-16 px-4 sm:px-8 flex items-center justify-between gap-8">
+      <div className="w-full h-16 px-5 sm:px-10 lg:px-14 flex items-center justify-between gap-8">
         {/* Zone 1: Authentic white liquid URBAN WEST brand mark */}
         <a
           href="#inicio"

@@ -29,7 +29,7 @@ export function ProjectSection() {
       data-surface="light"
       className="bg-white text-black border-b border-black"
     >
-      <div className="max-w-[1440px] mx-auto">
+      <div className="w-full">
         {/* Asymmetric top About split — clean typography, zero overlapping graphics */}
         <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-black">
           <div className="lg:col-span-5 px-5 sm:px-10 lg:px-14 py-12 sm:py-16 border-b lg:border-b-0 lg:border-r border-black flex flex-col justify-between gap-8">

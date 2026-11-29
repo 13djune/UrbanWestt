@@ -29,7 +29,7 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
       data-surface="dark"
       className="bg-black text-white border-b border-white"
     >
-      <div className="max-w-[1440px] mx-auto">
+      <div className="w-full">
         {/* Top catalog header & filter strip */}
         <div className="px-5 sm:px-10 lg:px-14 pt-14 sm:pt-20 pb-8 border-b border-white/25">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

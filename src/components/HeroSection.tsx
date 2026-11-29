@@ -21,7 +21,7 @@ export function HeroSection() {
       data-surface="dark"
       className="pt-16 bg-black text-white border-b border-white"
     >
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100vh-6.5rem)] items-stretch">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100vh-6.5rem)] items-stretch">
         {/* Left editorial typography grid — URBAN WEST written boldly */}
         <div className="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white">
           <div className="px-5 sm:px-10 lg:px-14 pt-12 sm:pt-16 lg:pt-20 pb-10 sm:pb-14">
