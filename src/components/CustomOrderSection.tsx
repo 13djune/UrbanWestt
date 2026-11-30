@@ -1064,13 +1064,13 @@ export function CustomOrderSection() {
           {/* ========================================================================= */}
           <div className="lg:col-span-5 px-5 sm:px-8 lg:px-10 py-10 sm:py-12 lg:py-16 bg-neutral-100">
             <div className="mx-auto w-full max-w-[380px] lg:sticky lg:top-20">
-              {/* Fixed-height, overflow-hidden brutalist receipt block */}
+              {/* Fixed-height, overflow-hidden brutalist receipt block structured with strict CSS Grid */}
               <div
                 aria-label={t('Resumen del pedido en formato ticket', 'Order summary receipt ticket')}
-                className="w-full h-[468px] overflow-hidden bg-white text-black border border-black shadow-[6px_6px_0px_#000000] font-mono flex flex-col justify-between select-none"
+                className="w-full h-[468px] overflow-hidden bg-white text-black border border-black shadow-[6px_6px_0px_#000000] font-mono grid grid-rows-[auto_1fr_auto] select-none"
               >
-                {/* Top SVG dotted perforation border */}
-                <div className="shrink-0 bg-white">
+                {/* ROW 1: Top SVG dotted perforation border + Strict CSS Grid Header */}
+                <div className="bg-white overflow-hidden">
                   <svg
                     viewBox="0 0 380 10"
                     preserveAspectRatio="none"
@@ -1090,27 +1090,24 @@ export function CustomOrderSection() {
                     />
                   </svg>
 
-                  {/* Minimalist Receipt Header */}
-                  <div className="px-5 pt-2.5 pb-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-black">
-                        URBAN_WESTT
-                      </span>
-                      <span className="bg-[#E60000] text-white text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 tabular-nums">
-                        {submittedResult
-                          ? submittedResult.result.referenceCode
-                          : t('TICKET', 'TICKET')}
-                      </span>
-                    </div>
+                  <div className="px-5 pt-2.5 pb-2 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1">
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-black truncate">
+                      URBAN_WESTT
+                    </span>
+                    <span className="bg-[#E60000] text-white text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 tabular-nums justify-self-end">
+                      {submittedResult
+                        ? submittedResult.result.referenceCode
+                        : t('TICKET', 'TICKET')}
+                    </span>
 
-                    <div className="mt-1 flex items-center justify-between gap-2 text-[10px] uppercase tracking-wider text-neutral-500 tabular-nums">
-                      <span>{t('RESUMEN DE PEDIDO // MADRID', 'ORDER SUMMARY // MADRID')}</span>
-                      <span>
-                        {new Date().toLocaleDateString(
-                          lang === 'en' ? 'en-GB' : 'es-ES'
-                        )}
-                      </span>
-                    </div>
+                    <span className="text-[10px] uppercase tracking-wider text-neutral-500 truncate">
+                      {t('RESUMEN DE PEDIDO // MADRID', 'ORDER SUMMARY // MADRID')}
+                    </span>
+                    <span className="text-[10px] uppercase tracking-wider text-neutral-500 tabular-nums justify-self-end">
+                      {new Date().toLocaleDateString(
+                        lang === 'en' ? 'en-GB' : 'es-ES'
+                      )}
+                    </span>
                   </div>
 
                   {/* SVG Dotted Horizontal Rule */}
@@ -1133,133 +1130,103 @@ export function CustomOrderSection() {
                   </svg>
                 </div>
 
-                {/* Ultra-minimalist Monospace Table Body (Fixed Rows, Zero Overflow) */}
-                <div className="px-5 py-1.5 flex-1 overflow-hidden flex flex-col justify-center">
-                  <table className="w-full table-fixed border-collapse font-mono text-[11px]">
-                    <colgroup>
-                      <col className="w-[34%]" />
-                      <col className="w-[66%]" />
-                    </colgroup>
-                    <tbody className="divide-y divide-dotted divide-black/25">
-                      <tr className="h-[29px]">
-                        <th
-                          scope="row"
-                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
-                        >
-                          {t('PRENDA', 'GARMENT')}
-                        </th>
-                        <td className="text-right font-bold uppercase text-black truncate">
-                          {localizeGarment(activeData.baseGarment)}
-                        </td>
-                      </tr>
+                {/* ROW 2: Strict CSS Grid Monospace Data Matrix (Fixed Tracks, Zero Scroll, Overflow Hidden) */}
+                <div className="px-5 py-1.5 overflow-hidden grid grid-rows-[44px_1fr] gap-1">
+                  {/* Top 2-column primary garment & size grid */}
+                  <div className="grid grid-cols-[1fr_92px] border border-black bg-neutral-50 divide-x divide-black overflow-hidden">
+                    <div className="px-2.5 py-1 grid grid-rows-[auto_1fr] items-center overflow-hidden">
+                      <span className="text-[9px] uppercase tracking-widest text-neutral-500 truncate">
+                        {t('PRENDA BASE', 'BASE GARMENT')}
+                      </span>
+                      <strong className="text-xs font-bold uppercase text-black truncate">
+                        {localizeGarment(activeData.baseGarment)}
+                      </strong>
+                    </div>
+                    <div className="px-2.5 py-1 grid grid-rows-[auto_1fr] items-center text-right overflow-hidden">
+                      <span className="text-[9px] uppercase tracking-widest text-neutral-500 truncate">
+                        {t('TALLA', 'SIZE')}
+                      </span>
+                      <strong className="text-xs font-bold uppercase text-black tabular-nums truncate">
+                        {localizeSize(activeData.size)}
+                      </strong>
+                    </div>
+                  </div>
 
-                      <tr className="h-[29px]">
-                        <th
-                          scope="row"
-                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
-                        >
-                          {t('TALLA', 'SIZE')}
-                        </th>
-                        <td className="text-right font-bold uppercase text-black tabular-nums truncate">
-                          {localizeSize(activeData.size)}
-                        </td>
-                      </tr>
+                  {/* Strict 7-row CSS Grid key/value alignment matrix */}
+                  <dl className="grid grid-rows-7 divide-y divide-dotted divide-black/25 text-[11px] overflow-hidden">
+                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                        {t('TÉCNICA', 'TECHNIQUE')}
+                      </dt>
+                      <dd className="text-right font-bold uppercase text-[#E60000] truncate">
+                        {activeData.interventions.length > 0
+                          ? activeData.interventions
+                              .map(localizeIntervention)
+                              .join(' + ')
+                          : '—'}
+                      </dd>
+                    </div>
 
-                      <tr className="h-[29px]">
-                        <th
-                          scope="row"
-                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
-                        >
-                          {t('TÉCNICA', 'TECHNIQUE')}
-                        </th>
-                        <td className="text-right font-bold uppercase text-[#E60000] truncate">
-                          {activeData.interventions.length > 0
-                            ? activeData.interventions
-                                .map(localizeIntervention)
-                                .join(' + ')
-                            : '—'}
-                        </td>
-                      </tr>
+                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                        {t('CLIENTE', 'CLIENT')}
+                      </dt>
+                      <dd className="text-right font-semibold text-black truncate">
+                        {activeData.fullName.trim() || '—'}
+                      </dd>
+                    </div>
 
-                      <tr className="h-[29px]">
-                        <th
-                          scope="row"
-                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
-                        >
-                          {t('CLIENTE', 'CLIENT')}
-                        </th>
-                        <td className="text-right font-semibold text-black truncate">
-                          {activeData.fullName.trim() || '—'}
-                        </td>
-                      </tr>
+                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                        EMAIL
+                      </dt>
+                      <dd className="text-right text-black truncate">
+                        {activeData.email.trim() || '—'}
+                      </dd>
+                    </div>
 
-                      <tr className="h-[29px]">
-                        <th
-                          scope="row"
-                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
-                        >
-                          EMAIL
-                        </th>
-                        <td className="text-right text-black truncate">
-                          {activeData.email.trim() || '—'}
-                        </td>
-                      </tr>
+                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                        INSTAGRAM
+                      </dt>
+                      <dd className="text-right text-black truncate">
+                        {activeData.instagram.trim() || '—'}
+                      </dd>
+                    </div>
 
-                      <tr className="h-[29px]">
-                        <th
-                          scope="row"
-                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
-                        >
-                          INSTAGRAM
-                        </th>
-                        <td className="text-right text-black truncate">
-                          {activeData.instagram.trim() || '—'}
-                        </td>
-                      </tr>
+                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                        {t('ENVÍO', 'SHIPPING')}
+                      </dt>
+                      <dd className="text-right text-black truncate">
+                        {activeData.shippingAddress.trim() || '—'}
+                      </dd>
+                    </div>
 
-                      <tr className="h-[29px]">
-                        <th
-                          scope="row"
-                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
-                        >
-                          {t('ENVÍO', 'SHIPPING')}
-                        </th>
-                        <td className="text-right text-black truncate">
-                          {activeData.shippingAddress.trim() || '—'}
-                        </td>
-                      </tr>
+                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                        {t('ARCHIVOS', 'FILES')}
+                      </dt>
+                      <dd className="text-right text-black tabular-nums truncate">
+                        {activeData.referencePhotos.length}/{MAX_PHOTOS}{' '}
+                        {t('FOTOS', 'PHOTOS')}
+                        {activeData.referenceUrl.trim() ? ' + URL' : ''}
+                      </dd>
+                    </div>
 
-                      <tr className="h-[29px]">
-                        <th
-                          scope="row"
-                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
-                        >
-                          {t('ARCHIVOS', 'FILES')}
-                        </th>
-                        <td className="text-right text-black tabular-nums truncate">
-                          {activeData.referencePhotos.length}/{MAX_PHOTOS}{' '}
-                          {t('FOTOS', 'PHOTOS')}
-                          {activeData.referenceUrl.trim() ? ' + URL' : ''}
-                        </td>
-                      </tr>
-
-                      <tr className="h-[29px]">
-                        <th
-                          scope="row"
-                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
-                        >
-                          {t('IDEA', 'NOTES')}
-                        </th>
-                        <td className="text-right text-black truncate">
-                          {activeData.description.trim() || '—'}
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                        {t('IDEA', 'NOTES')}
+                      </dt>
+                      <dd className="text-right text-black truncate">
+                        {activeData.description.trim() || '—'}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
 
-                {/* Bottom Receipt Totals + Barcode + SVG Dotted Border */}
-                <div className="shrink-0 bg-neutral-50">
+                {/* ROW 3: Bottom Receipt Totals Grid + Barcode + SVG Dotted Border */}
+                <div className="bg-neutral-50 overflow-hidden">
                   {/* SVG Dotted Horizontal Rule */}
                   <svg
                     viewBox="0 0 380 4"
@@ -1279,15 +1246,15 @@ export function CustomOrderSection() {
                     />
                   </svg>
 
-                  <div className="px-5 py-2.5 space-y-2">
-                    <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-wider tabular-nums">
-                      <span className="text-neutral-500">
+                  <div className="px-5 py-2 grid grid-rows-[auto_auto] gap-2">
+                    <div className="grid grid-cols-2 items-center gap-2 text-[10px] uppercase tracking-wider tabular-nums border-b border-black/15 pb-1.5">
+                      <span className="text-neutral-500 truncate">
                         {t('PLAZO:', 'LEAD TIME:')}{' '}
                         <strong className="text-black">
                           {t('2-4 SEMANAS', '2-4 WEEKS')}
                         </strong>
                       </span>
-                      <span className="text-neutral-500">
+                      <span className="text-neutral-500 text-right truncate">
                         {t('TOTAL:', 'TOTAL:')}{' '}
                         <strong className="text-[#E60000] font-bold">
                           {t('A MEDIDA', 'CUSTOM QUOTE')}
@@ -1295,11 +1262,11 @@ export function CustomOrderSection() {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 pt-1 border-t border-black/15">
+                    <div className="grid grid-cols-[1fr_auto] items-center gap-3">
                       <svg
                         viewBox="0 0 200 18"
                         aria-hidden="true"
-                        className="w-40 h-4 text-black shrink-0"
+                        className="w-40 h-4 text-black"
                       >
                         <g fill="currentColor">
                           <rect x="0" y="0" width="3" height="18" />
