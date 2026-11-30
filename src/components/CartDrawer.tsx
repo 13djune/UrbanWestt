@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { formatEur } from '../data/catalog';
 import {
   FORMSPREE_ENDPOINT,
@@ -40,6 +41,7 @@ export function CartDrawer({
   onRemoveItem,
   onClearCart,
 }: CartDrawerProps) {
+  const { t, localizeSize } = useLanguage();
   const [step, setStep] = useState<'bag' | 'checkout' | 'confirmed'>('bag');
   const [checkout, setCheckout] = useState<CheckoutFormState>(EMPTY_CHECKOUT);
   const [submitting, setSubmitting] = useState(false);
@@ -82,7 +84,12 @@ export function CartDrawer({
     setError('');
 
     if (!checkout.name.trim() || !checkout.email.trim() || !checkout.address.trim()) {
-      setError('Introduce tu nombre, correo electrónico y dirección de envío.');
+      setError(
+        t(
+          'Introduce tu nombre, correo electrónico y dirección de envío.',
+          'Please enter your name, email address, and shipping address.'
+        )
+      );
       return;
     }
 
@@ -126,7 +133,7 @@ export function CartDrawer({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Bolsa de taller"
+      aria-label={t('Bolsa de taller', 'Atelier Bag')}
       data-surface="dark"
       onClick={onClose}
       className="fixed inset-0 z-50 bg-black/75 flex justify-end"
@@ -141,20 +148,22 @@ export function CartDrawer({
           <div>
             <h2 className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-white">
               <MaterialSymbol name="shopping_bag" className="w-4 h-4 text-[#E60000]" />
-              <span>Bolsa de taller</span>
+              <span>{t('Bolsa de taller', 'Atelier Bag')}</span>
             </h2>
             <p className="text-[11px] uppercase tracking-wider text-neutral-400 tabular-nums mt-0.5">
               URBAN_WESTT / {totalCount}{' '}
-              {totalCount === 1 ? 'unidad' : 'unidades'}
+              {totalCount === 1
+                ? t('unidad', 'item')
+                : t('unidades', 'items')}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 h-9 px-3 border border-white text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black transition-colors duration-150"
+            className="inline-flex items-center justify-center gap-1.5 h-10 px-4 border border-white text-xs uppercase tracking-wider text-white hover:bg-white hover:text-black cursor-pointer select-none transition-colors duration-150"
           >
-            <MaterialSymbol name="close" className="w-4 h-4" />
-            <span>Cerrar</span>
+            <MaterialSymbol name="close" className="w-4 h-4 pointer-events-none" />
+            <span className="pointer-events-none">{t('Cerrar', 'Close')}</span>
           </button>
         </div>
 
@@ -165,7 +174,7 @@ export function CartDrawer({
               <div className="border border-white p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-white/25 pb-3">
                   <span className="text-xs uppercase tracking-wider text-neutral-400">
-                    Referencia
+                    {t('Referencia', 'Reference')}
                   </span>
                   <span className="text-xs font-bold bg-[#E60000] text-white px-2.5 py-1 tabular-nums">
                     {orderReceipt.result.referenceCode}
@@ -174,32 +183,51 @@ export function CartDrawer({
 
                 <h3 className="inline-flex items-center gap-2 font-display text-xl uppercase text-white">
                   <MaterialSymbol name="check_box" className="w-5 h-5 text-[#E60000]" />
-                  <span>Pedido confirmado</span>
+                  <span>{t('Pedido confirmado', 'Order confirmed')}</span>
                 </h3>
 
                 <p className="font-sans text-sm text-neutral-200 leading-relaxed">
-                  Hemos registrado tu solicitud de compra a nombre de{' '}
-                  <strong className="font-semibold text-white">
-                    {orderReceipt.customerName}
-                  </strong>
-                  . Recibirás la{' '}
-                  <strong className="font-semibold text-white">
-                    confirmación y los datos de pago y envío
-                  </strong>{' '}
-                  en{' '}
-                  <strong className="font-mono font-semibold text-white">
-                    {orderReceipt.customerEmail}
-                  </strong>
-                  .
+                  {t(
+                    <>
+                      Hemos registrado tu solicitud de compra a nombre de{' '}
+                      <strong className="font-semibold text-white">
+                        {orderReceipt.customerName}
+                      </strong>
+                      . Recibirás la{' '}
+                      <strong className="font-semibold text-white">
+                        confirmación y los datos de pago y envío
+                      </strong>{' '}
+                      en{' '}
+                      <strong className="font-mono font-semibold text-white">
+                        {orderReceipt.customerEmail}
+                      </strong>
+                      .
+                    </>,
+                    <>
+                      We have registered your purchase request under{' '}
+                      <strong className="font-semibold text-white">
+                        {orderReceipt.customerName}
+                      </strong>
+                      . You will receive{' '}
+                      <strong className="font-semibold text-white">
+                        confirmation plus payment and shipping details
+                      </strong>{' '}
+                      at{' '}
+                      <strong className="font-mono font-semibold text-white">
+                        {orderReceipt.customerEmail}
+                      </strong>
+                      .
+                    </>
+                  )}
                 </p>
 
                 <div className="border-t border-white/25 pt-3 space-y-1.5 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-neutral-400">Prendas</span>
+                    <span className="text-neutral-400">{t('Prendas', 'Items')}</span>
                     <span className="tabular-nums">{orderReceipt.itemCount}</span>
                   </div>
                   <div className="flex justify-between text-sm font-bold">
-                    <span>Total registrado</span>
+                    <span>{t('Total registrado', 'Registered total')}</span>
                     <span className="tabular-nums">{formatEur(orderReceipt.total)}</span>
                   </div>
                 </div>
@@ -207,10 +235,19 @@ export function CartDrawer({
 
               {orderReceipt.result.mode === 'simulated' && (
                 <p className="text-[11px] text-neutral-300 border border-white/30 p-4 leading-relaxed">
-                  Envío simulado en vista previa. Sustituye{' '}
-                  <strong className="text-white">TU_ENDPOINT_AQUI</strong> en el conector
-                  de Formspree para recibir los pedidos directamente por correo
-                  electrónico.
+                  {t(
+                    <>
+                      Envío simulado en vista previa. Sustituye{' '}
+                      <strong className="text-white">TU_ENDPOINT_AQUI</strong> en el
+                      conector de Formspree para recibir los pedidos directamente por
+                      correo electrónico.
+                    </>,
+                    <>
+                      Simulated submission in preview mode. Replace{' '}
+                      <strong className="text-white">TU_ENDPOINT_AQUI</strong> in the
+                      Formspree connector to receive orders directly by email.
+                    </>
+                  )}
                 </p>
               )}
 
@@ -223,23 +260,36 @@ export function CartDrawer({
                 }}
                 className="w-full h-11 bg-white text-black text-xs font-bold uppercase tracking-wider border border-white hover:bg-[#E60000] hover:text-white hover:border-[#E60000] transition-colors duration-150"
               >
-                Volver a la tienda
+                {t('Volver a la tienda', 'Return to store')}
               </button>
             </div>
           ) : items.length === 0 ? (
             <div className="p-8 h-full flex flex-col justify-center items-start space-y-5">
               <p className="font-sans text-base text-neutral-200 leading-relaxed">
-                Tu bolsa está vacía. Selecciona prendas del{' '}
-                <strong className="font-semibold text-white">catálogo</strong> para
-                preparar el{' '}
-                <strong className="font-semibold text-white">resumen de tu pedido</strong>.
+                {t(
+                  <>
+                    Tu bolsa está vacía. Selecciona prendas del{' '}
+                    <strong className="font-semibold text-white">catálogo</strong> para
+                    preparar el{' '}
+                    <strong className="font-semibold text-white">
+                      resumen de tu pedido
+                    </strong>
+                    .
+                  </>,
+                  <>
+                    Your bag is empty. Select garments from the{' '}
+                    <strong className="font-semibold text-white">catalog</strong> to
+                    prepare your{' '}
+                    <strong className="font-semibold text-white">order summary</strong>.
+                  </>
+                )}
               </p>
               <a
                 href="#catalogo"
                 onClick={onClose}
                 className="inline-flex items-center justify-center h-11 px-6 bg-white text-black text-xs font-bold uppercase tracking-wider border border-white hover:bg-[#E60000] hover:text-white hover:border-[#E60000] transition-colors duration-150"
               >
-                Ir al catálogo
+                {t('Ir al catálogo', 'Go to catalog')}
               </a>
             </div>
           ) : step === 'bag' ? (
@@ -273,7 +323,7 @@ export function CartDrawer({
                           {item.name}
                         </h3>
                         <p className="text-[11px] text-neutral-400 uppercase mt-0.5">
-                          Talla: {item.size} / {item.sku}
+                          {t('Talla', 'Size')}: {localizeSize(item.size)} / {item.sku}
                         </p>
                       </div>
                       <span className="text-xs font-semibold text-white tabular-nums shrink-0">
@@ -282,40 +332,45 @@ export function CartDrawer({
                     </div>
 
                     <div className="flex items-center justify-between gap-3 pt-1">
-                      <div className="inline-flex items-center border border-white/40">
+                      <div className="inline-flex items-stretch h-9 border border-white/50">
                         <button
                           type="button"
-                          aria-label={`Reducir cantidad de ${item.name}`}
+                          aria-label={`${t('Reducir cantidad de', 'Decrease quantity of')} ${item.name}`}
                           onClick={() =>
                             onUpdateQuantity(item.productId, item.size, -1)
                           }
-                          className="w-8 h-8 flex items-center justify-center text-white hover:bg-white hover:text-black transition-colors duration-150"
+                          className="w-9 h-full inline-flex items-center justify-center text-white hover:bg-white hover:text-black cursor-pointer select-none transition-colors duration-150"
                         >
-                          -
+                          <span className="pointer-events-none">-</span>
                         </button>
-                        <span className="w-8 h-8 flex items-center justify-center text-xs tabular-nums border-x border-white/40">
+                        <span className="w-9 h-full inline-flex items-center justify-center text-xs tabular-nums border-x border-white/40 select-none">
                           {item.quantity}
                         </span>
                         <button
                           type="button"
-                          aria-label={`Aumentar cantidad de ${item.name}`}
+                          aria-label={`${t('Aumentar cantidad de', 'Increase quantity of')} ${item.name}`}
                           disabled={item.isOneOfOne && item.quantity >= 1}
                           onClick={() =>
                             onUpdateQuantity(item.productId, item.size, 1)
                           }
-                          className="w-8 h-8 flex items-center justify-center text-white hover:bg-white hover:text-black disabled:opacity-30 transition-colors duration-150"
+                          className="w-9 h-full inline-flex items-center justify-center text-white hover:bg-white hover:text-black disabled:opacity-30 cursor-pointer select-none transition-colors duration-150"
                         >
-                          +
+                          <span className="pointer-events-none">+</span>
                         </button>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => onRemoveItem(item.productId, item.size)}
-                        className="inline-flex items-center gap-1 text-[11px] uppercase tracking-wider text-neutral-400 hover:text-[#E60000] transition-colors duration-150"
+                        className="min-h-[36px] px-3 py-1.5 border border-white/25 hover:border-[#E60000] hover:bg-[#E60000] hover:text-white inline-flex items-center justify-center gap-1.5 text-[11px] uppercase tracking-wider text-neutral-300 cursor-pointer select-none transition-colors duration-150"
                       >
-                        <MaterialSymbol name="delete" className="w-3.5 h-3.5" />
-                        <span>Quitar</span>
+                        <MaterialSymbol
+                          name="delete"
+                          className="w-3.5 h-3.5 pointer-events-none"
+                        />
+                        <span className="pointer-events-none">
+                          {t('Quitar', 'Remove')}
+                        </span>
                       </button>
                     </div>
                   </div>
@@ -333,7 +388,7 @@ export function CartDrawer({
             >
               <div className="flex items-center justify-between border-b border-white/25 pb-3">
                 <span className="text-xs uppercase tracking-wider text-white font-semibold">
-                  Datos de envío y contacto
+                  {t('Datos de envío y contacto', 'Shipping & contact details')}
                 </span>
                 <button
                   type="button"
@@ -341,9 +396,11 @@ export function CartDrawer({
                     setStep('bag');
                     setError('');
                   }}
-                  className="text-[11px] uppercase text-neutral-400 hover:text-white"
+                  className="min-h-[36px] px-3 py-1.5 border border-white/35 hover:border-white hover:bg-white hover:text-black inline-flex items-center justify-center text-[11px] uppercase text-neutral-200 cursor-pointer select-none transition-colors duration-150"
                 >
-                  Volver a bolsa
+                  <span className="pointer-events-none">
+                    {t('Volver a bolsa', 'Back to bag')}
+                  </span>
                 </button>
               </div>
 
@@ -352,7 +409,7 @@ export function CartDrawer({
                   htmlFor="checkout-name"
                   className="block text-[11px] uppercase tracking-wider text-neutral-300 mb-1.5"
                 >
-                  Nombre completo *
+                  {t('Nombre completo *', 'Full name *')}
                 </label>
                 <input
                   id="checkout-name"
@@ -361,7 +418,7 @@ export function CartDrawer({
                   required
                   value={checkout.name}
                   onChange={(e) => setCheckout({ ...checkout, name: e.target.value })}
-                  placeholder="Nombre y apellidos"
+                  placeholder={t('Nombre y apellidos', 'First and last name')}
                   className="w-full h-11 px-3 bg-black text-white border border-white/60 text-xs font-mono placeholder:text-neutral-500 focus:border-[#E60000]"
                 />
               </div>
@@ -371,7 +428,7 @@ export function CartDrawer({
                   htmlFor="checkout-email"
                   className="block text-[11px] uppercase tracking-wider text-neutral-300 mb-1.5"
                 >
-                  Email *
+                  {t('Email *', 'Email *')}
                 </label>
                 <input
                   id="checkout-email"
@@ -380,7 +437,7 @@ export function CartDrawer({
                   required
                   value={checkout.email}
                   onChange={(e) => setCheckout({ ...checkout, email: e.target.value })}
-                  placeholder="nombre@correo.com"
+                  placeholder={t('nombre@correo.com', 'name@email.com')}
                   className="w-full h-11 px-3 bg-black text-white border border-white/60 text-xs placeholder:text-neutral-500 focus:border-[#E60000]"
                 />
               </div>
@@ -390,7 +447,7 @@ export function CartDrawer({
                   htmlFor="checkout-address"
                   className="block text-[11px] uppercase tracking-wider text-neutral-300 mb-1.5"
                 >
-                  Dirección de envío *
+                  {t('Dirección de envío *', 'Shipping address *')}
                 </label>
                 <textarea
                   id="checkout-address"
@@ -401,7 +458,10 @@ export function CartDrawer({
                   onChange={(e) =>
                     setCheckout({ ...checkout, address: e.target.value })
                   }
-                  placeholder="Calle, número, piso, código postal y ciudad"
+                  placeholder={t(
+                    'Calle, número, piso, código postal y ciudad',
+                    'Street, number, apt, postal code, and city'
+                  )}
                   className="w-full p-3 bg-black text-white border border-white/60 text-xs font-mono placeholder:text-neutral-500 focus:border-[#E60000] resize-none"
                 />
               </div>
@@ -411,7 +471,7 @@ export function CartDrawer({
                   htmlFor="checkout-notes"
                   className="block text-[11px] uppercase tracking-wider text-neutral-300 mb-1.5"
                 >
-                  Notas para el taller (opcional)
+                  {t('Notas para el taller (opcional)', 'Atelier notes (optional)')}
                 </label>
                 <textarea
                   id="checkout-notes"
@@ -419,20 +479,25 @@ export function CartDrawer({
                   rows={2}
                   value={checkout.notes}
                   onChange={(e) => setCheckout({ ...checkout, notes: e.target.value })}
-                  placeholder="Horario de entrega o comentario adicional"
+                  placeholder={t(
+                    'Horario de entrega o comentario adicional',
+                    'Delivery schedule or additional comments'
+                  )}
                   className="w-full p-3 bg-black text-white border border-white/60 text-xs font-mono placeholder:text-neutral-500 focus:border-[#E60000] resize-none"
                 />
               </div>
 
               <div className="border border-white/25 p-3.5 space-y-1.5 text-[11px]">
-                <p className="uppercase text-neutral-400">Resumen del desglose</p>
+                <p className="uppercase text-neutral-400">
+                  {t('Resumen del desglose', 'Itemized summary')}
+                </p>
                 {items.map((item) => (
                   <div
                     key={`${item.productId}-${item.size}`}
                     className="flex justify-between gap-2 text-neutral-200"
                   >
                     <span className="truncate">
-                      {item.quantity}x {item.name} ({item.size})
+                      {item.quantity}x {item.name} ({localizeSize(item.size)})
                     </span>
                     <span className="tabular-nums shrink-0">
                       {formatEur(item.priceEur * item.quantity)}
@@ -460,12 +525,12 @@ export function CartDrawer({
               <div className="flex justify-between text-neutral-400">
                 <span className="inline-flex items-center gap-1.5 uppercase">
                   <MaterialSymbol name="local_shipping" className="w-3.5 h-3.5" />
-                  <span>Envío</span>
+                  <span>{t('Envío', 'Shipping')}</span>
                 </span>
-                <span>Confirmado por correo</span>
+                <span>{t('Confirmado por correo', 'Confirmed via email')}</span>
               </div>
               <div className="flex justify-between text-base font-bold text-white pt-1 border-t border-white/20">
-                <span className="uppercase">Subtotal</span>
+                <span className="uppercase">{t('Subtotal', 'Subtotal')}</span>
                 <span className="tabular-nums">{formatEur(subtotal)}</span>
               </div>
             </div>
@@ -476,7 +541,7 @@ export function CartDrawer({
                 onClick={() => setStep('checkout')}
                 className="w-full h-12 bg-[#E60000] text-white text-xs font-bold uppercase tracking-wider border border-[#E60000] hover:bg-white hover:text-black hover:border-white transition-colors duration-150"
               >
-                Tramitar pedido
+                {t('Tramitar pedido', 'Proceed to checkout')}
               </button>
             ) : (
               <button
@@ -485,7 +550,9 @@ export function CartDrawer({
                 disabled={submitting}
                 className="w-full h-12 bg-[#E60000] text-white text-xs font-bold uppercase tracking-wider border border-[#E60000] hover:bg-white hover:text-black hover:border-white disabled:opacity-50 transition-colors duration-150"
               >
-                {submitting ? 'Enviando pedido...' : 'Confirmar y enviar pedido'}
+                {submitting
+                  ? t('Enviando pedido...', 'Submitting order...')
+                  : t('Confirmar y enviar pedido', 'Confirm & submit order')}
               </button>
             )}
           </div>

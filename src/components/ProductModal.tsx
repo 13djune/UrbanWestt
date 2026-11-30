@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { MouseEvent, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
+import { useLanguage } from '../context/LanguageContext';
 import { formatEur } from '../data/catalog';
 import { Product } from '../types';
 import { EditorialImage } from './EditorialImage';
@@ -12,20 +13,57 @@ interface ProductModalProps {
   onAddToCart: (product: Product, size: string) => void;
 }
 
+const ZOOM_STEPS = [1, 1.85, 2.65] as const;
+
 export function ProductModal({ product, onClose, onAddToCart }: ProductModalProps) {
+  const { t, localizeProduct, localizeCategory, localizeSize } = useLanguage();
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [activeMediaIndex, setActiveMediaIndex] = useState<number | 'blueprint'>(0);
+  const [zoomIndex, setZoomIndex] = useState<number>(0);
+  const [panOrigin, setPanOrigin] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
+  const [activeInfoTab, setActiveInfoTab] = useState<'details' | 'sizing'>('details');
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!product) return;
     setSelectedSize(product.sizes[0] ?? 'Talla única');
     setActiveMediaIndex(0);
+    setZoomIndex(0);
+    setPanOrigin({ x: 50, y: 50 });
+    setActiveInfoTab('details');
   }, [product]);
 
   useEffect(() => {
+    setZoomIndex(0);
+    setPanOrigin({ x: 50, y: 50 });
+  }, [activeMediaIndex]);
+
+  useEffect(() => {
     if (!product) return;
+    const totalSlides = product.gallery.length + 1;
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setActiveMediaIndex((prev) => {
+          const currentPos = prev === 'blueprint' ? product.gallery.length : prev;
+          const nextPos = (currentPos + 1) % totalSlides;
+          return nextPos === product.gallery.length ? 'blueprint' : nextPos;
+        });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setActiveMediaIndex((prev) => {
+          const currentPos = prev === 'blueprint' ? product.gallery.length : prev;
+          const nextPos = (currentPos - 1 + totalSlides) % totalSlides;
+          return nextPos === product.gallery.length ? 'blueprint' : nextPos;
+        });
+      } else if (e.key === '+' || e.key === '=') {
+        setZoomIndex((prev) => Math.min(ZOOM_STEPS.length - 1, prev + 1));
+      } else if (e.key === '-') {
+        setZoomIndex((prev) => Math.max(0, prev - 1));
+      }
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
@@ -37,10 +75,49 @@ export function ProductModal({ product, onClose, onAddToCart }: ProductModalProp
 
   if (!product) return null;
 
+  const localized = localizeProduct(product);
+  const currentZoom = ZOOM_STEPS[zoomIndex] ?? 1;
+  const isZoomed = currentZoom > 1;
+  const isBlueprint = activeMediaIndex === 'blueprint';
+
   const currentPhoto =
     typeof activeMediaIndex === 'number'
-      ? product.gallery[activeMediaIndex] ?? product.gallery[0]
+      ? localized.gallery[activeMediaIndex] ?? localized.gallery[0]
       : null;
+
+  const totalSlides = localized.gallery.length + 1;
+  const currentSlidePos =
+    activeMediaIndex === 'blueprint' ? localized.gallery.length : activeMediaIndex;
+
+  const goPrevSlide = () => {
+    const nextPos = (currentSlidePos - 1 + totalSlides) % totalSlides;
+    setActiveMediaIndex(nextPos === localized.gallery.length ? 'blueprint' : nextPos);
+  };
+
+  const goNextSlide = () => {
+    const nextPos = (currentSlidePos + 1) % totalSlides;
+    setActiveMediaIndex(nextPos === localized.gallery.length ? 'blueprint' : nextPos);
+  };
+
+  const handleCycleZoom = (e: MouseEvent<HTMLDivElement>) => {
+    if (isBlueprint) return;
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (rect) {
+      const relX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+      const relY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+      setPanOrigin({ x: relX, y: relY });
+    }
+    setZoomIndex((prev) => (prev + 1) % ZOOM_STEPS.length);
+  };
+
+  const handleStageMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!isZoomed || isBlueprint) return;
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const relX = Math.max(5, Math.min(95, ((e.clientX - rect.left) / rect.width) * 100));
+    const relY = Math.max(5, Math.min(95, ((e.clientY - rect.top) / rect.height) * 100));
+    setPanOrigin({ x: relX, y: relY });
+  };
 
   const handleAdd = () => {
     const sizeToUse = selectedSize || product.sizes[0] || 'Talla única';
@@ -54,221 +131,532 @@ export function ProductModal({ product, onClose, onAddToCart }: ProductModalProp
       aria-labelledby="product-modal-title"
       data-surface="dark"
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2 sm:p-5 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-2 sm:p-4 lg:p-6 overflow-y-auto"
     >
       <motion.div
         data-surface="light"
         onClick={(e) => e.stopPropagation()}
-        initial={{ y: 18, scale: 0.985 }}
+        initial={{ y: 16, scale: 0.985 }}
         animate={{ y: 0, scale: 1 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-4xl bg-white text-black border border-black max-h-[92vh] lg:h-[580px] overflow-y-auto lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+        className="w-full max-w-5xl bg-white text-black border border-black max-h-[94vh] lg:h-[640px] overflow-y-auto lg:overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-[10px_10px_0px_#E60000]"
       >
-        {/* Left multi-angle gallery / technical pattern switcher — compact full-height fit */}
-        <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-black flex flex-col bg-white h-full min-h-0">
-          <div className="flex items-center justify-between gap-2 border-b border-black bg-white px-3 py-2 font-mono text-[10px] uppercase tracking-wider shrink-0">
-            <div className="flex items-center flex-wrap gap-1">
-              {product.gallery.map((photo, index) => {
-                const isSelected = activeMediaIndex === index;
-                return (
-                  <button
-                    key={photo.src}
-                    type="button"
-                    onClick={() => setActiveMediaIndex(index)}
-                    className={`px-2 py-1 border transition-all duration-150 active:scale-[0.96] whitespace-nowrap ${
-                      isSelected
-                        ? 'bg-black text-white border-black'
-                        : 'bg-white text-black border-black/30 hover:border-black'
-                    }`}
-                  >
-                    {photo.label}
-                  </button>
-                );
-              })}
-              <button
-                type="button"
-                onClick={() => setActiveMediaIndex('blueprint')}
-                className={`inline-flex items-center gap-1 px-2 py-1 border transition-all duration-150 active:scale-[0.96] whitespace-nowrap ${
-                  activeMediaIndex === 'blueprint'
-                    ? 'bg-[#E60000] text-white border-[#E60000]'
-                    : 'bg-white text-black border-black/30 hover:border-black'
-                }`}
-              >
-                <MaterialSymbol name="architecture" className="w-3.5 h-3.5" />
-                <span>Patrón</span>
-              </button>
+        {/* =================================================================== */}
+        {/* LEFT COLUMN: Interactive Zoom Gallery + Visual Thumbnail Strip      */}
+        {/* =================================================================== */}
+        <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-black flex flex-col bg-white h-full min-h-0">
+          {/* Gallery Top Control Bar: Slide indicator + Interactive Zoom Controls */}
+          <div className="flex items-center justify-between gap-2 border-b border-black bg-neutral-100 px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider shrink-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="bg-black text-white px-2 py-0.5 font-bold tabular-nums shrink-0">
+                {currentSlidePos + 1}/{totalSlides}
+              </span>
+              <span className="truncate font-semibold text-black">
+                {currentPhoto
+                  ? currentPhoto.label
+                  : t('Patrón técnico', 'Technical blueprint')}
+              </span>
             </div>
-            <span className="tabular-nums text-neutral-600 shrink-0">
-              {product.sku}
-            </span>
-          </div>
 
-          <div className="relative h-[280px] sm:h-[340px] lg:h-auto lg:flex-1 w-full overflow-hidden bg-white">
-            {currentPhoto ? (
-              <EditorialImage
-                src={currentPhoto.src}
-                alt={`${product.name} — ${currentPhoto.label}`}
-                fallbackTitle={product.name}
-                fallbackMeta={product.sku}
-                surface="light"
-                className={`w-full h-full ${
-                  currentPhoto.className ?? 'object-cover object-center'
-                }`}
-              />
+            {/* Interactive Zoom Toolbar (disabled only on SVG blueprint) */}
+            {!isBlueprint ? (
+              <div
+                role="group"
+                aria-label={t('Controles de zoom de imagen', 'Image zoom controls')}
+                className="inline-flex items-stretch h-9 border border-black bg-white shrink-0"
+              >
+                <button
+                  type="button"
+                  onClick={() => setZoomIndex((prev) => Math.max(0, prev - 1))}
+                  disabled={zoomIndex === 0}
+                  aria-label={t('Alejar imagen', 'Zoom out')}
+                  className="w-9 h-full inline-flex items-center justify-center text-black hover:bg-black hover:text-white disabled:opacity-35 cursor-pointer select-none transition-colors duration-150 border-r border-black"
+                >
+                  <MaterialSymbol
+                    name="zoom_out"
+                    className="w-4 h-4 pointer-events-none"
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoomIndex((prev) => (prev + 1) % ZOOM_STEPS.length)}
+                  aria-label={t('Cambiar nivel de zoom', 'Cycle zoom level')}
+                  className={`h-full min-w-[54px] px-3 inline-flex items-center justify-center font-mono text-[11px] font-bold tabular-nums cursor-pointer select-none transition-colors duration-150 ${
+                    isZoomed ? 'bg-[#E60000] text-white' : 'bg-white text-black hover:bg-neutral-200'
+                  }`}
+                >
+                  <span className="pointer-events-none">
+                    {Math.round(currentZoom * 100)}%
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setZoomIndex((prev) => Math.min(ZOOM_STEPS.length - 1, prev + 1))
+                  }
+                  disabled={zoomIndex === ZOOM_STEPS.length - 1}
+                  aria-label={t('Acercar imagen', 'Zoom in')}
+                  className="w-9 h-full inline-flex items-center justify-center text-black hover:bg-black hover:text-white disabled:opacity-35 cursor-pointer select-none transition-colors duration-150 border-l border-black"
+                >
+                  <MaterialSymbol
+                    name="zoom_in"
+                    className="w-4 h-4 pointer-events-none"
+                  />
+                </button>
+                {isZoomed && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setZoomIndex(0);
+                      setPanOrigin({ x: 50, y: 50 });
+                    }}
+                    aria-label={t('Restablecer zoom', 'Reset zoom')}
+                    className="w-9 h-full inline-flex items-center justify-center bg-black text-white hover:bg-[#E60000] cursor-pointer select-none transition-colors duration-150 border-l border-black"
+                  >
+                    <MaterialSymbol
+                      name="restart_alt"
+                      className="w-4 h-4 pointer-events-none"
+                    />
+                  </button>
+                )}
+              </div>
             ) : (
-              <GarmentBlueprint
-                kind={product.blueprintKind}
-                sku={product.sku}
-                gsm={product.gsm}
-              />
-            )}
-
-            {product.isOneOfOne && activeMediaIndex !== 'blueprint' && (
-              <span className="absolute top-0 left-0 z-20 bg-[#E60000] text-white font-mono text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 border-r border-b border-black">
-                1 OF 1
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[#E60000] font-bold">
+                CAD 1:1
               </span>
             )}
           </div>
+
+          {/* Main Interactive Zoom Stage */}
+          <div
+            ref={stageRef}
+            onClick={handleCycleZoom}
+            onMouseMove={handleStageMouseMove}
+            className={`relative h-[320px] sm:h-[390px] lg:h-auto lg:flex-1 w-full overflow-hidden bg-white select-none ${
+              !isBlueprint
+                ? isZoomed
+                  ? 'cursor-zoom-out'
+                  : 'cursor-zoom-in'
+                : 'cursor-default'
+            }`}
+          >
+            {currentPhoto ? (
+              <div
+                className="w-full h-full transition-transform duration-200 ease-out will-change-transform"
+                style={{
+                  transform: `scale(${currentZoom})`,
+                  transformOrigin: `${panOrigin.x}% ${panOrigin.y}%`,
+                }}
+              >
+                <EditorialImage
+                  src={currentPhoto.src}
+                  alt={`${localized.name} — ${currentPhoto.label}`}
+                  fallbackTitle={localized.name}
+                  fallbackMeta={localized.sku}
+                  surface="light"
+                  className={`w-full h-full ${
+                    currentPhoto.className ?? 'object-cover object-center'
+                  }`}
+                />
+              </div>
+            ) : (
+              <GarmentBlueprint
+                kind={localized.blueprintKind}
+                sku={localized.sku}
+                gsm={localized.gsm}
+              />
+            )}
+
+            {/* 1 OF 1 Top-left Corner Badge */}
+            {localized.isOneOfOne && !isBlueprint && (
+              <span className="pointer-events-none absolute top-0 left-0 z-20 bg-[#E60000] text-white font-mono text-[11px] font-bold uppercase tracking-widest px-3 py-1 border-r border-b border-black">
+                1 OF 1
+              </span>
+            )}
+
+            {/* Prev / Next Navigation Buttons on the Stage */}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                goPrevSlide();
+              }}
+              aria-label={t('Vista anterior', 'Previous view')}
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/95 text-black border border-black inline-flex items-center justify-center hover:bg-black hover:text-white cursor-pointer select-none transition-colors duration-150 active:scale-95"
+            >
+              <MaterialSymbol
+                name="chevron_left"
+                className="w-5 h-5 pointer-events-none"
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                goNextSlide();
+              }}
+              aria-label={t('Siguiente vista', 'Next view')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 bg-white/95 text-black border border-black inline-flex items-center justify-center hover:bg-black hover:text-white cursor-pointer select-none transition-colors duration-150 active:scale-95"
+            >
+              <MaterialSymbol
+                name="chevron_right"
+                className="w-5 h-5 pointer-events-none"
+              />
+            </button>
+
+            {/* Bottom Interactive Zoom Helper Pill */}
+            {!isBlueprint && (
+              <div className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between gap-2">
+                <span className="bg-black/85 text-white font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-white/20">
+                  {isZoomed
+                    ? t(
+                        'Mueve el cursor para inspeccionar costuras / Clic para cambiar zoom',
+                        'Move cursor to inspect stitching / Click to cycle zoom'
+                      )
+                    : t(
+                        'Haz clic en la foto para hacer zoom (hasta 265%)',
+                        'Click photo to zoom in (up to 265%)'
+                      )}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Visual Thumbnail Strip at Bottom of Gallery */}
+          <div
+            role="tablist"
+            aria-label={t('Vistas del producto', 'Product views')}
+            className="border-t border-black bg-neutral-100 p-2.5 flex items-center gap-2 overflow-x-auto shrink-0"
+          >
+            {localized.gallery.map((photo, index) => {
+              const isSelected = activeMediaIndex === index;
+              return (
+                <button
+                  key={photo.src}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveMediaIndex(index)}
+                  className={`group relative inline-flex items-center gap-2.5 p-1.5 pr-3 border cursor-pointer select-none transition-all duration-150 shrink-0 text-left ${
+                    isSelected
+                      ? 'border-[#E60000] bg-black text-white shadow-[2px_2px_0px_#E60000]'
+                      : 'border-black bg-white text-black hover:bg-neutral-200'
+                  }`}
+                >
+                  <div className="w-11 h-11 border border-black/30 bg-white overflow-hidden shrink-0 pointer-events-none">
+                    <img
+                      src={photo.src}
+                      alt={photo.label}
+                      className={`w-full h-full ${
+                        photo.className ?? 'object-cover object-center'
+                      }`}
+                    />
+                  </div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider pointer-events-none">
+                    <span className="block text-[9px] opacity-70 tabular-nums">
+                      0{index + 1}
+                    </span>
+                    <span className="font-bold whitespace-nowrap">{photo.label}</span>
+                  </div>
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isBlueprint}
+              onClick={() => setActiveMediaIndex('blueprint')}
+              className={`inline-flex items-center gap-2.5 p-1.5 pr-3.5 border cursor-pointer select-none transition-all duration-150 shrink-0 text-left ${
+                isBlueprint
+                  ? 'border-[#E60000] bg-[#E60000] text-white'
+                  : 'border-black bg-white text-black hover:bg-neutral-200'
+              }`}
+            >
+              <div
+                className={`w-11 h-11 border flex items-center justify-center shrink-0 pointer-events-none ${
+                  isBlueprint
+                    ? 'border-white bg-black text-white'
+                    : 'border-black/40 bg-neutral-100 text-black'
+                }`}
+              >
+                <MaterialSymbol name="architecture" className="w-5 h-5" />
+              </div>
+              <div className="font-mono text-[10px] uppercase tracking-wider pointer-events-none">
+                <span className="block text-[9px] opacity-75">CAD</span>
+                <span className="font-bold whitespace-nowrap">
+                  {t('Patrón', 'Pattern')}
+                </span>
+              </div>
+            </button>
+          </div>
         </div>
 
-        {/* Right compact technical panel — zero scroll on desktop */}
-        <div className="lg:col-span-7 flex flex-col justify-between bg-white lg:h-full min-h-0">
-          <div className="flex items-center justify-between px-5 py-3 border-b border-black shrink-0">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-neutral-600">
-              {product.category}
-            </span>
+        {/* =================================================================== */}
+        {/* RIGHT COLUMN: High-Contrast, Legible, Accessible Product Sheet      */}
+        {/* =================================================================== */}
+        <div className="lg:col-span-6 flex flex-col justify-between bg-white lg:h-full min-h-0">
+          {/* 1. Top Meta & Accessible Close Bar */}
+          <div className="flex items-center justify-between gap-3 px-5 sm:px-6 py-3 border-b border-black bg-white shrink-0">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider">
+              <span className="bg-black text-white px-2 py-0.5 font-bold">
+                {localizeCategory(product.category)}
+              </span>
+              <span className="text-neutral-600 tabular-nums font-semibold">
+                {localized.sku}
+              </span>
+            </div>
+
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 h-8 px-3 border border-black font-mono text-[11px] uppercase tracking-wider bg-white text-black hover:bg-black hover:text-white transition-all duration-150 active:scale-[0.96]"
+              aria-label={t('Cerrar ficha de producto', 'Close product details')}
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-4 border border-black font-mono text-xs font-bold uppercase tracking-wider bg-white text-black hover:bg-[#E60000] hover:text-white hover:border-[#E60000] cursor-pointer select-none transition-colors duration-150 active:scale-95"
             >
-              <MaterialSymbol name="close" className="w-3.5 h-3.5" />
-              <span>Cerrar</span>
+              <MaterialSymbol
+                name="close"
+                className="w-4 h-4 pointer-events-none"
+              />
+              <span className="pointer-events-none">{t('Cerrar', 'Close')}</span>
             </button>
           </div>
 
-          <div className="p-5 flex-1 flex flex-col justify-between gap-4 overflow-y-auto">
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2
-                  id="product-modal-title"
-                  className="font-display uppercase text-xl sm:text-2xl leading-[1.02] tracking-tight text-black"
+          {/* 2. Scrollable Clean Body with Clear Typographic Hierarchy */}
+          <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5 overflow-y-auto">
+            <div className="space-y-5">
+              {/* Product Title + Tall Condensed Price Lockup */}
+              <div className="border-b border-black pb-4 flex items-start justify-between gap-4">
+                <div className="space-y-1">
+                  <h2
+                    id="product-modal-title"
+                    className="font-display uppercase text-2xl sm:text-[1.75rem] font-extrabold leading-[1.02] tracking-tight text-black"
+                  >
+                    {localized.name}
+                  </h2>
+                  <p className="font-hand text-xl text-[#E60000] leading-none pt-0.5">
+                    {localized.isOneOfOne
+                      ? t(
+                          'Pieza única intervenida a mano en Madrid',
+                          'One-of-a-kind piece handcrafted in Madrid'
+                        )
+                      : t(
+                          'Confección de taller en tirada corta',
+                          'Small-batch atelier construction'
+                        )}
+                  </p>
+                </div>
+
+                <div className="text-right shrink-0">
+                  <span className="block font-condensed uppercase text-3xl sm:text-4xl font-black leading-none tracking-tight text-black tabular-nums">
+                    {formatEur(localized.priceEur)}
+                  </span>
+                  <span className="mt-1 inline-block font-mono text-[10px] uppercase tracking-widest text-neutral-600">
+                    {t('IVA incl.', 'VAT incl.')}
+                  </span>
+                </div>
+              </div>
+
+              {/* Primary Size Selector + Add-to-Bag Action Block (Immediate Accessibility) */}
+              <div className="border border-black bg-neutral-50 p-4 space-y-3.5">
+                <div className="flex items-center justify-between gap-2 font-mono text-xs uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1.5 text-black font-bold">
+                    <MaterialSymbol
+                      name="straighten"
+                      className="w-4 h-4 text-[#E60000]"
+                    />
+                    <span>{t('Seleccionar talla', 'Select size')}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveInfoTab('sizing')}
+                    className="min-h-[36px] px-3 py-1 -my-1 inline-flex items-center justify-center text-[11px] font-semibold text-[#E60000] underline underline-offset-4 hover:text-black hover:bg-neutral-200/60 cursor-pointer select-none transition-colors"
+                  >
+                    <span className="pointer-events-none">
+                      {t('Ver medidas en cm', 'View measurements in cm')}
+                    </span>
+                  </button>
+                </div>
+
+                <div
+                  role="radiogroup"
+                  aria-label={t('Tallas disponibles', 'Available sizes')}
+                  className="flex flex-wrap gap-2"
                 >
-                  {product.name}
-                </h2>
-                <p className="font-mono text-lg sm:text-xl font-bold text-black tabular-nums shrink-0">
-                  {formatEur(product.priceEur)}
-                </p>
-              </div>
-
-              <p className="text-xs sm:text-sm leading-relaxed text-neutral-800">
-                {(() => {
-                  const splitIdx = product.description.indexOf('. ');
-                  if (splitIdx === -1) {
+                  {product.sizes.map((size) => {
+                    const active = selectedSize === size;
                     return (
-                      <strong className="font-semibold text-black">
-                        {product.description}
-                      </strong>
+                      <button
+                        key={size}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setSelectedSize(size)}
+                        className={`min-w-[3.5rem] h-11 px-4 inline-flex items-center justify-center font-mono text-xs font-bold uppercase tracking-wider border cursor-pointer select-none transition-all duration-150 active:scale-95 whitespace-nowrap ${
+                          active
+                            ? 'bg-black text-white border-black shadow-[3px_3px_0px_#E60000]'
+                            : 'bg-white text-black border-black hover:bg-neutral-200'
+                        }`}
+                      >
+                        <span className="pointer-events-none">
+                          {localizeSize(size)}
+                        </span>
+                      </button>
                     );
-                  }
-                  return (
-                    <>
-                      <strong className="font-semibold text-black">
-                        {product.description.slice(0, splitIdx + 1)}
-                      </strong>
-                      {product.description.slice(splitIdx + 1)}
-                    </>
-                  );
-                })()}
-              </p>
+                  })}
+                </div>
 
-              {/* Compact 2-column technical specs grid */}
-              <div className="grid grid-cols-2 border border-black bg-black gap-[1px] font-mono text-[11px]">
-                <div className="bg-white p-2.5">
-                  <span className="block text-[10px] uppercase text-neutral-500">
-                    Gramaje / Base
+                <button
+                  type="button"
+                  onClick={handleAdd}
+                  className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2.5 w-full h-12 bg-[#E60000] text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider border border-black cursor-pointer select-none transition-all duration-150 active:scale-[0.99]"
+                >
+                  <MaterialSymbol
+                    name="add_shopping_cart"
+                    className="w-4 h-4 shrink-0 pointer-events-none"
+                  />
+                  <span className="pointer-events-none">
+                    {t('Añadir a la bolsa', 'Add to bag')} —{' '}
+                    {formatEur(localized.priceEur)}
                   </span>
-                  <span className="text-black font-semibold tabular-nums">
-                    {product.gsm}
-                  </span>
-                </div>
-                <div className="bg-white p-2.5">
-                  <span className="block text-[10px] uppercase text-neutral-500">
-                    Corte
-                  </span>
-                  <span className="text-black">{product.cut}</span>
-                </div>
-                <div className="bg-white p-2.5">
-                  <span className="block text-[10px] uppercase text-neutral-500">
-                    Tejido
-                  </span>
-                  <span className="text-black">{product.fabric}</span>
-                </div>
-                <div className="bg-white p-2.5">
-                  <span className="block text-[10px] uppercase text-neutral-500">
-                    Acabado
-                  </span>
-                  <span className="text-black">{product.finish}</span>
-                </div>
+                </button>
               </div>
 
-              {/* Compact 4-up measurements strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 border border-black bg-black gap-[1px] font-mono text-[10px]">
-                {product.measurements.map((item) => (
-                  <div key={item.label} className="bg-neutral-50 px-2.5 py-2">
-                    <span className="block text-neutral-500 truncate">
-                      {item.label}
+              {/* Segmented Accessible Information Tabs: Description & Fabric vs Measurements */}
+              <div className="border border-black bg-white">
+                <div
+                  role="tablist"
+                  aria-label={t(
+                    'Información técnica de la prenda',
+                    'Garment technical information'
+                  )}
+                  className="grid grid-cols-2 border-b border-black bg-neutral-100 font-mono text-xs uppercase tracking-wider"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeInfoTab === 'details'}
+                    onClick={() => setActiveInfoTab('details')}
+                    className={`w-full h-11 px-3 inline-flex items-center justify-center font-bold border-r border-black cursor-pointer select-none transition-colors duration-150 ${
+                      activeInfoTab === 'details'
+                        ? 'bg-black text-white'
+                        : 'bg-neutral-100 text-black hover:bg-neutral-200'
+                    }`}
+                  >
+                    <span className="pointer-events-none">
+                      {t('1. Descripción y Tejido', '1. Details & Fabric')}
                     </span>
-                    <span className="font-semibold text-black tabular-nums">
-                      {item.value}
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeInfoTab === 'sizing'}
+                    onClick={() => setActiveInfoTab('sizing')}
+                    className={`w-full h-11 px-3 inline-flex items-center justify-center font-bold cursor-pointer select-none transition-colors duration-150 ${
+                      activeInfoTab === 'sizing'
+                        ? 'bg-black text-white'
+                        : 'bg-neutral-100 text-black hover:bg-neutral-200'
+                    }`}
+                  >
+                    <span className="pointer-events-none">
+                      {t('2. Medidas y Patrón', '2. Sizing & Pattern')}
                     </span>
+                  </button>
+                </div>
+
+                {activeInfoTab === 'details' ? (
+                  <div className="p-4 sm:p-5 space-y-4">
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-neutral-900">
+                      {localized.description}
+                    </p>
+
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-black/20 font-mono text-xs">
+                      <div className="border border-black/25 bg-neutral-50 p-3">
+                        <dt className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+                          {t('Gramaje / Base', 'Weight / Base')}
+                        </dt>
+                        <dd className="mt-1 text-black font-bold tabular-nums">
+                          {localized.gsm}
+                        </dd>
+                      </div>
+
+                      <div className="border border-black/25 bg-neutral-50 p-3">
+                        <dt className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+                          {t('Corte y Silueta', 'Cut & Silhouette')}
+                        </dt>
+                        <dd className="mt-1 text-black font-semibold">
+                          {localized.cut}
+                        </dd>
+                      </div>
+
+                      <div className="border border-black/25 bg-neutral-50 p-3">
+                        <dt className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+                          {t('Composición', 'Fabric Composition')}
+                        </dt>
+                        <dd className="mt-1 text-black font-semibold">
+                          {localized.fabric}
+                        </dd>
+                      </div>
+
+                      <div className="border border-black/25 bg-neutral-50 p-3">
+                        <dt className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">
+                          {t('Intervención / Acabado', 'Intervention / Finish')}
+                        </dt>
+                        <dd className="mt-1 text-black font-semibold">
+                          {localized.finish}
+                        </dd>
+                      </div>
+                    </dl>
                   </div>
-                ))}
-              </div>
-            </div>
+                ) : (
+                  <div className="p-4 sm:p-5 space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-mono text-xs uppercase tracking-wider text-neutral-700 font-semibold">
+                        {t(
+                          'Medidas tomadas en plano sobre mesa de corte',
+                          'Flat-lay measurements taken on cutting table'
+                        )}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setActiveMediaIndex('blueprint')}
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-1.5 bg-black text-white hover:bg-[#E60000] font-mono text-[10px] font-bold uppercase tracking-wider cursor-pointer select-none transition-colors shrink-0"
+                      >
+                        <MaterialSymbol
+                          name="architecture"
+                          className="w-3.5 h-3.5 pointer-events-none"
+                        />
+                        <span className="pointer-events-none">
+                          {t('Ver croquis CAD', 'View CAD sketch')}
+                        </span>
+                      </button>
+                    </div>
 
-            {/* Size selector + Add CTA anchored cleanly at bottom */}
-            <div className="space-y-3 pt-1">
-              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider">
-                <span className="inline-flex items-center gap-1.5 text-black font-semibold">
-                  <MaterialSymbol name="straighten" className="w-3.5 h-3.5 text-[#E60000]" />
-                  <span>Talla</span>
-                </span>
-                {product.isOneOfOne && (
-                  <span className="text-[#E60000] font-semibold">
-                    Pieza única disponible
-                  </span>
+                    <div className="grid grid-cols-2 gap-2.5 font-mono text-xs">
+                      {localized.measurements.map((item) => (
+                        <div
+                          key={item.label}
+                          className="border border-black p-3 bg-neutral-50 flex items-baseline justify-between gap-2"
+                        >
+                          <span className="text-neutral-600 uppercase text-[11px]">
+                            {item.label}
+                          </span>
+                          <strong className="text-sm font-bold text-black tabular-nums">
+                            {item.value}
+                          </strong>
+                        </div>
+                      ))}
+                    </div>
+
+                    <p className="font-mono text-[11px] text-neutral-600 leading-relaxed border-t border-dashed border-black/30 pt-3">
+                      {t(
+                        '¿Necesitas ajustar el largo de manga o cintura? Solicita ajuste a medida en las notas del pedido.',
+                        'Need sleeve or waist length adjustments? Request custom tailoring in your order notes.'
+                      )}
+                    </p>
+                  </div>
                 )}
               </div>
-
-              <div className="flex flex-wrap gap-2">
-                {product.sizes.map((size) => {
-                  const active = selectedSize === size;
-                  return (
-                    <button
-                      key={size}
-                      type="button"
-                      onClick={() => setSelectedSize(size)}
-                      className={`min-w-[2.9rem] h-9 px-3.5 font-mono text-xs uppercase tracking-wider border transition-all duration-150 active:scale-[0.95] whitespace-nowrap ${
-                        active
-                          ? 'bg-black text-white border-black'
-                          : 'bg-white text-black border-black hover:bg-neutral-100'
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                onClick={handleAdd}
-                className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 w-full h-11 bg-[#E60000] text-white font-mono text-xs font-bold uppercase tracking-wider border border-[#E60000] hover:border-black transition-all duration-150 active:scale-[0.985] active:translate-y-[1px]"
-              >
-                <MaterialSymbol name="add_shopping_cart" className="w-4 h-4 shrink-0" />
-                <span>Añadir a la bolsa</span>
-              </button>
             </div>
           </div>
         </div>

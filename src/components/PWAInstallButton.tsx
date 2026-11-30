@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { MaterialSymbol } from './MaterialSymbol';
 
@@ -7,6 +8,7 @@ interface PWAInstallButtonProps {
 }
 
 export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) {
+  const { t } = useLanguage();
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
 
@@ -16,14 +18,19 @@ export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) 
 
   const buttonClass =
     variant === 'header'
-      ? 'inline-flex items-center justify-center gap-1.5 h-9 px-3 border border-white/40 bg-black text-white hover:bg-[#E60000] hover:border-[#E60000] font-mono text-xs uppercase tracking-wider transition-colors duration-150 whitespace-nowrap shrink-0'
-      : 'inline-flex items-center justify-center gap-2 h-9 px-3.5 border border-black bg-white text-black hover:bg-[#E60000] hover:border-[#E60000] hover:text-white font-mono text-xs uppercase tracking-wider transition-colors duration-150 whitespace-nowrap shrink-0';
+      ? 'inline-flex items-center justify-center gap-1.5 h-10 px-3.5 border border-white/50 bg-black text-white hover:bg-[#E60000] hover:border-[#E60000] font-mono text-xs uppercase tracking-wider cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0'
+      : 'inline-flex items-center justify-center gap-2 h-10 px-4 border border-black bg-white text-black hover:bg-[#E60000] hover:border-[#E60000] hover:text-white font-mono text-xs uppercase tracking-wider cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0';
 
   if (isInstallable) {
     return (
       <button type="button" onClick={install} className={buttonClass}>
-        <MaterialSymbol name="download" className="w-3.5 h-3.5 shrink-0" />
-        <span>Instalar app</span>
+        <MaterialSymbol
+          name="download"
+          className="w-3.5 h-3.5 shrink-0 pointer-events-none"
+        />
+        <span className="pointer-events-none">
+          {t('Instalar app', 'Install app')}
+        </span>
       </button>
     );
   }
@@ -36,8 +43,13 @@ export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) 
           onClick={() => setShowIOSGuide(true)}
           className={buttonClass}
         >
-          <MaterialSymbol name="download" className="w-3.5 h-3.5 shrink-0" />
-          <span>Instalar app</span>
+          <MaterialSymbol
+            name="download"
+            className="w-3.5 h-3.5 shrink-0 pointer-events-none"
+          />
+          <span className="pointer-events-none">
+            {t('Instalar app', 'Install app')}
+          </span>
         </button>
 
         {showIOSGuide && (
@@ -57,12 +69,12 @@ export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) 
                   id="ios-pwa-title"
                   className="font-display uppercase text-lg tracking-tight text-white"
                 >
-                  Instalar URBAN_WESTT
+                  {t('Instalar URBAN_WESTT', 'Install URBAN_WESTT')}
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
-                  aria-label="Cerrar instrucciones"
+                  aria-label={t('Cerrar instrucciones', 'Close instructions')}
                   className="w-8 h-8 border border-white/40 flex items-center justify-center text-white hover:bg-[#E60000] hover:border-[#E60000]"
                 >
                   <MaterialSymbol name="close" className="w-4 h-4" />
@@ -70,12 +82,31 @@ export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) 
               </div>
               <ol className="space-y-2 text-sm text-neutral-200 leading-relaxed list-decimal list-inside">
                 <li>
-                  Pulsa el botón <strong className="text-white">Compartir</strong> en la
-                  barra de Safari.
+                  {t(
+                    <>
+                      Pulsa el botón <strong className="text-white">Compartir</strong> en
+                      la barra de Safari.
+                    </>,
+                    <>
+                      Tap the <strong className="text-white">Share</strong> button in
+                      Safari.
+                    </>
+                  )}
                 </li>
                 <li>
-                  Desliza y selecciona{' '}
-                  <strong className="text-white">Añadir a pantalla de inicio</strong>.
+                  {t(
+                    <>
+                      Desliza y selecciona{' '}
+                      <strong className="text-white">
+                        Añadir a pantalla de inicio
+                      </strong>
+                      .
+                    </>,
+                    <>
+                      Scroll and select{' '}
+                      <strong className="text-white">Add to Home Screen</strong>.
+                    </>
+                  )}
                 </li>
               </ol>
               <button
@@ -83,7 +114,7 @@ export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) 
                 onClick={() => setShowIOSGuide(false)}
                 className="w-full h-10 bg-[#E60000] text-white font-mono text-xs font-bold uppercase tracking-wider border border-[#E60000] hover:bg-white hover:text-black hover:border-white transition-colors duration-150"
               >
-                Entendido
+                {t('Entendido', 'Got it')}
               </button>
             </div>
           </div>

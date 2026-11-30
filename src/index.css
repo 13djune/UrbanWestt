@@ -1,11 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Archivo Black", "Archivo", sans-serif;
+  --font-display: "Syne", "Archivo Black", sans-serif;
+  --font-condensed: "Big Shoulders Display", "Archivo Black", sans-serif;
   --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-hand: "Caveat", "Reenie Beanie", cursive;
+  --font-hand: "Caveat", cursive;
   --color-crimson: #E60000;
+}
+
+.uw-text-stroke-white {
+  -webkit-text-stroke: 1.5px #ffffff;
+  color: transparent;
+}
+
+.uw-text-stroke-black {
+  -webkit-text-stroke: 1.5px #000000;
+  color: transparent;
+}
+
+.uw-text-stroke-red {
+  -webkit-text-stroke: 1.5px #E60000;
+  color: transparent;
 }
 
 @layer base {
@@ -47,6 +63,17 @@
   select,
   textarea {
     outline-offset: 2px;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
   }
 
   button:focus-visible,

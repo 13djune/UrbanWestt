@@ -8,6 +8,8 @@ import {
   useState,
 } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { Language, useLanguage } from '../context/LanguageContext';
+import { useCustomOrderDraft } from '../hooks/useCustomOrderDraft';
 import {
   FORMSPREE_ENDPOINT,
   FormspreeSubmitResult,
@@ -19,11 +21,10 @@ import {
   CustomOrderFormData,
   InterventionOption,
 } from '../types';
-import { BrutalistReveal } from './BrutalistReveal';
 import { StitchRuleDivider, TailorShearsSketch } from './AtelierSketches';
+import { BrutalistReveal } from './BrutalistReveal';
 import { MaterialSymbol } from './MaterialSymbol';
 import { SectionDivider } from './SectionDivider';
-import { useCustomOrderDraft } from '../hooks/useCustomOrderDraft';
 
 const BASE_GARMENTS: BaseGarmentOption[] = [
   'Chaqueta',
@@ -79,40 +80,58 @@ type TouchedFields = Partial<Record<ValidatedField, boolean>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-function validateCustomForm(data: CustomOrderFormData): FieldErrors {
+function validateCustomForm(data: CustomOrderFormData, lang: Language): FieldErrors {
   const errors: FieldErrors = {};
+  const isEn = lang === 'en';
 
   const trimmedName = data.fullName.trim();
   if (!trimmedName) {
-    errors.fullName = 'Introduce tu nombre completo.';
+    errors.fullName = isEn
+      ? 'Enter your full name.'
+      : 'Introduce tu nombre completo.';
   } else if (trimmedName.length < 2) {
-    errors.fullName = 'El nombre debe tener al menos 2 caracteres.';
+    errors.fullName = isEn
+      ? 'Name must be at least 2 characters.'
+      : 'El nombre debe tener al menos 2 caracteres.';
   }
 
   const trimmedEmail = data.email.trim();
   if (!trimmedEmail) {
-    errors.email = 'Introduce un email de contacto.';
+    errors.email = isEn
+      ? 'Enter a contact email.'
+      : 'Introduce un email de contacto.';
   } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
-    errors.email = 'El formato del email no es válido (ej. nombre@correo.com).';
+    errors.email = isEn
+      ? 'Invalid email format (e.g. name@email.com).'
+      : 'El formato del email no es válido (ej. nombre@correo.com).';
   }
 
   const trimmedAddress = data.shippingAddress.trim();
   if (!trimmedAddress) {
-    errors.shippingAddress = 'Introduce la dirección para enviar el pedido.';
+    errors.shippingAddress = isEn
+      ? 'Enter the shipping address for your order.'
+      : 'Introduce la dirección para enviar el pedido.';
   } else if (trimmedAddress.length < 6) {
-    errors.shippingAddress =
-      'Indica una dirección completa (calle, número, CP y ciudad).';
+    errors.shippingAddress = isEn
+      ? 'Provide a complete address (street, number, postal code, and city).'
+      : 'Indica una dirección completa (calle, número, CP y ciudad).';
   }
 
   if (data.interventions.length === 0) {
-    errors.interventions = 'Selecciona al menos una técnica de intervención.';
+    errors.interventions = isEn
+      ? 'Select at least one intervention technique.'
+      : 'Selecciona al menos una técnica de intervención.';
   }
 
   const trimmedDesc = data.description.trim();
   if (!trimmedDesc) {
-    errors.description = 'Describe brevemente tu idea para el taller.';
+    errors.description = isEn
+      ? 'Briefly describe your idea for the atelier.'
+      : 'Describe brevemente tu idea para el taller.';
   } else if (trimmedDesc.length < 10) {
-    errors.description = 'Añade un poco más de detalle (mínimo 10 caracteres).';
+    errors.description = isEn
+      ? 'Add a bit more detail (minimum 10 characters).'
+      : 'Añade un poco más de detalle (mínimo 10 caracteres).';
   }
 
   const trimmedUrl = data.referenceUrl.trim();
@@ -120,10 +139,14 @@ function validateCustomForm(data: CustomOrderFormData): FieldErrors {
     try {
       const parsed = new URL(trimmedUrl);
       if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-        errors.referenceUrl = 'El enlace debe empezar por https:// o http://.';
+        errors.referenceUrl = isEn
+          ? 'Link must start with https:// or http://.'
+          : 'El enlace debe empezar por https:// o http://.';
       }
     } catch {
-      errors.referenceUrl = 'Introduce un enlace válido (ej. https://drive.google.com/...).';
+      errors.referenceUrl = isEn
+        ? 'Enter a valid URL (e.g. https://drive.google.com/...).'
+        : 'Introduce un enlace válido (ej. https://drive.google.com/...).';
     }
   }
 
@@ -154,6 +177,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 export function CustomOrderSection() {
+  const { lang, t, localizeGarment, localizeIntervention, localizeSize } =
+    useLanguage();
   const { form, setForm, hasRestoredDraft, clearDraft } =
     useCustomOrderDraft(INITIAL_FORM);
   const [touched, setTouched] = useState<TouchedFields>({});
@@ -167,7 +192,10 @@ export function CustomOrderSection() {
     snapshot: CustomOrderFormData;
   } | null>(null);
 
-  const validationErrors = useMemo(() => validateCustomForm(form), [form]);
+  const validationErrors = useMemo(
+    () => validateCustomForm(form, lang),
+    [form, lang]
+  );
 
   const getVisibleError = (field: ValidatedField): string | undefined => {
     if (!touched[field] && !hasAttemptedSubmit) return undefined;
@@ -196,7 +224,12 @@ export function CustomOrderSection() {
     const remainingSlots = MAX_PHOTOS - form.referencePhotos.length;
 
     if (remainingSlots <= 0) {
-      setPhotoError(`Máximo ${MAX_PHOTOS} fotos por solicitud.`);
+      setPhotoError(
+        t(
+          `Máximo ${MAX_PHOTOS} fotos por solicitud.`,
+          `Maximum ${MAX_PHOTOS} photos per request.`
+        )
+      );
       return;
     }
 
@@ -205,15 +238,24 @@ export function CustomOrderSection() {
 
     for (const file of incoming) {
       if (accepted.length >= remainingSlots) {
-        rejectedReason = `Solo puedes adjuntar hasta ${MAX_PHOTOS} imágenes.`;
+        rejectedReason = t(
+          `Solo puedes adjuntar hasta ${MAX_PHOTOS} imágenes.`,
+          `You can only attach up to ${MAX_PHOTOS} images.`
+        );
         break;
       }
       if (!file.type.startsWith('image/')) {
-        rejectedReason = 'Solo se admiten archivos de imagen (JPG, PNG o WEBP).';
+        rejectedReason = t(
+          'Solo se admiten archivos de imagen (JPG, PNG o WEBP).',
+          'Only image files (JPG, PNG, or WEBP) are accepted.'
+        );
         continue;
       }
       if (file.size > MAX_FILE_BYTES) {
-        rejectedReason = 'Cada imagen debe pesar como máximo 5 MB.';
+        rejectedReason = t(
+          'Cada imagen debe pesar como máximo 5 MB.',
+          'Each image must be 5 MB or smaller.'
+        );
         continue;
       }
 
@@ -292,9 +334,14 @@ export function CustomOrderSection() {
     });
     setErrorMessage('');
 
-    const currentErrors = validateCustomForm(form);
+    const currentErrors = validateCustomForm(form, lang);
     if (Object.keys(currentErrors).length > 0) {
-      setErrorMessage('Revisa los campos marcados en rojo antes de enviar el pedido.');
+      setErrorMessage(
+        t(
+          'Revisa los campos marcados en rojo antes de enviar el pedido.',
+          'Please check the fields highlighted in red before submitting your order.'
+        )
+      );
       return;
     }
 
@@ -363,29 +410,73 @@ export function CustomOrderSection() {
       className="scroll-mt-16 bg-white text-black border-b border-black"
     >
       <SectionDivider
-        title="Pedidos Custom"
-        meta="Encargo a medida"
+        title={t('Pedidos Custom', 'Custom Orders')}
+        meta={t('Encargo a medida', 'Bespoke commission')}
         surface="light"
       />
 
       <div className="w-full">
         <div className="px-6 sm:px-10 lg:px-16 pt-16 sm:pt-24 lg:pt-28 pb-10 sm:pb-12 border-b border-black flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
+            <div className="mb-2 flex items-center gap-3">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E60000] font-bold">
+                {t('HOJA DE TALLER // 1 OF 1', 'WORKSHOP SHEET // 1 OF 1')}
+              </span>
+              <span className="font-hand text-xl text-neutral-700">
+                {t('Presupuesto a medida sin compromiso', 'Tailored quote with no obligation')}
+              </span>
+            </div>
             <BrutalistReveal>
-              <h2 className="font-display uppercase text-black leading-[0.95] tracking-[-0.02em] text-3xl sm:text-4xl lg:text-5xl">
-                Pedidos Custom
+              <h2 className="uppercase leading-[0.92] tracking-[-0.02em] text-3xl sm:text-5xl lg:text-6xl">
+                <span className="font-display font-extrabold text-black">
+                  {t('Pedidos', 'Custom')}{' '}
+                </span>
+                <span className="font-condensed font-black uw-text-stroke-black tracking-wide">
+                  {t('Custom', 'Orders')}
+                </span>
               </h2>
             </BrutalistReveal>
             <p className="mt-4 text-sm sm:text-base text-neutral-800 max-w-xl leading-relaxed">
-              Encargos de{' '}
-              <strong className="font-semibold text-black">intervención textil</strong> o{' '}
-              <strong className="font-semibold text-black">confección a medida</strong>. Sube
-              tus <strong className="font-semibold text-black">fotos de referencia</strong>{' '}
-              directamente desde aquí y comprueba el{' '}
-              <strong className="font-semibold text-black">
-                resumen de tu pedido al instante
-              </strong>{' '}
-              antes de enviarlo.
+              {t(
+                <>
+                  Encargos de{' '}
+                  <strong className="font-semibold text-black">
+                    intervención textil
+                  </strong>{' '}
+                  o{' '}
+                  <strong className="font-semibold text-black">
+                    confección a medida
+                  </strong>
+                  . Sube tus{' '}
+                  <strong className="font-semibold text-black">
+                    fotos de referencia
+                  </strong>{' '}
+                  y revisa la{' '}
+                  <strong className="font-semibold text-black">
+                    etiqueta-resumen de tu pedido de un solo vistazo
+                  </strong>{' '}
+                  antes de enviarlo.
+                </>,
+                <>
+                  Commissions for{' '}
+                  <strong className="font-semibold text-black">
+                    textile intervention
+                  </strong>{' '}
+                  or{' '}
+                  <strong className="font-semibold text-black">
+                    bespoke construction
+                  </strong>
+                  . Upload your{' '}
+                  <strong className="font-semibold text-black">
+                    reference photos
+                  </strong>{' '}
+                  and check your{' '}
+                  <strong className="font-semibold text-black">
+                    live order tag at a single glance
+                  </strong>{' '}
+                  before submitting.
+                </>
+              )}
             </p>
           </div>
 
@@ -396,13 +487,13 @@ export function CustomOrderSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          {/* Left column: Interactive workshop order form */}
+          {/* Left column: Interactive workshop order form (scrollable as usual) */}
           <div className="lg:col-span-7 px-6 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20 border-b lg:border-b-0 lg:border-r border-black">
             {submittedResult ? (
-              <div className="border border-black p-6 sm:p-8 space-y-5 bg-white">
+              <div className="border border-black p-6 sm:p-8 space-y-5 bg-white shadow-[6px_6px_0px_#E60000]">
                 <div className="border-b border-black pb-4 flex flex-wrap items-center justify-between gap-4">
                   <h3 className="font-display uppercase text-2xl text-black">
-                    Resumen de pedido enviado
+                    {t('Resumen de pedido enviado', 'Order summary submitted')}
                   </h3>
                   <span className="font-mono text-xs font-bold uppercase tracking-wider bg-[#E60000] text-white px-3 py-1 tabular-nums">
                     {submittedResult.result.referenceCode}
@@ -410,26 +501,56 @@ export function CustomOrderSection() {
                 </div>
 
                 <p className="text-sm sm:text-base text-neutral-800 leading-relaxed">
-                  Solicitud recibida para{' '}
-                  <strong className="font-semibold text-black">
-                    {submittedResult.snapshot.fullName}
-                  </strong>
-                  . Te responderemos a{' '}
-                  <strong className="font-mono font-semibold text-black">
-                    {submittedResult.snapshot.email}
-                  </strong>{' '}
-                  con{' '}
-                  <strong className="font-semibold text-black">
-                    presupuesto cerrado y plazo de taller
-                  </strong>
-                  .
+                  {t(
+                    <>
+                      Solicitud recibida para{' '}
+                      <strong className="font-semibold text-black">
+                        {submittedResult.snapshot.fullName}
+                      </strong>
+                      . Te responderemos a{' '}
+                      <strong className="font-mono font-semibold text-black">
+                        {submittedResult.snapshot.email}
+                      </strong>{' '}
+                      con{' '}
+                      <strong className="font-semibold text-black">
+                        presupuesto cerrado y plazo de taller
+                      </strong>
+                      .
+                    </>,
+                    <>
+                      Request received for{' '}
+                      <strong className="font-semibold text-black">
+                        {submittedResult.snapshot.fullName}
+                      </strong>
+                      . We will reply to{' '}
+                      <strong className="font-mono font-semibold text-black">
+                        {submittedResult.snapshot.email}
+                      </strong>{' '}
+                      with a{' '}
+                      <strong className="font-semibold text-black">
+                        fixed quote and workshop timeline
+                      </strong>
+                      .
+                    </>
+                  )}
                 </p>
 
                 {submittedResult.result.mode === 'simulated' && (
                   <p className="font-mono text-xs text-neutral-700 border border-black p-4 bg-neutral-100 leading-relaxed">
-                    Vista previa activa: sustituye{' '}
-                    <strong className="text-black">TU_ENDPOINT_AQUI</strong> en Formspree
-                    para recibir los resúmenes de pedido y las fotos adjuntas por correo.
+                    {t(
+                      <>
+                        Vista previa activa: sustituye{' '}
+                        <strong className="text-black">TU_ENDPOINT_AQUI</strong> en
+                        Formspree para recibir los resúmenes de pedido y las fotos
+                        adjuntas por correo.
+                      </>,
+                      <>
+                        Preview mode active: replace{' '}
+                        <strong className="text-black">TU_ENDPOINT_AQUI</strong> in
+                        Formspree to receive order summaries and attached photos via
+                        email.
+                      </>
+                    )}
                   </p>
                 )}
 
@@ -439,7 +560,7 @@ export function CustomOrderSection() {
                     onClick={handleReset}
                     className="h-11 px-6 bg-black text-white font-mono text-xs uppercase tracking-wider border border-black hover:bg-[#E60000] hover:border-[#E60000] transition-colors duration-150"
                   >
-                    Preparar otro encargo
+                    {t('Preparar otro encargo', 'Prepare another commission')}
                   </button>
                 </div>
               </div>
@@ -464,15 +585,23 @@ export function CustomOrderSection() {
                       className="border border-black bg-neutral-100 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px]"
                     >
                       <span className="text-black">
-                        <strong className="text-[#E60000] uppercase">Borrador guardado</strong>{' '}
-                        — tus datos se han recuperado automáticamente.
+                        <strong className="text-[#E60000] uppercase">
+                          {t('Borrador guardado', 'Saved draft')}
+                        </strong>{' '}
+                        —{' '}
+                        {t(
+                          'tus datos se han recuperado automáticamente.',
+                          'your form data was automatically restored.'
+                        )}
                       </span>
                       <button
                         type="button"
                         onClick={handleReset}
-                        className="uppercase tracking-wider text-black underline underline-offset-4 hover:text-[#E60000] transition-colors duration-150 shrink-0"
+                        className="min-h-[36px] px-3 py-1.5 border border-black bg-white text-black hover:bg-[#E60000] hover:text-white hover:border-[#E60000] inline-flex items-center justify-center uppercase tracking-wider cursor-pointer select-none transition-colors duration-150 shrink-0"
                       >
-                        Limpiar borrador
+                        <span className="pointer-events-none">
+                          {t('Limpiar borrador', 'Clear draft')}
+                        </span>
                       </button>
                     </motion.div>
                   )}
@@ -484,7 +613,7 @@ export function CustomOrderSection() {
                       htmlFor="custom-name"
                       className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
                     >
-                      Nombre completo *
+                      {t('Nombre completo *', 'Full name *')}
                     </label>
                     <input
                       id="custom-name"
@@ -503,7 +632,7 @@ export function CustomOrderSection() {
                         }
                         if (errorMessage) setErrorMessage('');
                       }}
-                      placeholder="Nombre y apellidos"
+                      placeholder={t('Nombre y apellidos', 'First and last name')}
                       className={`w-full h-11 px-3.5 bg-white text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:border-[#E60000] ${
                         visibleNameError ? 'border-[#E60000]' : 'border-black'
                       }`}
@@ -516,7 +645,7 @@ export function CustomOrderSection() {
                       htmlFor="custom-email"
                       className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
                     >
-                      Email de contacto *
+                      {t('Email de contacto *', 'Contact email *')}
                     </label>
                     <input
                       id="custom-email"
@@ -535,7 +664,7 @@ export function CustomOrderSection() {
                         }
                         if (errorMessage) setErrorMessage('');
                       }}
-                      placeholder="nombre@correo.com"
+                      placeholder={t('nombre@correo.com', 'name@email.com')}
                       className={`w-full h-11 px-3.5 bg-white text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:border-[#E60000] ${
                         visibleEmailError ? 'border-[#E60000]' : 'border-black'
                       }`}
@@ -550,7 +679,7 @@ export function CustomOrderSection() {
                       htmlFor="custom-instagram"
                       className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
                     >
-                      Usuario de Instagram
+                      {t('Usuario de Instagram', 'Instagram handle')}
                     </label>
                     <input
                       id="custom-instagram"
@@ -558,7 +687,7 @@ export function CustomOrderSection() {
                       type="text"
                       value={form.instagram}
                       onChange={(e) => setForm({ ...form, instagram: e.target.value })}
-                      placeholder="@tu_usuario"
+                      placeholder={t('@tu_usuario', '@your_handle')}
                       className="w-full h-11 px-3.5 bg-white text-black border border-black font-mono text-sm placeholder:text-neutral-400 focus:border-[#E60000]"
                     />
                   </div>
@@ -568,7 +697,7 @@ export function CustomOrderSection() {
                       htmlFor="custom-size"
                       className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
                     >
-                      Talla
+                      {t('Talla', 'Size')}
                     </label>
                     <select
                       id="custom-size"
@@ -579,7 +708,7 @@ export function CustomOrderSection() {
                     >
                       {SIZE_OPTIONS.map((sz) => (
                         <option key={sz} value={sz}>
-                          {sz}
+                          {localizeSize(sz)}
                         </option>
                       ))}
                     </select>
@@ -591,7 +720,7 @@ export function CustomOrderSection() {
                     htmlFor="custom-address"
                     className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
                   >
-                    Dirección de envío *
+                    {t('Dirección de envío *', 'Shipping address *')}
                   </label>
                   <input
                     id="custom-address"
@@ -612,7 +741,10 @@ export function CustomOrderSection() {
                       }
                       if (errorMessage) setErrorMessage('');
                     }}
-                    placeholder="Calle, número, piso, código postal y ciudad"
+                    placeholder={t(
+                      'Calle, número, piso, código postal y ciudad',
+                      'Street, number, apt, postal code, and city'
+                    )}
                     className={`w-full h-11 px-3.5 bg-white text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:border-[#E60000] ${
                       visibleAddressError ? 'border-[#E60000]' : 'border-black'
                     }`}
@@ -625,7 +757,7 @@ export function CustomOrderSection() {
                 {/* Base garment selector */}
                 <fieldset>
                   <legend className="block font-mono text-xs uppercase tracking-wider text-black mb-2">
-                    Prenda base
+                    {t('Prenda base', 'Base garment')}
                   </legend>
                   <div className="flex flex-wrap gap-2">
                     {BASE_GARMENTS.map((garment) => {
@@ -634,14 +766,17 @@ export function CustomOrderSection() {
                         <button
                           key={garment}
                           type="button"
+                          aria-pressed={selected}
                           onClick={() => setForm({ ...form, baseGarment: garment })}
-                          className={`h-10 px-4 font-mono text-xs uppercase tracking-wider border transition-all duration-150 active:scale-[0.95] active:translate-y-[1px] whitespace-nowrap ${
+                          className={`min-h-[42px] px-4 py-2 inline-flex items-center justify-center font-mono text-xs uppercase tracking-wider border cursor-pointer select-none transition-all duration-150 active:scale-[0.95] active:translate-y-[1px] whitespace-nowrap ${
                             selected
                               ? 'bg-black text-white border-black'
                               : 'bg-white text-black border-black hover:bg-black hover:text-white'
                           }`}
                         >
-                          {garment}
+                          <span className="pointer-events-none">
+                            {localizeGarment(garment)}
+                          </span>
                         </button>
                       );
                     })}
@@ -651,7 +786,7 @@ export function CustomOrderSection() {
                 {/* Intervention multi-select */}
                 <fieldset>
                   <legend className="block font-mono text-xs uppercase tracking-wider text-black mb-2">
-                    Tipo de intervención
+                    {t('Tipo de intervención', 'Intervention technique')}
                   </legend>
                   <div className="flex flex-wrap gap-2">
                     {INTERVENTION_OPTIONS.map((option) => {
@@ -665,13 +800,15 @@ export function CustomOrderSection() {
                             toggleIntervention(option);
                             if (errorMessage) setErrorMessage('');
                           }}
-                          className={`h-10 px-4 font-mono text-xs uppercase tracking-wider border transition-colors duration-150 active:scale-[0.95] active:translate-y-[1px] whitespace-nowrap ${
+                          className={`min-h-[42px] px-4 py-2 inline-flex items-center justify-center font-mono text-xs uppercase tracking-wider border cursor-pointer select-none transition-colors duration-150 active:scale-[0.95] active:translate-y-[1px] whitespace-nowrap ${
                             active
                               ? 'bg-[#E60000] text-white border-[#E60000]'
                               : 'bg-white text-black border-black hover:bg-black hover:text-white'
                           }`}
                         >
-                          {option}
+                          <span className="pointer-events-none">
+                            {localizeIntervention(option)}
+                          </span>
                         </button>
                       );
                     })}
@@ -687,7 +824,7 @@ export function CustomOrderSection() {
                     htmlFor="custom-description"
                     className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
                   >
-                    Descripción de la idea *
+                    {t('Descripción de la idea *', 'Project description *')}
                   </label>
                   <textarea
                     id="custom-description"
@@ -708,7 +845,10 @@ export function CustomOrderSection() {
                       }
                       if (errorMessage) setErrorMessage('');
                     }}
-                    placeholder="Colores, zonas a intervenir, acabados o si envías tu propia prenda."
+                    placeholder={t(
+                      'Colores, zonas a intervenir, acabados o si envías tu propia prenda.',
+                      'Colors, placement zones, finishes, or whether you are sending your own garment.'
+                    )}
                     className={`w-full p-3.5 bg-white text-black border font-mono text-sm leading-relaxed placeholder:text-neutral-400 transition-colors duration-150 focus:border-[#E60000] resize-y ${
                       visibleDescriptionError ? 'border-[#E60000]' : 'border-black'
                     }`}
@@ -726,7 +866,7 @@ export function CustomOrderSection() {
                       htmlFor="custom-photos"
                       className="block font-mono text-xs uppercase tracking-wider text-black font-semibold"
                     >
-                      Adjuntar referencias visuales
+                      {t('Adjuntar referencias visuales', 'Attach visual references')}
                     </label>
                     <span className="font-mono text-[11px] text-neutral-600 tabular-nums">
                       {form.referencePhotos.length} / {MAX_PHOTOS}
@@ -740,7 +880,10 @@ export function CustomOrderSection() {
                     type="file"
                     accept="image/*"
                     multiple
-                    aria-label="Adjuntar referencias visuales"
+                    aria-label={t(
+                      'Adjuntar referencias visuales',
+                      'Attach visual references'
+                    )}
                     onChange={handleFileInputChange}
                     className="sr-only"
                   />
@@ -762,24 +905,40 @@ export function CustomOrderSection() {
                     }}
                     onDragLeave={() => setIsDragging(false)}
                     onDrop={handleDrop}
-                    className={`border border-dashed p-5 transition-colors duration-150 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                    className={`border border-dashed p-5 cursor-pointer select-none transition-colors duration-150 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                       isDragging
                         ? 'border-[#E60000] bg-neutral-100'
                         : 'border-black bg-white hover:bg-neutral-50'
                     }`}
                   >
-                    <div className="space-y-1">
+                    <div className="space-y-1 pointer-events-none">
                       <p className="text-sm text-black">
-                        <strong className="font-semibold">Arrastra imágenes aquí</strong> o
-                        selecciona archivos desde tu dispositivo.
+                        {t(
+                          <>
+                            <strong className="font-semibold">
+                              Arrastra imágenes aquí
+                            </strong>{' '}
+                            o selecciona archivos desde tu dispositivo.
+                          </>,
+                          <>
+                            <strong className="font-semibold">Drag images here</strong>{' '}
+                            or browse files from your device.
+                          </>
+                        )}
                       </p>
                       <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-600">
-                        JPG, PNG o WEBP / Hasta {MAX_PHOTOS} imágenes (máx. 5 MB)
+                        {t(
+                          `JPG, PNG o WEBP / Hasta ${MAX_PHOTOS} imágenes (máx. 5 MB)`,
+                          `JPG, PNG, or WEBP / Up to ${MAX_PHOTOS} images (max 5 MB)`
+                        )}
                       </p>
                     </div>
-                    <span className="inline-flex items-center justify-center gap-2 h-10 px-4 bg-black text-white font-mono text-xs uppercase tracking-wider whitespace-nowrap shrink-0">
-                      <MaterialSymbol name="add_photo_alternate" className="w-4 h-4 shrink-0" />
-                      <span>Subir imágenes</span>
+                    <span className="pointer-events-none inline-flex items-center justify-center gap-2 h-10 px-4 bg-black text-white font-mono text-xs uppercase tracking-wider whitespace-nowrap shrink-0">
+                      <MaterialSymbol
+                        name="add_photo_alternate"
+                        className="w-4 h-4 shrink-0"
+                      />
+                      <span>{t('Subir imágenes', 'Upload images')}</span>
                     </span>
                   </div>
 
@@ -795,7 +954,7 @@ export function CustomOrderSection() {
                           <div className="aspect-square w-full overflow-hidden bg-neutral-100 border-b border-black">
                             <img
                               src={photo.previewUrl}
-                              alt={`Referencia ${photo.name}`}
+                              alt={`${t('Referencia', 'Reference')} ${photo.name}`}
                               className="w-full h-full object-cover"
                             />
                           </div>
@@ -809,11 +968,16 @@ export function CustomOrderSection() {
                             <button
                               type="button"
                               onClick={() => removePhoto(photo.id)}
-                              aria-label={`Quitar ${photo.name}`}
-                              className="inline-flex items-center gap-1 uppercase text-black hover:text-[#E60000] shrink-0 px-1.5 py-0.5 border border-black/30 hover:border-[#E60000]"
+                              aria-label={`${t('Quitar', 'Remove')} ${photo.name}`}
+                              className="min-h-[34px] px-2.5 py-1 inline-flex items-center justify-center gap-1 uppercase text-black hover:bg-[#E60000] hover:text-white shrink-0 border border-black/40 hover:border-[#E60000] cursor-pointer select-none transition-colors duration-150"
                             >
-                              <MaterialSymbol name="delete" className="w-3 h-3" />
-                              <span>Quitar</span>
+                              <MaterialSymbol
+                                name="delete"
+                                className="w-3.5 h-3.5 pointer-events-none"
+                              />
+                              <span className="pointer-events-none">
+                                {t('Quitar', 'Remove')}
+                              </span>
                             </button>
                           </div>
                         </div>
@@ -827,7 +991,10 @@ export function CustomOrderSection() {
                     htmlFor="custom-ref"
                     className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
                   >
-                    Enlace adicional de referencias (opcional)
+                    {t(
+                      'Enlace adicional de referencias (opcional)',
+                      'Additional reference link (optional)'
+                    )}
                   </label>
                   <input
                     id="custom-ref"
@@ -849,7 +1016,10 @@ export function CustomOrderSection() {
                       }
                       if (errorMessage) setErrorMessage('');
                     }}
-                    placeholder="https://drive.google.com/... o carpeta externa"
+                    placeholder={t(
+                      'https://drive.google.com/... o carpeta externa',
+                      'https://drive.google.com/... or external folder'
+                    )}
                     className={`w-full h-11 px-3.5 bg-white text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:border-[#E60000] ${
                       visibleRefUrlError ? 'border-[#E60000]' : 'border-black'
                     }`}
@@ -880,326 +1050,327 @@ export function CustomOrderSection() {
                 >
                   <MaterialSymbol name="content_cut" className="w-4 h-4 shrink-0" />
                   <span>
-                    {isSubmitting ? 'Enviando solicitud...' : 'Enviar resumen del pedido'}
+                    {isSubmitting
+                      ? t('Enviando solicitud...', 'Sending request...')
+                      : t('Enviar resumen del pedido', 'Submit order summary')}
                   </span>
                 </button>
               </form>
             )}
           </div>
 
-          {/* Right column: Authentic thermal receipt / workshop ticket live summary */}
-          <div className="lg:col-span-5 px-6 sm:px-10 lg:px-12 py-12 sm:py-16 lg:py-20 bg-neutral-100/80">
-            <div className="relative mx-auto max-w-[430px] w-full overflow-visible lg:sticky lg:top-20">
-              {/* Top serrated receipt paper edge */}
-              <svg
-                viewBox="0 0 360 10"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className="block w-full h-[10px] overflow-visible"
+          {/* ========================================================================= */}
+          {/* Right column: Ultra-Minimalist Workshop Ticket (Fixed Size, No Scroll)    */}
+          {/* ========================================================================= */}
+          <div className="lg:col-span-5 px-5 sm:px-8 lg:px-10 py-10 sm:py-12 lg:py-16 bg-neutral-100">
+            <div className="mx-auto w-full max-w-[380px] lg:sticky lg:top-20">
+              {/* Fixed-height, overflow-hidden brutalist receipt block */}
+              <div
+                aria-label={t('Resumen del pedido en formato ticket', 'Order summary receipt ticket')}
+                className="w-full h-[468px] overflow-hidden bg-white text-black border border-black shadow-[6px_6px_0px_#000000] font-mono flex flex-col justify-between select-none"
               >
-                <polygon
-                  points="0,10 9,1 18,10 27,1 36,10 45,1 54,10 63,1 72,10 81,1 90,10 99,1 108,10 117,1 126,10 135,1 144,10 153,1 162,10 171,1 180,10 189,1 198,10 207,1 216,10 225,1 234,10 243,1 252,10 261,1 270,10 279,1 288,10 297,1 306,10 315,1 324,10 333,1 342,10 351,1 360,10"
-                  fill="#FFFFFF"
-                />
-                <polyline
-                  points="0,10 9,1 18,10 27,1 36,10 45,1 54,10 63,1 72,10 81,1 90,10 99,1 108,10 117,1 126,10 135,1 144,10 153,1 162,10 171,1 180,10 189,1 198,10 207,1 216,10 225,1 234,10 243,1 252,10 261,1 270,10 279,1 288,10 297,1 306,10 315,1 324,10 333,1 342,10 351,1 360,10"
-                  fill="none"
-                  stroke="#000000"
-                  strokeWidth="1"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
+                {/* Top SVG dotted perforation border */}
+                <div className="shrink-0 bg-white">
+                  <svg
+                    viewBox="0 0 380 10"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    className="block w-full h-[10px]"
+                  >
+                    <rect x="0" y="0" width="380" height="10" fill="#FAFAFA" />
+                    <line
+                      x1="8"
+                      y1="5"
+                      x2="372"
+                      y2="5"
+                      stroke="#000000"
+                      strokeWidth="3"
+                      strokeDasharray="1 8"
+                      strokeLinecap="round"
+                    />
+                  </svg>
 
-              {/* Main receipt paper body */}
-              <div className="border-x border-black bg-white text-black shadow-[6px_6px_0px_rgba(0,0,0,0.08)]">
-                {/* Top black thermal slip strip */}
-                <div className="bg-black text-white px-4 py-2 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em]">
-                  <span>TICKET DE TALLER</span>
-                  <span className="text-[#E60000] font-bold tabular-nums">
-                    {submittedResult ? submittedResult.result.referenceCode : 'BORRADOR'}
-                  </span>
-                </div>
-
-                {/* Centered atelier store masthead */}
-                <div className="px-5 pt-5 pb-4 text-center border-b border-dashed border-black">
-                  <p className="font-display uppercase text-2xl tracking-[-0.02em] leading-none text-black">
-                    URBAN_WESTT
-                  </p>
-                  <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-700">
-                    ATELIER DE MODA URBANA / MADRID
-                  </p>
-                  <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-500">
-                    ALBUS WESTT / PIEZAS 1 OF 1
-                  </p>
-                </div>
-
-                {/* Receipt metadata strip (date, order code, status) */}
-                <div className="px-5 py-2.5 border-b border-dashed border-black font-mono text-[10px] uppercase tracking-wider text-neutral-700 space-y-1 tabular-nums">
-                  <div className="flex items-center justify-between gap-2">
-                    <span>FECHA: {new Date().toLocaleDateString('es-ES')}</span>
-                    <span>
-                      REF:{' '}
-                      <strong className="text-black">
+                  {/* Minimalist Receipt Header */}
+                  <div className="px-5 pt-2.5 pb-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-black">
+                        URBAN_WESTT
+                      </span>
+                      <span className="bg-[#E60000] text-white text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 tabular-nums">
                         {submittedResult
                           ? submittedResult.result.referenceCode
-                          : 'UW-CST-001'}
-                      </strong>
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span>TIPO: ENCARGO CUSTOM</span>
-                    <span className="text-[#E60000] font-bold">
-                      {submittedResult ? 'CONFIRMADO' : 'EN CURSO'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Client info block */}
-                <div className="px-5 py-3.5 border-b border-dashed border-black font-mono text-[11px] space-y-1.5">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-500 pb-1">
-                    DATOS CLIENTE
-                  </p>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-neutral-500 uppercase shrink-0">NOMBRE</span>
-                    <span className="text-black font-semibold text-right truncate">
-                      {activeData.fullName.trim() || 'PENDIENTE'}
-                    </span>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-neutral-500 uppercase shrink-0">EMAIL</span>
-                    <span className="text-black text-right truncate">
-                      {activeData.email.trim() || 'PENDIENTE'}
-                    </span>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-neutral-500 uppercase shrink-0">IG</span>
-                    <span className="text-black text-right truncate">
-                      {activeData.instagram.trim() || 'NO INDICADO'}
-                    </span>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-neutral-500 uppercase shrink-0">ENVÍO</span>
-                    <span className="text-black text-right break-words max-w-[70%]">
-                      {activeData.shippingAddress.trim() || 'PENDIENTE'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Itemized receipt line items */}
-                <div className="px-5 py-3.5 border-b border-dashed border-black font-mono text-[11px]">
-                  <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-black text-[10px] font-bold uppercase tracking-[0.14em] text-black">
-                    <span>CANT / CONCEPTO</span>
-                    <span>DETALLE</span>
-                  </div>
-
-                  <div className="space-y-2 tabular-nums">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span className="text-neutral-700 uppercase">01x PRENDA BASE</span>
-                      <strong className="text-black uppercase text-right">
-                        {activeData.baseGarment}
-                      </strong>
-                    </div>
-
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span className="text-neutral-700 uppercase">01x TALLA</span>
-                      <strong className="text-black uppercase text-right">
-                        {activeData.size}
-                      </strong>
-                    </div>
-
-                    {activeData.interventions.length > 0 ? (
-                      activeData.interventions.map((tech, idx) => (
-                        <div
-                          key={tech}
-                          className="flex items-baseline justify-between gap-3"
-                        >
-                          <span className="text-neutral-700 uppercase">
-                            {String(idx + 1).padStart(2, '0')}x TÉCNICA
-                          </span>
-                          <strong className="text-[#E60000] uppercase text-right">
-                            {tech}
-                          </strong>
-                        </div>
-                      ))
-                    ) : (
-                      <div className="flex items-baseline justify-between gap-3">
-                        <span className="text-neutral-500 uppercase">00x TÉCNICA</span>
-                        <span className="text-neutral-500 uppercase text-right">
-                          SIN SELECCIONAR
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="flex items-baseline justify-between gap-3 pt-1 border-t border-dashed border-black/30">
-                      <span className="text-neutral-700 uppercase">REFERENCIAS</span>
-                      <strong className="text-black uppercase text-right">
-                        {String(activeData.referencePhotos.length).padStart(2, '0')} FOTOS
-                      </strong>
-                    </div>
-                  </div>
-
-                  {activeData.referencePhotos.length > 0 && (
-                    <div className="mt-2.5 grid grid-cols-5 gap-1.5">
-                      {activeData.referencePhotos.map((photo) => (
-                        <div
-                          key={photo.id}
-                          className="aspect-square border border-black overflow-hidden bg-neutral-100"
-                        >
-                          <img
-                            src={photo.previewUrl}
-                            alt={photo.name}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {activeData.referenceUrl.trim() && (
-                    <div className="mt-2.5 pt-2 border-t border-dashed border-black/30 flex items-baseline justify-between gap-3">
-                      <span className="text-neutral-500 uppercase shrink-0">ENLACE</span>
-                      <span className="text-black truncate text-right">
-                        {activeData.referenceUrl.trim()}
+                          : t('TICKET', 'TICKET')}
                       </span>
                     </div>
-                  )}
-                </div>
 
-                {/* Workshop notes / description memo */}
-                <div className="px-5 py-3.5 border-b border-dashed border-black font-mono text-[11px] space-y-1">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-500">
-                    NOTAS DE TALLER
-                  </span>
-                  <p className="text-black leading-relaxed whitespace-pre-wrap break-words line-clamp-4">
-                    {activeData.description.trim() ||
-                      'Escribe aquí el corte, color o intervención deseada.'}
-                  </p>
-                </div>
-
-                {/* Receipt totals / summary footer */}
-                <div className="px-5 py-3.5 bg-neutral-50 border-b border-black font-mono text-[11px] space-y-1.5 tabular-nums">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="uppercase text-neutral-600">PLAZO ESTIMADO</span>
-                    <strong className="uppercase text-black">2 - 4 SEMANAS</strong>
+                    <div className="mt-1 flex items-center justify-between gap-2 text-[10px] uppercase tracking-wider text-neutral-500 tabular-nums">
+                      <span>{t('RESUMEN DE PEDIDO // MADRID', 'ORDER SUMMARY // MADRID')}</span>
+                      <span>
+                        {new Date().toLocaleDateString(
+                          lang === 'en' ? 'en-GB' : 'es-ES'
+                        )}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex items-baseline justify-between gap-3 pt-1.5 border-t border-black text-xs">
-                    <strong className="uppercase tracking-wider text-black">
-                      TOTAL ESTIMADO
-                    </strong>
-                    <strong className="uppercase tracking-wider text-[#E60000]">
-                      BAJO PRESUPUESTO
-                    </strong>
-                  </div>
-                </div>
 
-                {/* Tear-off perforation divider with scissors */}
-                <div className="relative px-5 pt-3 pb-1 flex items-center gap-2 text-neutral-500">
-                  <MaterialSymbol
-                    name="content_cut"
-                    className="w-3.5 h-3.5 text-[#E60000] shrink-0"
-                  />
-                  <div className="flex-1 border-t border-dashed border-black/40" />
-                  <span className="font-mono text-[9px] uppercase tracking-[0.18em]">
-                    COPIA CLIENTE
-                  </span>
-                </div>
-
-                {/* Thermal receipt barcode & footer stamp */}
-                <div className="px-5 pt-2 pb-5 bg-white flex flex-col items-center gap-1.5">
+                  {/* SVG Dotted Horizontal Rule */}
                   <svg
-                    viewBox="0 0 240 36"
+                    viewBox="0 0 380 4"
+                    preserveAspectRatio="none"
                     aria-hidden="true"
-                    className="w-full max-w-[236px] h-9 text-black"
+                    className="block w-full h-[4px]"
                   >
-                    <g fill="currentColor">
-                      <rect x="0" y="0" width="3" height="36" />
-                      <rect x="6" y="0" width="1.5" height="36" />
-                      <rect x="11" y="0" width="4" height="36" />
-                      <rect x="18" y="0" width="2" height="36" />
-                      <rect x="23" y="0" width="1.5" height="36" />
-                      <rect x="28" y="0" width="5" height="36" />
-                      <rect x="36" y="0" width="2" height="36" />
-                      <rect x="42" y="0" width="3.5" height="36" />
-                      <rect x="49" y="0" width="1.5" height="36" />
-                      <rect x="54" y="0" width="2.5" height="36" />
-                      <rect x="60" y="0" width="5" height="36" />
-                      <rect x="68" y="0" width="1.5" height="36" />
-                      <rect x="73" y="0" width="3" height="36" />
-                      <rect x="80" y="0" width="2" height="36" />
-                      <rect x="86" y="0" width="4.5" height="36" />
-                      <rect x="94" y="0" width="1.5" height="36" />
-                      <rect x="99" y="0" width="3" height="36" />
-                      <rect x="106" y="0" width="2" height="36" />
-                      <rect x="112" y="0" width="5" height="36" />
-                      <rect x="120" y="0" width="1.5" height="36" />
-                      <rect x="125" y="0" width="3.5" height="36" />
-                      <rect x="132" y="0" width="2" height="36" />
-                      <rect x="138" y="0" width="4" height="36" />
-                      <rect x="146" y="0" width="1.5" height="36" />
-                      <rect x="151" y="0" width="2.5" height="36" />
-                      <rect x="157" y="0" width="5" height="36" />
-                      <rect x="165" y="0" width="2" height="36" />
-                      <rect x="171" y="0" width="3" height="36" />
-                      <rect x="178" y="0" width="1.5" height="36" />
-                      <rect x="183" y="0" width="4.5" height="36" />
-                      <rect x="191" y="0" width="2" height="36" />
-                      <rect x="197" y="0" width="3" height="36" />
-                      <rect x="204" y="0" width="1.5" height="36" />
-                      <rect x="209" y="0" width="5" height="36" />
-                      <rect x="218" y="0" width="2" height="36" />
-                      <rect x="224" y="0" width="3" height="36" />
-                      <rect x="230" y="0" width="1.5" height="36" />
-                      <rect x="235" y="0" width="4" height="36" />
-                    </g>
+                    <line
+                      x1="12"
+                      y1="2"
+                      x2="368"
+                      y2="2"
+                      stroke="#000000"
+                      strokeWidth="1.5"
+                      strokeDasharray="2 5"
+                      strokeLinecap="round"
+                    />
                   </svg>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-black tabular-nums">
-                    *
-                    {submittedResult
-                      ? submittedResult.result.referenceCode
-                      : 'UW-CST-TALLER'}
-                    *
-                  </p>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-neutral-500 text-center">
-                    GRACIAS POR APOYAR EL TALLER INDEPENDIENTE
-                  </p>
+                </div>
+
+                {/* Ultra-minimalist Monospace Table Body (Fixed Rows, Zero Overflow) */}
+                <div className="px-5 py-1.5 flex-1 overflow-hidden flex flex-col justify-center">
+                  <table className="w-full table-fixed border-collapse font-mono text-[11px]">
+                    <colgroup>
+                      <col className="w-[34%]" />
+                      <col className="w-[66%]" />
+                    </colgroup>
+                    <tbody className="divide-y divide-dotted divide-black/25">
+                      <tr className="h-[29px]">
+                        <th
+                          scope="row"
+                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
+                        >
+                          {t('PRENDA', 'GARMENT')}
+                        </th>
+                        <td className="text-right font-bold uppercase text-black truncate">
+                          {localizeGarment(activeData.baseGarment)}
+                        </td>
+                      </tr>
+
+                      <tr className="h-[29px]">
+                        <th
+                          scope="row"
+                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
+                        >
+                          {t('TALLA', 'SIZE')}
+                        </th>
+                        <td className="text-right font-bold uppercase text-black tabular-nums truncate">
+                          {localizeSize(activeData.size)}
+                        </td>
+                      </tr>
+
+                      <tr className="h-[29px]">
+                        <th
+                          scope="row"
+                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
+                        >
+                          {t('TÉCNICA', 'TECHNIQUE')}
+                        </th>
+                        <td className="text-right font-bold uppercase text-[#E60000] truncate">
+                          {activeData.interventions.length > 0
+                            ? activeData.interventions
+                                .map(localizeIntervention)
+                                .join(' + ')
+                            : '—'}
+                        </td>
+                      </tr>
+
+                      <tr className="h-[29px]">
+                        <th
+                          scope="row"
+                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
+                        >
+                          {t('CLIENTE', 'CLIENT')}
+                        </th>
+                        <td className="text-right font-semibold text-black truncate">
+                          {activeData.fullName.trim() || '—'}
+                        </td>
+                      </tr>
+
+                      <tr className="h-[29px]">
+                        <th
+                          scope="row"
+                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
+                        >
+                          EMAIL
+                        </th>
+                        <td className="text-right text-black truncate">
+                          {activeData.email.trim() || '—'}
+                        </td>
+                      </tr>
+
+                      <tr className="h-[29px]">
+                        <th
+                          scope="row"
+                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
+                        >
+                          INSTAGRAM
+                        </th>
+                        <td className="text-right text-black truncate">
+                          {activeData.instagram.trim() || '—'}
+                        </td>
+                      </tr>
+
+                      <tr className="h-[29px]">
+                        <th
+                          scope="row"
+                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
+                        >
+                          {t('ENVÍO', 'SHIPPING')}
+                        </th>
+                        <td className="text-right text-black truncate">
+                          {activeData.shippingAddress.trim() || '—'}
+                        </td>
+                      </tr>
+
+                      <tr className="h-[29px]">
+                        <th
+                          scope="row"
+                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
+                        >
+                          {t('ARCHIVOS', 'FILES')}
+                        </th>
+                        <td className="text-right text-black tabular-nums truncate">
+                          {activeData.referencePhotos.length}/{MAX_PHOTOS}{' '}
+                          {t('FOTOS', 'PHOTOS')}
+                          {activeData.referenceUrl.trim() ? ' + URL' : ''}
+                        </td>
+                      </tr>
+
+                      <tr className="h-[29px]">
+                        <th
+                          scope="row"
+                          className="text-left font-normal uppercase tracking-wider text-neutral-500 pr-2 truncate"
+                        >
+                          {t('IDEA', 'NOTES')}
+                        </th>
+                        <td className="text-right text-black truncate">
+                          {activeData.description.trim() || '—'}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Bottom Receipt Totals + Barcode + SVG Dotted Border */}
+                <div className="shrink-0 bg-neutral-50">
+                  {/* SVG Dotted Horizontal Rule */}
+                  <svg
+                    viewBox="0 0 380 4"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    className="block w-full h-[4px]"
+                  >
+                    <line
+                      x1="12"
+                      y1="2"
+                      x2="368"
+                      y2="2"
+                      stroke="#000000"
+                      strokeWidth="1.5"
+                      strokeDasharray="2 5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+
+                  <div className="px-5 py-2.5 space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-wider tabular-nums">
+                      <span className="text-neutral-500">
+                        {t('PLAZO:', 'LEAD TIME:')}{' '}
+                        <strong className="text-black">
+                          {t('2-4 SEMANAS', '2-4 WEEKS')}
+                        </strong>
+                      </span>
+                      <span className="text-neutral-500">
+                        {t('TOTAL:', 'TOTAL:')}{' '}
+                        <strong className="text-[#E60000] font-bold">
+                          {t('A MEDIDA', 'CUSTOM QUOTE')}
+                        </strong>
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 pt-1 border-t border-black/15">
+                      <svg
+                        viewBox="0 0 200 18"
+                        aria-hidden="true"
+                        className="w-40 h-4 text-black shrink-0"
+                      >
+                        <g fill="currentColor">
+                          <rect x="0" y="0" width="3" height="18" />
+                          <rect x="5" y="0" width="1.5" height="18" />
+                          <rect x="9" y="0" width="4" height="18" />
+                          <rect x="16" y="0" width="2" height="18" />
+                          <rect x="21" y="0" width="1.5" height="18" />
+                          <rect x="25" y="0" width="5" height="18" />
+                          <rect x="33" y="0" width="2" height="18" />
+                          <rect x="38" y="0" width="3.5" height="18" />
+                          <rect x="44" y="0" width="1.5" height="18" />
+                          <rect x="49" y="0" width="2.5" height="18" />
+                          <rect x="54" y="0" width="5" height="18" />
+                          <rect x="62" y="0" width="1.5" height="18" />
+                          <rect x="66" y="0" width="3" height="18" />
+                          <rect x="72" y="0" width="2" height="18" />
+                          <rect x="77" y="0" width="4.5" height="18" />
+                          <rect x="84" y="0" width="1.5" height="18" />
+                          <rect x="89" y="0" width="3" height="18" />
+                          <rect x="95" y="0" width="2" height="18" />
+                          <rect x="100" y="0" width="5" height="18" />
+                          <rect x="108" y="0" width="1.5" height="18" />
+                          <rect x="112" y="0" width="3.5" height="18" />
+                          <rect x="118" y="0" width="2" height="18" />
+                          <rect x="123" y="0" width="4" height="18" />
+                          <rect x="130" y="0" width="1.5" height="18" />
+                          <rect x="134" y="0" width="2.5" height="18" />
+                          <rect x="139" y="0" width="5" height="18" />
+                          <rect x="147" y="0" width="2" height="18" />
+                          <rect x="152" y="0" width="3" height="18" />
+                          <rect x="158" y="0" width="1.5" height="18" />
+                          <rect x="163" y="0" width="4.5" height="18" />
+                          <rect x="170" y="0" width="2" height="18" />
+                          <rect x="175" y="0" width="3" height="18" />
+                          <rect x="181" y="0" width="1.5" height="18" />
+                          <rect x="185" y="0" width="5" height="18" />
+                          <rect x="193" y="0" width="2" height="18" />
+                          <rect x="197" y="0" width="3" height="18" />
+                        </g>
+                      </svg>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-black tabular-nums truncate">
+                        *
+                        {submittedResult
+                          ? submittedResult.result.referenceCode
+                          : 'UW-CST-01'}
+                        *
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Bottom SVG dotted perforation border */}
+                  <svg
+                    viewBox="0 0 380 10"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    className="block w-full h-[10px]"
+                  >
+                    <rect x="0" y="0" width="380" height="10" fill="#FAFAFA" />
+                    <line
+                      x1="8"
+                      y1="5"
+                      x2="372"
+                      y2="5"
+                      stroke="#000000"
+                      strokeWidth="3"
+                      strokeDasharray="1 8"
+                      strokeLinecap="round"
+                    />
+                  </svg>
                 </div>
               </div>
-
-              {/* Bottom serrated receipt paper edge */}
-              <svg
-                viewBox="0 0 360 10"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className="block w-full h-[10px] overflow-visible"
-              >
-                <polygon
-                  points="0,0 9,9 18,0 27,9 36,0 45,9 54,0 63,9 72,0 81,9 90,0 99,9 108,0 117,9 126,0 135,9 144,0 153,9 162,0 171,9 180,0 189,9 198,0 207,9 216,0 225,9 234,0 243,9 252,0 261,9 270,0 279,9 288,0 297,9 306,0 315,9 324,0 333,9 342,0 351,9 360,0"
-                  fill="#FFFFFF"
-                />
-                <polyline
-                  points="0,0 9,9 18,0 27,9 36,0 45,9 54,0 63,9 72,0 81,9 90,0 99,9 108,0 117,9 126,0 135,9 144,0 153,9 162,0 171,9 180,0 189,9 198,0 207,9 216,0 225,9 234,0 243,9 252,0 261,9 270,0 279,9 288,0 297,9 306,0 315,9 324,0 333,9 342,0 351,9 360,0"
-                  fill="none"
-                  stroke="#000000"
-                  strokeWidth="1"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-
-              {/* Small curved organic red SVG thread emerging from bottom-right corner of the receipt */}
-              <svg
-                viewBox="0 0 96 72"
-                fill="none"
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute -right-4 -bottom-11 z-20 w-24 h-18 overflow-visible"
-              >
-                <path
-                  d="M12 6 C26 18, 18 36, 40 42 C60 48, 66 28, 86 58"
-                  stroke="#E60000"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-                <circle cx="12" cy="6" r="2.2" fill="#E60000" />
-              </svg>
             </div>
 
             {/* Mobile submit action placed AFTER the order summary so customers review before sending */}
@@ -1229,7 +1400,9 @@ export function CustomOrderSection() {
                 >
                   <MaterialSymbol name="content_cut" className="w-4 h-4 shrink-0" />
                   <span>
-                    {isSubmitting ? 'Enviando solicitud...' : 'Enviar resumen del pedido'}
+                    {isSubmitting
+                      ? t('Enviando solicitud...', 'Sending request...')
+                      : t('Enviar resumen del pedido', 'Submit order summary')}
                   </span>
                 </button>
               </div>

@@ -10,6 +10,7 @@ import { HeroSection } from './components/HeroSection';
 import { NeedleCursor } from './components/NeedleCursor';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { ProjectView } from './components/ProjectView';
+import { LanguageProvider } from './context/LanguageContext';
 import { PRODUCTS } from './data/catalog';
 import { useDynamicSeo } from './hooks/useDynamicSeo';
 import { AppView, CartItem, Product } from './types';
@@ -43,7 +44,7 @@ function resolveInitialView(): AppView {
   return 'tienda';
 }
 
-export default function App() {
+function AppContent() {
   const [activeView, setActiveView] = useState<AppView>(() => resolveInitialView());
   const [cart, setCart] = useState<CartItem[]>(() => loadSavedCart());
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -230,5 +231,13 @@ export default function App() {
         </Suspense>
       </div>
     </MotionConfig>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }

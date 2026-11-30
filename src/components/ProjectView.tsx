@@ -1,5 +1,6 @@
 import atelierStitchingImg from '../assets/images/atelier_stitching_bw_1795990379049.jpg';
 import atelierWorkshopImg from '../assets/images/atelier_workshop_wide_1795990378464.jpg';
+import { useLanguage } from '../context/LanguageContext';
 import { PRODUCT_IMAGES } from '../data/catalog';
 import { AppView } from '../types';
 import {
@@ -19,60 +20,92 @@ interface ProjectViewProps {
   onNavigate: (view: AppView, sectionId?: string) => void;
 }
 
-const CONTACT_SHEET_FRAMES = [
-  {
-    code: '01A',
-    stage: 'Patronaje y mesa de corte',
-    caption: 'Trazado en papel kraft, ajustes de volumen y corte manual sin moldes estándar.',
-    src: atelierWorkshopImg,
-    alt: 'Mesa de patronaje y corte en el taller de URBAN_WESTT en Madrid',
-    objectClass: 'object-cover object-center grayscale contrast-125',
-  },
-  {
-    code: '02A',
-    stage: 'Intervención y pespunte visto',
-    caption: 'Fijación de parches en denim crudo, costura industrial Juki y marcado con tiza.',
-    src: atelierStitchingImg,
-    alt: 'Manos fijando patchwork de denim crudo bajo máquina de coser industrial',
-    objectClass: 'object-cover object-center grayscale contrast-125',
-  },
-  {
-    code: '03A',
-    stage: 'Acolchado escultórico',
-    caption: 'Construcción de relieves en telaraña y estructuras con volumen sobre la espalda.',
-    src: PRODUCT_IMAGES.pufferBack,
-    alt: 'Detalle de espalda acolchada en telaraña de la chaqueta Puffer de URBAN_WESTT',
-    objectClass: 'object-cover object-[52%_20%] grayscale contrast-125',
-  },
-  {
-    code: '04A',
-    stage: 'Acabado final 1 of 1',
-    caption: 'Revisión de costuras vistas, remate de hilos y etiqueta numerada antes de entrega.',
-    src: PRODUCT_IMAGES.chandalArkTop,
-    alt: 'Acabado final de prenda urbana intervenida a mano por Albus Westt',
-    objectClass: 'object-cover object-center grayscale contrast-125',
-  },
-];
-
-const MATERIAL_PILLARS = [
-  {
-    title: 'Felpa pesada 460 - 500 GSM',
-    detail:
-      'Algodón de alto gramaje con caída arquitectónica pensado para soportar apliques, bordados densos y desgaste controlado sin perder estructura.',
-  },
-  {
-    title: 'Denim crudo y lonas técnicas',
-    detail:
-      'Tejidos rígidos que evolucionan con el uso diario, combinados con costuras vistas, bordes deshilachados y paneles superpuestos a mano.',
-  },
-  {
-    title: 'Acolchados y volúmenes propios',
-    detail:
-      'Cada guata y dibujo de pespunte se traza directamente sobre el patrón base para construir siluetas escultóricas que no existen en serie.',
-  },
-];
-
 export function ProjectView({ onNavigate }: ProjectViewProps) {
+  const { t } = useLanguage();
+
+  const contactSheetFrames = [
+    {
+      code: '01A',
+      stage: t('Patronaje y mesa de corte', 'Patternmaking & cutting table'),
+      caption: t(
+        'Trazado en papel kraft, ajustes de volumen y corte manual sin moldes estándar.',
+        'Drafting on kraft paper, volume adjustments, and hand cutting without standard templates.'
+      ),
+      src: atelierWorkshopImg,
+      alt: t(
+        'Mesa de patronaje y corte en el taller de URBAN_WESTT en Madrid',
+        'Patternmaking and cutting table at the URBAN_WESTT atelier in Madrid'
+      ),
+      objectClass: 'object-cover object-center grayscale contrast-125',
+    },
+    {
+      code: '02A',
+      stage: t('Intervención y pespunte visto', 'Intervention & exposed topstitching'),
+      caption: t(
+        'Fijación de parches en denim crudo, costura industrial Juki y marcado con tiza.',
+        'Pinning raw denim patches, Juki industrial stitching, and tailor chalk markings.'
+      ),
+      src: atelierStitchingImg,
+      alt: t(
+        'Manos fijando patchwork de denim crudo bajo máquina de coser industrial',
+        'Hands pinning raw denim patchwork under an industrial sewing machine'
+      ),
+      objectClass: 'object-cover object-center grayscale contrast-125',
+    },
+    {
+      code: '03A',
+      stage: t('Acolchado escultórico', 'Sculptural quilting'),
+      caption: t(
+        'Construcción de relieves en telaraña y estructuras con volumen sobre la espalda.',
+        'Building spiderweb relief quilting and high-volume structures across the back.'
+      ),
+      src: PRODUCT_IMAGES.pufferBack,
+      alt: t(
+        'Detalle de espalda acolchada en telaraña de la chaqueta Puffer de URBAN_WESTT',
+        'Spiderweb quilted back detail of the URBAN_WESTT Puffer Jacket'
+      ),
+      objectClass: 'object-cover object-[52%_20%] grayscale contrast-125',
+    },
+    {
+      code: '04A',
+      stage: t('Acabado final 1 of 1', 'Final 1 of 1 finish'),
+      caption: t(
+        'Revisión de costuras vistas, remate de hilos y etiqueta numerada antes de entrega.',
+        'Inspecting exposed seams, thread finishing, and numbered atelier label before delivery.'
+      ),
+      src: PRODUCT_IMAGES.chandalArkTop,
+      alt: t(
+        'Acabado final de prenda urbana intervenida a mano por Albus Westt',
+        'Final finish of hand-intervened streetwear garment by Albus Westt'
+      ),
+      objectClass: 'object-cover object-center grayscale contrast-125',
+    },
+  ];
+
+  const materialPillars = [
+    {
+      title: t('Felpa pesada 460 - 500 GSM', 'Heavyweight fleece 460 - 500 GSM'),
+      detail: t(
+        'Algodón de alto gramaje con caída arquitectónica pensado para soportar apliques, bordados densos y desgaste controlado sin perder estructura.',
+        'High-density cotton with architectural drape designed to support raw appliqués, dense embroidery, and controlled distressing without losing structure.'
+      ),
+    },
+    {
+      title: t('Denim crudo y lonas técnicas', 'Raw denim & technical canvas'),
+      detail: t(
+        'Tejidos rígidos que evolucionan con el uso diario, combinados con costuras vistas, bordes deshilachados y paneles superpuestos a mano.',
+        'Rigid fabrics that evolve with daily wear, paired with exposed seams, frayed raw edges, and hand-layered panels.'
+      ),
+    },
+    {
+      title: t('Acolchados y volúmenes propios', 'Custom quilting & volumes'),
+      detail: t(
+        'Cada guata y dibujo de pespunte se traza directamente sobre el patrón base para construir siluetas escultóricas que no existen en serie.',
+        'Every batting layer and stitch line is drafted directly on the base pattern to build sculptural silhouettes that never exist in mass production.'
+      ),
+    },
+  ];
+
   return (
     <div className="pt-16">
       {/* 1. Spacious Editorial Intro on Pure White */}
@@ -82,8 +115,8 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
         className="relative bg-white text-black border-b border-black"
       >
         <SectionDivider
-          title="El Proyecto"
-          meta="Manifiesto de taller"
+          title={t('El Proyecto', 'The Project')}
+          meta={t('Manifiesto de taller', 'Atelier manifesto')}
           surface="light"
         />
 
@@ -92,37 +125,80 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
             <div className="lg:col-span-7 relative">
               <BrushMarkX className="hidden sm:block absolute -top-6 right-0 w-10 h-10 opacity-90" />
 
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E60000] font-bold">
-                URBAN_WESTT / Madrid
-              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E60000] font-bold">
+                  URBAN_WESTT / Madrid
+                </p>
+                <span className="font-hand text-2xl text-neutral-700">
+                  {t('Patronaje propio y costura vista', 'In-house patternmaking & exposed seams')}
+                </span>
+              </div>
 
               <BrutalistReveal immediate>
-                <h1 className="mt-4 font-display uppercase text-black leading-[0.92] tracking-[-0.03em] text-[clamp(2.75rem,6vw,5.25rem)]">
-                  El Proyecto
+                <h1 className="mt-3 uppercase leading-[0.9] tracking-[-0.03em] text-[clamp(2.85rem,6.4vw,5.6rem)]">
+                  <span className="font-display font-extrabold text-black">
+                    {t('El', 'The')}{' '}
+                  </span>
+                  <span className="font-condensed font-black uw-text-stroke-black tracking-wide">
+                    {t('Proyecto', 'Project')}
+                  </span>
                 </h1>
               </BrutalistReveal>
 
               <div className="mt-10 space-y-6 max-w-xl text-base sm:text-lg leading-relaxed text-neutral-800">
                 <p>
-                  <strong className="font-bold text-black">URBAN_WESTT</strong> nace en
-                  Madrid como un laboratorio independiente de{' '}
-                  <strong className="font-bold text-black">
-                    moda urbana e intervención textil
-                  </strong>{' '}
-                  dirigido por <strong className="font-bold text-black">Albus Westt</strong>.
-                  Frente a la producción acelerada en cadena, cada prenda parte de un{' '}
-                  <strong className="font-bold text-black">patrón trabajado a mano</strong>{' '}
-                  donde el volumen, la textura y el error controlado construyen el carácter
-                  de la pieza.
+                  {t(
+                    <>
+                      <strong className="font-bold text-black">URBAN_WESTT</strong> nace
+                      en Madrid como un laboratorio independiente de{' '}
+                      <strong className="font-bold text-black">
+                        moda urbana e intervención textil
+                      </strong>{' '}
+                      dirigido por{' '}
+                      <strong className="font-bold text-black">Albus Westt</strong>.
+                      Frente a la producción acelerada en cadena, cada prenda parte de un{' '}
+                      <strong className="font-bold text-black">
+                        patrón trabajado a mano
+                      </strong>{' '}
+                      donde el volumen, la textura y el error controlado construyen el
+                      carácter de la pieza.
+                    </>,
+                    <>
+                      <strong className="font-bold text-black">URBAN_WESTT</strong> was
+                      founded in Madrid as an independent laboratory for{' '}
+                      <strong className="font-bold text-black">
+                        streetwear and textile intervention
+                      </strong>{' '}
+                      led by <strong className="font-bold text-black">Albus Westt</strong>
+                      . Against fast-fashion assembly lines, every garment starts from a{' '}
+                      <strong className="font-bold text-black">
+                        hand-drafted pattern
+                      </strong>{' '}
+                      where volume, texture, and controlled raw edges define the piece.
+                    </>
+                  )}
                 </p>
                 <p>
-                  El foco no está en replicar tendencias efímeras, sino en trasladar el rigor
-                  del{' '}
-                  <strong className="font-semibold text-black">
-                    patronaje industrial y la alta costura
-                  </strong>{' '}
-                  a códigos streetwear crudos: acolchados gráficos, apliques sin rematar,
-                  pespuntes visibles y siluetas pensadas para durar.
+                  {t(
+                    <>
+                      El foco no está en replicar tendencias efímeras, sino en trasladar
+                      el rigor del{' '}
+                      <strong className="font-semibold text-black">
+                        patronaje industrial y la alta costura
+                      </strong>{' '}
+                      a códigos streetwear crudos: acolchados gráficos, apliques sin
+                      rematar, pespuntes visibles y siluetas pensadas para durar.
+                    </>,
+                    <>
+                      Our focus is not on replicating fleeting trends, but on translating
+                      the technical rigor of{' '}
+                      <strong className="font-semibold text-black">
+                        industrial patternmaking and haute couture
+                      </strong>{' '}
+                      into raw streetwear codes: graphic quilting, unhemmed appliqués,
+                      exposed topstitching, and silhouettes built to last.
+                    </>
+                  )}
                 </p>
               </div>
             </div>
@@ -133,18 +209,30 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
                 className="w-56 sm:w-64 h-auto opacity-90"
               />
 
-              <div className="w-full max-w-sm border border-black p-6 space-y-4 font-mono text-xs bg-white">
+              <div className="w-full max-w-sm border border-black p-6 space-y-4 font-mono text-xs bg-white shadow-[6px_6px_0px_#000000]">
                 <div className="flex items-center justify-between border-b border-black pb-2.5">
-                  <span className="uppercase tracking-wider text-neutral-500">Producción</span>
-                  <strong className="text-[#E60000] uppercase">1 of 1 / Tirada corta</strong>
+                  <span className="uppercase tracking-wider text-neutral-500">
+                    {t('Producción', 'Production')}
+                  </span>
+                  <strong className="text-[#E60000] uppercase">
+                    {t('1 of 1 / Tirada corta', '1 of 1 / Small batch')}
+                  </strong>
                 </div>
                 <div className="flex items-center justify-between border-b border-black/20 pb-2.5">
-                  <span className="uppercase tracking-wider text-neutral-500">Ubicación</span>
-                  <strong className="text-black uppercase">Taller Madrid</strong>
+                  <span className="uppercase tracking-wider text-neutral-500">
+                    {t('Ubicación', 'Location')}
+                  </span>
+                  <strong className="text-black uppercase">
+                    {t('Taller Madrid', 'Madrid Atelier')}
+                  </strong>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="uppercase tracking-wider text-neutral-500">Técnica</span>
-                  <strong className="text-black uppercase">Patrón e intervención</strong>
+                  <span className="uppercase tracking-wider text-neutral-500">
+                    {t('Técnica', 'Technique')}
+                  </span>
+                  <strong className="text-black uppercase">
+                    {t('Patrón e intervención', 'Pattern & intervention')}
+                  </strong>
                 </div>
               </div>
             </div>
@@ -159,7 +247,10 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
             <div className="aspect-[16/9] w-full overflow-hidden bg-neutral-900">
               <EditorialImage
                 src={atelierWorkshopImg}
-                alt="Mesa de corte y confección en el taller de moda urbana URBAN_WESTT en Madrid"
+                alt={t(
+                  'Mesa de corte y confección en el taller de moda urbana URBAN_WESTT en Madrid',
+                  'Cutting and sewing table at the URBAN_WESTT streetwear atelier in Madrid'
+                )}
                 fallbackTitle="TALLER URBAN_WESTT"
                 fallbackMeta="MADRID / MESA DE CORTE"
                 surface="dark"
@@ -172,8 +263,15 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
             </div>
 
             <figcaption className="px-5 sm:px-8 py-4 bg-white text-black border-t border-black flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-wider">
-              <span>Mesa de patronaje y confección manual — Taller Madrid</span>
-              <span className="text-[#E60000] font-bold">ARCHIVO DOCUMENTAL</span>
+              <span>
+                {t(
+                  'Mesa de patronaje y confección manual — Taller Madrid',
+                  'Patternmaking and hand-construction table — Madrid Atelier'
+                )}
+              </span>
+              <span className="text-[#E60000] font-bold">
+                {t('ARCHIVO DOCUMENTAL', 'DOCUMENTARY ARCHIVE')}
+              </span>
             </figcaption>
 
             {/* Subtle red thread emerging from bottom-left corner of the workshop plate */}
@@ -204,27 +302,58 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 space-y-6">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#E60000] font-bold">
-                Por qué 1 of 1 y tiradas cortas
+                {t(
+                  'Por qué 1 of 1 y tiradas cortas',
+                  'Why 1 of 1 and small batches'
+                )}
               </p>
               <BrutalistReveal>
-                <h2 className="font-display uppercase text-white leading-[0.95] tracking-[-0.02em] text-3xl sm:text-4xl lg:text-5xl">
-                  Sin stock infinito ni copias en cadena
+                <h2 className="uppercase leading-[0.95] tracking-[-0.02em] text-3xl sm:text-4xl lg:text-5xl">
+                  <span className="font-display font-extrabold text-white">
+                    {t('Sin stock infinito ', 'No endless stock ')}
+                  </span>
+                  <span className="font-condensed font-black uw-text-stroke-white">
+                    {t('ni copias en cadena', 'or mass copies')}
+                  </span>
                 </h2>
               </BrutalistReveal>
               <div className="space-y-5 max-w-xl text-sm sm:text-base leading-relaxed text-neutral-300">
                 <p>
-                  Cada prenda <strong className="text-white font-semibold">1 of 1</strong>{' '}
-                  se interviene una sola vez: los desgastes manuales, la posición de cada
-                  parche y el ritmo del acolchado dependen del gesto en mesa y de los
-                  retales seleccionados ese día.
+                  {t(
+                    <>
+                      Cada prenda{' '}
+                      <strong className="text-white font-semibold">1 of 1</strong> se
+                      interviene una sola vez: los desgastes manuales, la posición de cada
+                      parche y el ritmo del acolchado dependen del gesto en mesa y de los
+                      retales seleccionados ese día.
+                    </>,
+                    <>
+                      Every <strong className="text-white font-semibold">1 of 1</strong>{' '}
+                      garment is intervened only once: hand-distressing, patch placement,
+                      and quilting rhythm depend directly on the gesture at the cutting
+                      table and the fabric offcuts selected that day.
+                    </>
+                  )}
                 </p>
                 <p>
-                  Incluso en las piezas de catálogo, trabajamos en{' '}
-                  <strong className="text-white font-semibold">
-                    micro-series controladas
-                  </strong>{' '}
-                  bajo patronaje propio para garantizar control absoluto de costuras,
-                  calidad del tejido y cero sobreproducción.
+                  {t(
+                    <>
+                      Incluso en las piezas de catálogo, trabajamos en{' '}
+                      <strong className="text-white font-semibold">
+                        micro-series controladas
+                      </strong>{' '}
+                      bajo patronaje propio para garantizar control absoluto de costuras,
+                      calidad del tejido y cero sobreproducción.
+                    </>,
+                    <>
+                      Even in our catalog pieces, we work in{' '}
+                      <strong className="text-white font-semibold">
+                        controlled micro-batches
+                      </strong>{' '}
+                      using in-house patterns to guarantee total seam quality control and
+                      zero overproduction.
+                    </>
+                  )}
                 </p>
               </div>
             </div>
@@ -243,10 +372,10 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-400">
-                  Materia prima y construcción
+                  {t('Materia prima y construcción', 'Raw materials & construction')}
                 </p>
                 <h3 className="mt-2 font-display uppercase text-2xl sm:text-3xl text-white tracking-tight">
-                  Materiales de taller
+                  {t('Materiales de taller', 'Atelier Materials')}
                 </h3>
               </div>
               <TailorShearsSketch
@@ -256,7 +385,7 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-              {MATERIAL_PILLARS.map((pillar) => (
+              {materialPillars.map((pillar) => (
                 <div
                   key={pillar.title}
                   className="border border-white/25 p-7 sm:p-8 bg-black flex flex-col justify-between gap-5 hover:border-white transition-colors duration-200"
@@ -283,17 +412,31 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12">
             <div className="max-w-xl">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#E60000] font-bold">
-                Hoja de contactos / 35MM B&amp;W
+                {t('Hoja de contactos / 35MM B&W', 'Contact sheet / 35MM B&W')}
               </p>
               <BrutalistReveal>
-                <h2 className="mt-3 font-display uppercase text-black leading-[0.95] tracking-[-0.02em] text-3xl sm:text-4xl lg:text-5xl">
-                  Proceso de trabajo
+                <h2 className="mt-3 uppercase leading-[0.95] tracking-[-0.02em] text-3xl sm:text-4xl lg:text-5xl">
+                  <span className="font-display font-extrabold text-black">
+                    {t('Proceso ', 'Workshop ')}
+                  </span>
+                  <span className="font-condensed font-black uw-text-stroke-black">
+                    {t('de trabajo', 'Process')}
+                  </span>
                 </h2>
               </BrutalistReveal>
               <p className="mt-4 text-sm sm:text-base text-neutral-800 leading-relaxed">
-                Del papel kraft a la prenda terminada: cuatro instantes de taller que
-                resumen cómo se construye cada pieza de{' '}
-                <strong className="font-semibold text-black">URBAN_WESTT</strong>.
+                {t(
+                  <>
+                    Del papel kraft a la prenda terminada: cuatro instantes de taller que
+                    resumen cómo se construye cada pieza de{' '}
+                    <strong className="font-semibold text-black">URBAN_WESTT</strong>.
+                  </>,
+                  <>
+                    From kraft paper to finished garment: four atelier moments summarizing
+                    how each <strong className="font-semibold text-black">URBAN_WESTT</strong>{' '}
+                    piece is built.
+                  </>
+                )}
               </p>
             </div>
 
@@ -309,7 +452,7 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-white/20 gap-[1px]">
-              {CONTACT_SHEET_FRAMES.map((frame) => (
+              {contactSheetFrames.map((frame) => (
                 <figure key={frame.code} className="bg-black p-4 sm:p-5 flex flex-col gap-4">
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400 tabular-nums">
                     <span className="text-[#E60000] font-bold">{frame.code}</span>
@@ -347,8 +490,22 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
           {/* Spacious Editorial Footer Actions */}
           <div className="mt-16 pt-12 border-t border-black flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <p className="max-w-xl text-sm sm:text-base text-neutral-800 leading-relaxed">
-              ¿Quieres ver las piezas disponibles o encargar una{' '}
-              <strong className="font-semibold text-black">intervención a medida</strong>?
+              {t(
+                <>
+                  ¿Quieres ver las piezas disponibles o encargar una{' '}
+                  <strong className="font-semibold text-black">
+                    intervención a medida
+                  </strong>
+                  ?
+                </>,
+                <>
+                  Want to explore available garments or commission a{' '}
+                  <strong className="font-semibold text-black">
+                    bespoke textile intervention
+                  </strong>
+                  ?
+                </>
+              )}
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <button
@@ -357,7 +514,7 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
                 className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 h-11 px-6 bg-[#E60000] text-white font-mono text-xs font-bold uppercase tracking-wider border border-[#E60000] hover:border-black transition-colors duration-150 whitespace-nowrap"
               >
                 <MaterialSymbol name="checkroom" className="w-4 h-4 shrink-0" />
-                <span>Explorar tienda</span>
+                <span>{t('Explorar tienda', 'Explore store')}</span>
               </button>
               <button
                 type="button"
@@ -365,7 +522,7 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
                 className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 h-11 px-6 bg-white text-black hover:text-white font-mono text-xs uppercase tracking-wider border border-black transition-colors duration-150 whitespace-nowrap"
               >
                 <MaterialSymbol name="person" className="w-4 h-4 shrink-0" />
-                <span>Ver expediente</span>
+                <span>{t('Ver expediente', 'View dossier')}</span>
               </button>
             </div>
           </div>

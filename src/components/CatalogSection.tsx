@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { CATALOG_CATEGORIES, formatEur } from '../data/catalog';
 import { Product, ProductCategory } from '../types';
 import { BrutalistReveal } from './BrutalistReveal';
@@ -92,7 +93,9 @@ interface CatalogProductCardProps {
 }
 
 function CatalogProductCard({ product, onSelect }: CatalogProductCardProps) {
+  const { t, localizeProduct, localizeCategory, localizeSize } = useLanguage();
   const [shouldLoadSecondary, setShouldLoadSecondary] = useState(false);
+  const localized = localizeProduct(product);
 
   const triggerSecondaryLoad = () => {
     if (product.secondaryImage && !shouldLoadSecondary) {
@@ -118,7 +121,7 @@ function CatalogProductCard({ product, onSelect }: CatalogProductCardProps) {
           e.stopPropagation();
           onSelect(product);
         }}
-        aria-label={`Ver detalles de ${product.name}`}
+        aria-label={`${t('Ver detalles de', 'View details for')} ${localized.name}`}
         className="w-full text-left flex flex-col flex-1 focus-visible:outline-2 focus-visible:outline-[#E60000]"
       >
         {/* Pure white 1:1 studio stage with native lazy-loaded product photography */}
@@ -132,8 +135,8 @@ function CatalogProductCard({ product, onSelect }: CatalogProductCardProps) {
           >
             <LazyProductImage
               src={product.image}
-              alt={`${product.name} de URBAN_WESTT`}
-              fallbackTitle={product.name}
+              alt={`${localized.name} — URBAN_WESTT`}
+              fallbackTitle={localized.name}
               fallbackMeta={product.sku}
               className={product.imageClassName ?? 'object-cover object-center'}
             />
@@ -144,8 +147,8 @@ function CatalogProductCard({ product, onSelect }: CatalogProductCardProps) {
             <div className="absolute inset-0 w-full h-full bg-white opacity-0 transition-[transform,opacity] duration-300 ease-out group-hover:opacity-100 group-hover:scale-[1.03]">
               <LazyProductImage
                 src={product.secondaryImage}
-                alt={`Segunda vista de ${product.name}`}
-                fallbackTitle={product.name}
+                alt={`${t('Segunda vista de', 'Second angle of')} ${localized.name}`}
+                fallbackTitle={localized.name}
                 fallbackMeta={product.sku}
                 className={
                   product.secondaryImageClassName ?? 'object-cover object-center'
@@ -168,26 +171,26 @@ function CatalogProductCard({ product, onSelect }: CatalogProductCardProps) {
           )}
         </div>
 
-        <div className="relative p-5 sm:p-6 flex flex-col justify-between flex-1 gap-4 w-full transition-colors duration-200 group-hover:bg-white group-hover:text-black">
+        <div className="relative p-3.5 sm:p-4 flex flex-col justify-between flex-1 gap-2.5 w-full transition-colors duration-200 group-hover:bg-white group-hover:text-black">
           <div>
-            <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider text-neutral-400 group-hover:text-neutral-600 transition-colors duration-200">
-              <span className="truncate">{product.category}</span>
-              <span className="tabular-nums shrink-0">{product.gsm}</span>
+            <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-neutral-400 group-hover:text-neutral-600 transition-colors duration-200">
+              <span className="truncate">{localizeCategory(product.category)}</span>
+              <span className="tabular-nums shrink-0">{localized.gsm}</span>
             </div>
 
-            <h3 className="mt-2 font-sans text-base sm:text-lg font-semibold text-white group-hover:text-black leading-snug transition-transform duration-200 group-hover:translate-x-1 line-clamp-2">
-              {product.name}
+            <h3 className="mt-1 font-display text-sm sm:text-base font-bold uppercase tracking-tight text-white group-hover:text-black leading-snug transition-transform duration-200 group-hover:translate-x-1 line-clamp-1">
+              {localized.name}
             </h3>
           </div>
 
-          <div className="pt-3 border-t border-white/15 group-hover:border-black/25 flex items-center justify-between gap-2 font-mono text-xs transition-colors duration-200">
-            <span className="text-sm font-semibold text-white group-hover:text-black tabular-nums transition-colors duration-200 shrink-0">
+          <div className="pt-2 border-t border-white/15 group-hover:border-black/25 flex items-center justify-between gap-2 font-mono text-xs transition-colors duration-200">
+            <span className="font-condensed text-lg sm:text-xl font-black tracking-wide text-white group-hover:text-black tabular-nums transition-colors duration-200 shrink-0">
               {formatEur(product.priceEur)}
             </span>
-            <span className="uppercase tracking-wider text-neutral-400 group-hover:text-[#E60000] tabular-nums truncate transition-colors duration-200">
+            <span className="text-[11px] uppercase tracking-wider text-neutral-400 group-hover:text-[#E60000] tabular-nums truncate transition-colors duration-200">
               {product.sizes.length === 1
-                ? product.sizes[0]
-                : product.sizes.join(' / ')}
+                ? localizeSize(product.sizes[0])
+                : product.sizes.map(localizeSize).join(' / ')}
             </span>
           </div>
 
@@ -202,6 +205,7 @@ function CatalogProductCard({ product, onSelect }: CatalogProductCardProps) {
 }
 
 export function CatalogSection({ products, onSelectProduct }: CatalogSectionProps) {
+  const { t, localizeCategory } = useLanguage();
   const [activeCategory, setActiveCategory] = useState<'Todo' | ProductCategory>('Todo');
 
   const filteredProducts = useMemo(() => {
@@ -214,6 +218,11 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
     return products.filter((item) => item.category === activeCategory);
   }, [activeCategory, products]);
 
+  const countLabel =
+    filteredProducts.length === 1
+      ? t('1 pieza', '1 piece')
+      : `${filteredProducts.length} ${t('piezas', 'pieces')}`;
+
   return (
     <section
       id="catalogo"
@@ -221,43 +230,74 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
       className="relative scroll-mt-16 bg-black text-white border-b border-white/25"
     >
       <SectionDivider
-        title="Catálogo"
-        meta={`${filteredProducts.length} ${
-          filteredProducts.length === 1 ? 'pieza' : 'piezas'
-        }`}
+        title={t('Catálogo', 'Catalog')}
+        meta={countLabel}
         surface="dark"
       />
 
-      <div className="w-full py-16 sm:py-24 lg:py-32">
-        {/* Spacious catalog header & pipe-separated brutalist filter line */}
-        <div className="px-6 sm:px-10 lg:px-16 pb-10 sm:pb-14">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <div className="w-full py-10 sm:py-14 lg:py-16">
+        {/* Compact catalog header & pipe-separated brutalist filter line */}
+        <div className="px-6 sm:px-10 lg:px-16 pb-6 sm:pb-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
+              <div className="mb-1.5 flex items-center gap-3">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E60000] font-bold">
+                  {t('ARCHIVO DE PRENDAS // AW-26', 'GARMENT ARCHIVE // AW-26')}
+                </span>
+                <span className="font-hand text-xl text-neutral-300">
+                  {t('Clic en cada pieza para zoom y medidas', 'Click any garment for zoom & sizing')}
+                </span>
+              </div>
               <BrutalistReveal>
-                <h2 className="font-display uppercase text-white leading-[0.95] tracking-[-0.02em] text-3xl sm:text-4xl lg:text-5xl">
-                  Catálogo
+                <h2 className="uppercase leading-[0.92] tracking-[-0.02em] text-3xl sm:text-4xl lg:text-5xl">
+                  <span className="font-display font-extrabold text-white">
+                    {t('Catálogo', 'Catalog')}{' '}
+                  </span>
+                  <span className="font-condensed font-black uw-text-stroke-white tracking-wide">
+                    {t('Taller', 'Atelier')}
+                  </span>
                 </h2>
               </BrutalistReveal>
-              <p className="mt-4 text-sm sm:text-base text-neutral-300 max-w-xl leading-relaxed">
-                <strong className="text-white font-semibold">Tiradas cortas</strong> y{' '}
-                <strong className="text-white font-semibold">piezas únicas 1 of 1</strong>.
-                Pulsa cualquier prenda para ver sus{' '}
-                <strong className="text-white font-semibold">
-                  detalles, medidas y elegir talla
-                </strong>
-                .
+              <p className="mt-2.5 text-xs sm:text-sm text-neutral-300 max-w-xl leading-relaxed">
+                {t(
+                  <>
+                    <strong className="text-white font-semibold">Tiradas cortas</strong> y{' '}
+                    <strong className="text-white font-semibold">
+                      piezas únicas 1 of 1
+                    </strong>
+                    . Pulsa cualquier prenda para ver sus{' '}
+                    <strong className="text-white font-semibold">
+                      detalles con zoom, medidas y elegir talla
+                    </strong>
+                    .
+                  </>,
+                  <>
+                    <strong className="text-white font-semibold">Small batches</strong> and{' '}
+                    <strong className="text-white font-semibold">
+                      one-of-a-kind 1 of 1 pieces
+                    </strong>
+                    . Click any garment to inspect{' '}
+                    <strong className="text-white font-semibold">
+                      zoomed details, measurements, and select your size
+                    </strong>
+                    .
+                  </>
+                )}
               </p>
             </div>
 
             <div
               role="tablist"
-              aria-label="Filtrar catálogo por categoría"
+              aria-label={t(
+                'Filtrar catálogo por categoría',
+                'Filter catalog by category'
+              )}
               className="uw-no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 flex flex-nowrap sm:flex-wrap items-center overflow-x-auto gap-y-2 font-mono text-xs uppercase tracking-wider"
             >
               {CATALOG_CATEGORIES.map((category, idx) => {
                 const isActive = activeCategory === category;
                 const isOneOfOneTab = category === 'Piezas únicas 1 of 1';
-                const label = isOneOfOneTab ? '1 of 1' : category;
+                const label = isOneOfOneTab ? '1 of 1' : localizeCategory(category);
                 const isCrimsonHighlighted = isActive || isOneOfOneTab;
 
                 return (
@@ -268,7 +308,7 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
                     {idx > 0 && (
                       <span
                         aria-hidden="true"
-                        className="px-2 sm:px-2.5 text-white/35 select-none"
+                        className="px-1 text-white/35 select-none pointer-events-none"
                       >
                         |
                       </span>
@@ -278,17 +318,17 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveCategory(category)}
-                      className={`h-8 px-2.5 sm:px-3 font-mono text-xs uppercase tracking-wider transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                      className={`min-h-[40px] px-3.5 sm:px-4 inline-flex items-center justify-center font-mono text-xs uppercase tracking-wider cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0 ${
                         isCrimsonHighlighted
                           ? `bg-[#E60000] text-white font-bold ${
                               isActive && isOneOfOneTab
                                 ? 'underline underline-offset-4'
                                 : ''
                             }`
-                          : 'bg-transparent text-neutral-300 hover:text-white'
+                          : 'bg-transparent text-neutral-300 hover:text-white hover:bg-white/10'
                       }`}
                     >
-                      {label}
+                      <span className="pointer-events-none">{label}</span>
                     </button>
                   </span>
                 );
@@ -297,9 +337,9 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
           </div>
         </div>
 
-        {/* Spacious 1-col mobile / 2-col tablet / 3-col desktop grid with generous margins between garments */}
+        {/* 2-Row Compact Grid: 4 columns on desktop (2 rows x 4 = 8 products), 2 columns on mobile/tablet */}
         <div className="px-6 sm:px-10 lg:px-16">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
             {filteredProducts.map((product) => (
               <CatalogProductCard
                 key={product.id}

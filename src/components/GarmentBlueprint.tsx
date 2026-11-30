@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/LanguageContext';
 import { BlueprintKind } from '../types';
 
 interface GarmentBlueprintProps {
@@ -7,10 +8,11 @@ interface GarmentBlueprintProps {
 }
 
 export function GarmentBlueprint({ kind, sku, gsm }: GarmentBlueprintProps) {
+  const { t } = useLanguage();
   return (
     <div className="w-full h-full bg-white text-black flex flex-col justify-between p-5 select-none">
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider border-b border-black pb-2.5">
-        <span>PATRÓN DE TALLER</span>
+        <span>{t('PATRÓN DE TALLER // CAD 1:1', 'WORKSHOP PATTERN // CAD 1:1')}</span>
         <span className="tabular-nums">{sku}</span>
       </div>
 
@@ -21,7 +23,7 @@ export function GarmentBlueprint({ kind, sku, gsm }: GarmentBlueprintProps) {
             className="w-full max-w-[230px] h-auto"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            aria-label="Patrón técnico de chaqueta"
+            aria-label={t('Patrón técnico de chaqueta', 'Jacket technical pattern')}
           >
             {/* High balaclava collar & hood */}
             <path
@@ -172,7 +174,7 @@ export function GarmentBlueprint({ kind, sku, gsm }: GarmentBlueprintProps) {
       </div>
 
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider border-t border-black pt-2.5">
-        <span>COSTURA ROJA #E60000</span>
+        <span>{t('COSTURA ROJA #E60000', 'RED SEAM #E60000')}</span>
         <span className="tabular-nums">{gsm}</span>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/LanguageContext';
 import { BRAND_ASSETS } from '../data/catalog';
 import { AppView } from '../types';
 import { MaterialSymbol } from './MaterialSymbol';
@@ -8,6 +9,7 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
+  const { t } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -21,7 +23,10 @@ export function Footer({ onNavigate }: FooterProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('tienda')}
-                aria-label="Volver a la tienda URBAN_WESTT"
+                aria-label={t(
+                  'Volver a la tienda URBAN_WESTT',
+                  'Back to URBAN_WESTT store'
+                )}
                 className="inline-block group text-left"
               >
                 <img
@@ -34,14 +39,28 @@ export function Footer({ onNavigate }: FooterProps) {
                 />
               </button>
               <p className="mt-4 text-sm text-neutral-700 max-w-sm leading-relaxed">
-                <strong className="font-semibold text-black">
-                  Moda urbana e intervención textil
-                </strong>{' '}
-                por{' '}
-                <strong className="font-semibold text-black">
-                  Alba Romero Moral (Albus Westt)
-                </strong>
-                .
+                {t(
+                  <>
+                    <strong className="font-semibold text-black">
+                      Moda urbana e intervención textil
+                    </strong>{' '}
+                    por{' '}
+                    <strong className="font-semibold text-black">
+                      Alba Romero Moral (Albus Westt)
+                    </strong>
+                    .
+                  </>,
+                  <>
+                    <strong className="font-semibold text-black">
+                      Streetwear and textile intervention
+                    </strong>{' '}
+                    by{' '}
+                    <strong className="font-semibold text-black">
+                      Alba Romero Moral (Albus Westt)
+                    </strong>
+                    .
+                  </>
+                )}
               </p>
             </div>
             <div>
@@ -50,17 +69,20 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Column 2: Monospace contact & social links */}
-          <div className="px-6 sm:px-10 py-12 border-b md:border-b-0 border-black font-mono text-xs space-y-3">
-            <p className="uppercase tracking-wider text-neutral-500 font-semibold">
-              Contacto y redes
+          <div className="px-6 sm:px-10 py-12 border-b md:border-b-0 border-black font-mono text-xs space-y-2">
+            <p className="uppercase tracking-wider text-neutral-500 font-semibold pb-1">
+              {t('Contacto y redes', 'Contact & Social')}
             </p>
             <div>
               <a
                 href="mailto:urbanwesttcomunity@gmail.com"
-                className="inline-flex items-center gap-2 text-black hover:text-[#E60000] transition-colors duration-150 break-all"
+                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-black hover:text-[#E60000] hover:bg-neutral-100 cursor-pointer transition-colors duration-150 break-all"
               >
-                <MaterialSymbol name="mail" className="w-4 h-4 shrink-0" />
-                <span>urbanwesttcomunity@gmail.com</span>
+                <MaterialSymbol
+                  name="mail"
+                  className="w-4 h-4 shrink-0 pointer-events-none"
+                />
+                <span className="pointer-events-none">urbanwesttcomunity@gmail.com</span>
               </a>
             </div>
             <div>
@@ -68,10 +90,13 @@ export function Footer({ onNavigate }: FooterProps) {
                 href="https://www.instagram.com/urban_westt"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-black hover:text-[#E60000] transition-colors duration-150"
+                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-black hover:text-[#E60000] hover:bg-neutral-100 cursor-pointer transition-colors duration-150"
               >
-                <MaterialSymbol name="link" className="w-4 h-4 shrink-0" />
-                <span>instagram.com/urban_westt</span>
+                <MaterialSymbol
+                  name="link"
+                  className="w-4 h-4 shrink-0 pointer-events-none"
+                />
+                <span className="pointer-events-none">instagram.com/urban_westt</span>
               </a>
             </div>
             <div>
@@ -79,10 +104,13 @@ export function Footer({ onNavigate }: FooterProps) {
                 href="https://www.tiktok.com/@urban_westt"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-black hover:text-[#E60000] transition-colors duration-150"
+                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-black hover:text-[#E60000] hover:bg-neutral-100 cursor-pointer transition-colors duration-150"
               >
-                <MaterialSymbol name="link" className="w-4 h-4 shrink-0" />
-                <span>tiktok.com/@urban_westt</span>
+                <MaterialSymbol
+                  name="link"
+                  className="w-4 h-4 shrink-0 pointer-events-none"
+                />
+                <span className="pointer-events-none">tiktok.com/@urban_westt</span>
               </a>
             </div>
             <div>
@@ -90,10 +118,15 @@ export function Footer({ onNavigate }: FooterProps) {
                 href="https://www.linkedin.com/in/alba-romero-moral-257045144/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-black hover:text-[#E60000] transition-colors duration-150"
+                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-black hover:text-[#E60000] hover:bg-neutral-100 cursor-pointer transition-colors duration-150"
               >
-                <MaterialSymbol name="person" className="w-4 h-4 shrink-0" />
-                <span>linkedin.com/in/alba-romero-moral</span>
+                <MaterialSymbol
+                  name="person"
+                  className="w-4 h-4 shrink-0 pointer-events-none"
+                />
+                <span className="pointer-events-none">
+                  linkedin.com/in/alba-romero-moral
+                </span>
               </a>
             </div>
           </div>
@@ -102,59 +135,70 @@ export function Footer({ onNavigate }: FooterProps) {
           <div className="px-6 sm:px-10 py-12 font-mono text-xs flex flex-col justify-between gap-6">
             <div className="space-y-3">
               <p className="uppercase tracking-wider text-neutral-500 font-semibold">
-                Vistas y acceso directo
+                {t('Vistas y acceso directo', 'Views & Quick Links')}
               </p>
-              <div className="flex flex-wrap gap-x-5 gap-y-2">
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => onNavigate('tienda')}
-                  className="text-black hover:text-[#E60000] transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-black/30 bg-white text-black hover:bg-black hover:text-white hover:border-black inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
-                  Tienda
+                  <span className="pointer-events-none">{t('Tienda', 'Store')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('proyecto')}
-                  className="text-black hover:text-[#E60000] transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-black/30 bg-white text-black hover:bg-black hover:text-white hover:border-black inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
-                  El Proyecto
+                  <span className="pointer-events-none">
+                    {t('El Proyecto', 'The Project')}
+                  </span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('sobre-mi')}
-                  className="text-black hover:text-[#E60000] transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-black/30 bg-white text-black hover:bg-black hover:text-white hover:border-black inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
-                  Sobre mí
+                  <span className="pointer-events-none">
+                    {t('Sobre mí', 'About Me')}
+                  </span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('tienda', 'catalogo')}
-                  className="text-neutral-600 hover:text-[#E60000] transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-black/25 bg-neutral-50 text-neutral-800 hover:bg-[#E60000] hover:text-white hover:border-[#E60000] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
-                  Catálogo
+                  <span className="pointer-events-none">
+                    {t('Catálogo', 'Catalog')}
+                  </span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('tienda', 'custom')}
-                  className="text-neutral-600 hover:text-[#E60000] transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-black/25 bg-neutral-50 text-neutral-800 hover:bg-[#E60000] hover:text-white hover:border-[#E60000] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
-                  Pedidos Custom
+                  <span className="pointer-events-none">
+                    {t('Pedidos Custom', 'Custom Orders')}
+                  </span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('tienda', 'faqs')}
-                  className="text-neutral-600 hover:text-[#E60000] transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-black/25 bg-neutral-50 text-neutral-800 hover:bg-[#E60000] hover:text-white hover:border-[#E60000] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
-                  FAQs
+                  <span className="pointer-events-none">FAQs</span>
                 </button>
               </div>
             </div>
 
             <div className="pt-4 border-t border-black/15 text-[11px] uppercase tracking-wider text-neutral-600 space-y-1.5 tabular-nums">
               <p>URBAN_WESTT — Madrid</p>
-              <p>{year} Todos los derechos reservados</p>
               <p>
-                Web creada por{' '}
+                {year}{' '}
+                {t('Todos los derechos reservados', 'All rights reserved')}
+              </p>
+              <p>
+                {t('Web creada por', 'Website by')}{' '}
                 <a
                   href="https://belencastillo.netlify.app/"
                   target="_blank"

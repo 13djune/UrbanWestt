@@ -1,6 +1,8 @@
+import { useLanguage } from '../context/LanguageContext';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 
 export function OfflineIndicator() {
+  const { t } = useLanguage();
   const isOnline = useOnlineStatus();
 
   if (isOnline) return null;
@@ -14,7 +16,12 @@ export function OfflineIndicator() {
       <span className="inline-block bg-[#E60000] text-white px-1.5 py-0.5 text-[10px] font-bold">
         OFFLINE
       </span>
-      <span>Modo sin conexión — Usando datos en caché</span>
+      <span>
+        {t(
+          'Modo sin conexión — Usando datos en caché',
+          'Offline mode — Using cached data'
+        )}
+      </span>
     </div>
   );
 }
