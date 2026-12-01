@@ -495,7 +495,7 @@ export function CustomOrderSection() {
 
           <TailorShearsSketch
             surface="light"
-            className="hidden lg:block w-52 h-auto opacity-85 shrink-0"
+            className="hidden lg:block w-32 h-auto opacity-85 shrink-0"
           />
         </div>
 

@@ -424,7 +424,7 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
               </div>
               <TailorShearsSketch
                 surface="light"
-                className="hidden sm:block w-44 h-auto opacity-75"
+                className="hidden sm:block w-28 h-auto opacity-85"
               />
             </div>
 
