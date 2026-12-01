@@ -310,14 +310,8 @@ export function ProductModal({ product, onClose, onAddToCart }: ProductModalProp
               <div className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 z-20 flex items-center justify-between gap-2">
                 <span className="bg-black/85 text-white font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 border border-white/20">
                   {isZoomed
-                    ? t(
-                        'Mueve el cursor para inspeccionar costuras / Clic para cambiar zoom',
-                        'Move cursor to inspect stitching / Click to cycle zoom'
-                      )
-                    : t(
-                        'Haz clic en la foto para hacer zoom (hasta 265%)',
-                        'Click photo to zoom in (up to 265%)'
-                      )}
+                    ? t('Mueve para inspeccionar / Clic para cambiar zoom', 'Move to inspect / Click to cycle zoom')
+                    : t('Clic en la foto para zoom (265%)', 'Click photo to zoom (265%)')}
                 </span>
               </div>
             )}
@@ -650,8 +644,14 @@ export function ProductModal({ product, onClose, onAddToCart }: ProductModalProp
 
                     <p className="font-mono text-[11px] text-neutral-600 leading-relaxed border-t border-dashed border-black/30 pt-3">
                       {t(
-                        '¿Necesitas ajustar el largo de manga o cintura? Solicita ajuste a medida en las notas del pedido.',
-                        'Need sleeve or waist length adjustments? Request custom tailoring in your order notes.'
+                        <>
+                          ¿Ajuste de manga o cintura? Indícalo en las{' '}
+                          <strong className="text-black font-bold">notas del pedido</strong>.
+                        </>,
+                        <>
+                          Need sleeve or waist tailoring? Add it in{' '}
+                          <strong className="text-black font-bold">order notes</strong>.
+                        </>
                       )}
                     </p>
                   </div>

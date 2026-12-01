@@ -86,52 +86,45 @@ function validateCustomForm(data: CustomOrderFormData, lang: Language): FieldErr
 
   const trimmedName = data.fullName.trim();
   if (!trimmedName) {
-    errors.fullName = isEn
-      ? 'Enter your full name.'
-      : 'Introduce tu nombre completo.';
+    errors.fullName = isEn ? 'Name required.' : 'Falta tu nombre.';
   } else if (trimmedName.length < 2) {
-    errors.fullName = isEn
-      ? 'Name must be at least 2 characters.'
-      : 'El nombre debe tener al menos 2 caracteres.';
+    errors.fullName = isEn ? 'Min. 2 characters.' : 'Mínimo 2 caracteres.';
   }
 
   const trimmedEmail = data.email.trim();
   if (!trimmedEmail) {
-    errors.email = isEn
-      ? 'Enter a contact email.'
-      : 'Introduce un email de contacto.';
+    errors.email = isEn ? 'Email required.' : 'Falta tu email.';
   } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
     errors.email = isEn
-      ? 'Invalid email format (e.g. name@email.com).'
-      : 'El formato del email no es válido (ej. nombre@correo.com).';
+      ? 'Invalid format (name@email.com).'
+      : 'Formato inválido (nombre@correo.com).';
   }
 
   const trimmedAddress = data.shippingAddress.trim();
   if (!trimmedAddress) {
     errors.shippingAddress = isEn
-      ? 'Enter the shipping address for your order.'
-      : 'Introduce la dirección para enviar el pedido.';
+      ? 'Shipping address required.'
+      : 'Falta dirección de envío.';
   } else if (trimmedAddress.length < 6) {
     errors.shippingAddress = isEn
-      ? 'Provide a complete address (street, number, postal code, and city).'
-      : 'Indica una dirección completa (calle, número, CP y ciudad).';
+      ? 'Add street, postal code & city.'
+      : 'Añade calle, CP y ciudad.';
   }
 
   if (data.interventions.length === 0) {
     errors.interventions = isEn
-      ? 'Select at least one intervention technique.'
-      : 'Selecciona al menos una técnica de intervención.';
+      ? 'Select at least 1 technique.'
+      : 'Elige al menos 1 técnica.';
   }
 
   const trimmedDesc = data.description.trim();
   if (!trimmedDesc) {
-    errors.description = isEn
-      ? 'Briefly describe your idea for the atelier.'
-      : 'Describe brevemente tu idea para el taller.';
+    errors.description = isEn ? 'Describe your idea.' : 'Describe tu idea.';
   } else if (trimmedDesc.length < 10) {
+    const remaining = 10 - trimmedDesc.length;
     errors.description = isEn
-      ? 'Add a bit more detail (minimum 10 characters).'
-      : 'Añade un poco más de detalle (mínimo 10 caracteres).';
+      ? `Min. 10 chars (${remaining} left).`
+      : `Mínimo 10 caracteres (faltan ${remaining}).`;
   }
 
   const trimmedUrl = data.referenceUrl.trim();
@@ -140,13 +133,13 @@ function validateCustomForm(data: CustomOrderFormData, lang: Language): FieldErr
       const parsed = new URL(trimmedUrl);
       if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
         errors.referenceUrl = isEn
-          ? 'Link must start with https:// or http://.'
-          : 'El enlace debe empezar por https:// o http://.';
+          ? 'Use https:// or http://.'
+          : 'Usa https:// o http://.';
       }
     } catch {
       errors.referenceUrl = isEn
-        ? 'Enter a valid URL (e.g. https://drive.google.com/...).'
-        : 'Introduce un enlace válido (ej. https://drive.google.com/...).';
+        ? 'Invalid URL (https://...).'
+        : 'Enlace inválido (https://...).';
     }
   }
 
@@ -161,19 +154,51 @@ function FieldError({ id, message }: { id: string; message?: string }) {
           key={message}
           id={id}
           role="alert"
-          initial={{ opacity: 0, y: -4, height: 0 }}
-          animate={{ opacity: 1, y: 0, height: 'auto' }}
-          exit={{ opacity: 0, y: -4, height: 0 }}
-          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          className="overflow-hidden"
+          initial={{ opacity: 0, y: -3 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -3 }}
+          transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-1.5 flex items-center gap-1.5 font-mono text-[11px] leading-tight text-[#E60000]"
         >
-          <span className="mt-1.5 block border-l-2 border-[#E60000] pl-2.5 font-mono text-[11px] leading-snug text-[#E60000]">
-            {message}
+          <span
+            aria-hidden="true"
+            className="inline-flex items-center justify-center bg-[#E60000] text-white text-[9px] font-bold px-1 py-0.5 leading-none shrink-0"
+          >
+            !
           </span>
+          <span className="uppercase tracking-wide font-semibold">{message}</span>
         </motion.p>
       )}
     </AnimatePresence>
   );
+}
+
+function FieldStatusTag({
+  error,
+  valid,
+  errorLabel,
+  validLabel,
+}: {
+  error?: string;
+  valid?: boolean;
+  errorLabel: string;
+  validLabel: string;
+}) {
+  if (error) {
+    return (
+      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E60000]">
+        [{errorLabel}]
+      </span>
+    );
+  }
+  if (valid) {
+    return (
+      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-black">
+        [{validLabel}]
+      </span>
+    );
+  }
+  return null;
 }
 
 export function CustomOrderSection() {
@@ -439,42 +464,30 @@ export function CustomOrderSection() {
             <p className="mt-4 text-sm sm:text-base text-neutral-800 max-w-xl leading-relaxed">
               {t(
                 <>
-                  Encargos de{' '}
                   <strong className="font-semibold text-black">
-                    intervención textil
+                    Intervención textil
                   </strong>{' '}
                   o{' '}
                   <strong className="font-semibold text-black">
                     confección a medida
                   </strong>
                   . Sube tus{' '}
-                  <strong className="font-semibold text-black">
-                    fotos de referencia
-                  </strong>{' '}
-                  y revisa la{' '}
-                  <strong className="font-semibold text-black">
-                    etiqueta-resumen de tu pedido de un solo vistazo
-                  </strong>{' '}
-                  antes de enviarlo.
+                  <strong className="font-semibold text-black">referencias</strong> y
+                  revisa el{' '}
+                  <strong className="font-semibold text-black">ticket en vivo</strong>.
                 </>,
                 <>
-                  Commissions for{' '}
                   <strong className="font-semibold text-black">
-                    textile intervention
+                    Textile intervention
                   </strong>{' '}
                   or{' '}
                   <strong className="font-semibold text-black">
-                    bespoke construction
+                    bespoke pieces
                   </strong>
-                  . Upload your{' '}
-                  <strong className="font-semibold text-black">
-                    reference photos
-                  </strong>{' '}
-                  and check your{' '}
-                  <strong className="font-semibold text-black">
-                    live order tag at a single glance
-                  </strong>{' '}
-                  before submitting.
+                  . Upload{' '}
+                  <strong className="font-semibold text-black">references</strong> and
+                  check the{' '}
+                  <strong className="font-semibold text-black">live ticket</strong>.
                 </>
               )}
             </p>
@@ -609,12 +622,24 @@ export function CustomOrderSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label
-                      htmlFor="custom-name"
-                      className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
-                    >
-                      {t('Nombre completo *', 'Full name *')}
-                    </label>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <label
+                        htmlFor="custom-name"
+                        className="block font-mono text-xs uppercase tracking-wider text-black font-semibold"
+                      >
+                        {t('Nombre completo *', 'Full name *')}
+                      </label>
+                      <FieldStatusTag
+                        error={visibleNameError}
+                        valid={
+                          Boolean(touched.fullName) &&
+                          !validationErrors.fullName &&
+                          form.fullName.trim().length > 0
+                        }
+                        errorLabel={t('REVISAR', 'CHECK')}
+                        validLabel="OK"
+                      />
+                    </div>
                     <input
                       id="custom-name"
                       name="fullName"
@@ -627,26 +652,38 @@ export function CustomOrderSection() {
                       onChange={(e) => {
                         const value = e.target.value;
                         setForm((prev) => ({ ...prev, fullName: value }));
-                        if (value.length === 0 || touched.fullName) {
-                          markTouched('fullName');
-                        }
+                        markTouched('fullName');
                         if (errorMessage) setErrorMessage('');
                       }}
                       placeholder={t('Nombre y apellidos', 'First and last name')}
-                      className={`w-full h-11 px-3.5 bg-white text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:border-[#E60000] ${
-                        visibleNameError ? 'border-[#E60000]' : 'border-black'
+                      className={`w-full h-11 px-3.5 text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none ${
+                        visibleNameError
+                          ? 'border-[#E60000] bg-[#E60000]/[0.03] shadow-[2px_2px_0px_#E60000] focus:border-[#E60000]'
+                          : 'border-black bg-white focus:border-[#E60000]'
                       }`}
                     />
                     <FieldError id="custom-name-error" message={visibleNameError} />
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="custom-email"
-                      className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
-                    >
-                      {t('Email de contacto *', 'Contact email *')}
-                    </label>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <label
+                        htmlFor="custom-email"
+                        className="block font-mono text-xs uppercase tracking-wider text-black font-semibold"
+                      >
+                        {t('Email *', 'Email *')}
+                      </label>
+                      <FieldStatusTag
+                        error={visibleEmailError}
+                        valid={
+                          Boolean(touched.email) &&
+                          !validationErrors.email &&
+                          form.email.trim().length > 0
+                        }
+                        errorLabel={t('REVISAR', 'CHECK')}
+                        validLabel="OK"
+                      />
+                    </div>
                     <input
                       id="custom-email"
                       name="email"
@@ -659,14 +696,14 @@ export function CustomOrderSection() {
                       onChange={(e) => {
                         const value = e.target.value;
                         setForm((prev) => ({ ...prev, email: value }));
-                        if (value.includes('@') || value.length === 0 || touched.email) {
-                          markTouched('email');
-                        }
+                        markTouched('email');
                         if (errorMessage) setErrorMessage('');
                       }}
                       placeholder={t('nombre@correo.com', 'name@email.com')}
-                      className={`w-full h-11 px-3.5 bg-white text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:border-[#E60000] ${
-                        visibleEmailError ? 'border-[#E60000]' : 'border-black'
+                      className={`w-full h-11 px-3.5 text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none ${
+                        visibleEmailError
+                          ? 'border-[#E60000] bg-[#E60000]/[0.03] shadow-[2px_2px_0px_#E60000] focus:border-[#E60000]'
+                          : 'border-black bg-white focus:border-[#E60000]'
                       }`}
                     />
                     <FieldError id="custom-email-error" message={visibleEmailError} />
@@ -677,9 +714,9 @@ export function CustomOrderSection() {
                   <div>
                     <label
                       htmlFor="custom-instagram"
-                      className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
+                      className="block font-mono text-xs uppercase tracking-wider text-black font-semibold mb-2"
                     >
-                      {t('Usuario de Instagram', 'Instagram handle')}
+                      {t('Instagram', 'Instagram')}
                     </label>
                     <input
                       id="custom-instagram"
@@ -695,7 +732,7 @@ export function CustomOrderSection() {
                   <div>
                     <label
                       htmlFor="custom-size"
-                      className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
+                      className="block font-mono text-xs uppercase tracking-wider text-black font-semibold mb-2"
                     >
                       {t('Talla', 'Size')}
                     </label>
@@ -716,12 +753,24 @@ export function CustomOrderSection() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="custom-address"
-                    className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
-                  >
-                    {t('Dirección de envío *', 'Shipping address *')}
-                  </label>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <label
+                      htmlFor="custom-address"
+                      className="block font-mono text-xs uppercase tracking-wider text-black font-semibold"
+                    >
+                      {t('Dirección de envío *', 'Shipping address *')}
+                    </label>
+                    <FieldStatusTag
+                      error={visibleAddressError}
+                      valid={
+                        Boolean(touched.shippingAddress) &&
+                        !validationErrors.shippingAddress &&
+                        form.shippingAddress.trim().length > 0
+                      }
+                      errorLabel={t('REVISAR', 'CHECK')}
+                      validLabel="OK"
+                    />
+                  </div>
                   <input
                     id="custom-address"
                     name="shippingAddress"
@@ -736,17 +785,17 @@ export function CustomOrderSection() {
                     onChange={(e) => {
                       const value = e.target.value;
                       setForm((prev) => ({ ...prev, shippingAddress: value }));
-                      if (value.length === 0 || touched.shippingAddress) {
-                        markTouched('shippingAddress');
-                      }
+                      markTouched('shippingAddress');
                       if (errorMessage) setErrorMessage('');
                     }}
                     placeholder={t(
-                      'Calle, número, piso, código postal y ciudad',
-                      'Street, number, apt, postal code, and city'
+                      'Calle, número, CP y ciudad',
+                      'Street, number, zip & city'
                     )}
-                    className={`w-full h-11 px-3.5 bg-white text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:border-[#E60000] ${
-                      visibleAddressError ? 'border-[#E60000]' : 'border-black'
+                    className={`w-full h-11 px-3.5 text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none ${
+                      visibleAddressError
+                        ? 'border-[#E60000] bg-[#E60000]/[0.03] shadow-[2px_2px_0px_#E60000] focus:border-[#E60000]'
+                        : 'border-black bg-white focus:border-[#E60000]'
                     }`}
                   />
                   <FieldError id="custom-address-error" message={visibleAddressError} />
@@ -784,10 +833,28 @@ export function CustomOrderSection() {
                 </fieldset>
 
                 {/* Intervention multi-select */}
-                <fieldset>
-                  <legend className="block font-mono text-xs uppercase tracking-wider text-black mb-2">
-                    {t('Tipo de intervención', 'Intervention technique')}
-                  </legend>
+                <fieldset
+                  className={
+                    visibleInterventionsError
+                      ? 'border border-[#E60000] bg-[#E60000]/[0.03] p-3 shadow-[2px_2px_0px_#E60000]'
+                      : ''
+                  }
+                >
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <legend className="block font-mono text-xs uppercase tracking-wider text-black font-semibold">
+                      {t('Tipo de intervención *', 'Intervention technique *')}
+                    </legend>
+                    <FieldStatusTag
+                      error={visibleInterventionsError}
+                      valid={
+                        Boolean(touched.interventions) &&
+                        !validationErrors.interventions &&
+                        form.interventions.length > 0
+                      }
+                      errorLabel={t('REVISAR', 'CHECK')}
+                      validLabel="OK"
+                    />
+                  </div>
                   <div className="flex flex-wrap gap-2">
                     {INTERVENTION_OPTIONS.map((option) => {
                       const active = form.interventions.includes(option);
@@ -803,6 +870,8 @@ export function CustomOrderSection() {
                           className={`min-h-[42px] px-4 py-2 inline-flex items-center justify-center font-mono text-xs uppercase tracking-wider border cursor-pointer select-none transition-colors duration-150 active:scale-[0.95] active:translate-y-[1px] whitespace-nowrap ${
                             active
                               ? 'bg-[#E60000] text-white border-[#E60000]'
+                              : visibleInterventionsError
+                              ? 'bg-white text-black border-[#E60000] hover:bg-black hover:text-white hover:border-black'
                               : 'bg-white text-black border-black hover:bg-black hover:text-white'
                           }`}
                         >
@@ -820,12 +889,24 @@ export function CustomOrderSection() {
                 </fieldset>
 
                 <div>
-                  <label
-                    htmlFor="custom-description"
-                    className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
-                  >
-                    {t('Descripción de la idea *', 'Project description *')}
-                  </label>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <label
+                      htmlFor="custom-description"
+                      className="block font-mono text-xs uppercase tracking-wider text-black font-semibold"
+                    >
+                      {t('Tu idea *', 'Your idea *')}
+                    </label>
+                    <FieldStatusTag
+                      error={visibleDescriptionError}
+                      valid={
+                        Boolean(touched.description) &&
+                        !validationErrors.description &&
+                        form.description.trim().length >= 10
+                      }
+                      errorLabel={t('REVISAR', 'CHECK')}
+                      validLabel="OK"
+                    />
+                  </div>
                   <textarea
                     id="custom-description"
                     name="description"
@@ -840,17 +921,17 @@ export function CustomOrderSection() {
                     onChange={(e) => {
                       const value = e.target.value;
                       setForm((prev) => ({ ...prev, description: value }));
-                      if (value.length === 0 || touched.description) {
-                        markTouched('description');
-                      }
+                      markTouched('description');
                       if (errorMessage) setErrorMessage('');
                     }}
                     placeholder={t(
-                      'Colores, zonas a intervenir, acabados o si envías tu propia prenda.',
-                      'Colors, placement zones, finishes, or whether you are sending your own garment.'
+                      'Colores, zonas a intervenir o si envías tu prenda.',
+                      'Colors, placement zones, or if sending your own piece.'
                     )}
-                    className={`w-full p-3.5 bg-white text-black border font-mono text-sm leading-relaxed placeholder:text-neutral-400 transition-colors duration-150 focus:border-[#E60000] resize-y ${
-                      visibleDescriptionError ? 'border-[#E60000]' : 'border-black'
+                    className={`w-full p-3.5 text-black border font-mono text-sm leading-relaxed placeholder:text-neutral-400 transition-colors duration-150 resize-y focus:outline-none ${
+                      visibleDescriptionError
+                        ? 'border-[#E60000] bg-[#E60000]/[0.03] shadow-[2px_2px_0px_#E60000] focus:border-[#E60000]'
+                        : 'border-black bg-white focus:border-[#E60000]'
                     }`}
                   />
                   <FieldError
@@ -987,15 +1068,24 @@ export function CustomOrderSection() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="custom-ref"
-                    className="block font-mono text-xs uppercase tracking-wider text-black mb-2"
-                  >
-                    {t(
-                      'Enlace adicional de referencias (opcional)',
-                      'Additional reference link (optional)'
-                    )}
-                  </label>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <label
+                      htmlFor="custom-ref"
+                      className="block font-mono text-xs uppercase tracking-wider text-black font-semibold"
+                    >
+                      {t('Enlace de referencias (opcional)', 'Reference link (optional)')}
+                    </label>
+                    <FieldStatusTag
+                      error={visibleRefUrlError}
+                      valid={
+                        Boolean(touched.referenceUrl) &&
+                        !validationErrors.referenceUrl &&
+                        form.referenceUrl.trim().length > 0
+                      }
+                      errorLabel={t('REVISAR', 'CHECK')}
+                      validLabel="OK"
+                    />
+                  </div>
                   <input
                     id="custom-ref"
                     name="referenceUrl"
@@ -1011,17 +1101,19 @@ export function CustomOrderSection() {
                     onChange={(e) => {
                       const value = e.target.value;
                       setForm((prev) => ({ ...prev, referenceUrl: value }));
-                      if (touched.referenceUrl) {
+                      if (value.trim().length > 0 || touched.referenceUrl) {
                         markTouched('referenceUrl');
                       }
                       if (errorMessage) setErrorMessage('');
                     }}
                     placeholder={t(
-                      'https://drive.google.com/... o carpeta externa',
-                      'https://drive.google.com/... or external folder'
+                      'https://drive.google.com/...',
+                      'https://drive.google.com/...'
                     )}
-                    className={`w-full h-11 px-3.5 bg-white text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:border-[#E60000] ${
-                      visibleRefUrlError ? 'border-[#E60000]' : 'border-black'
+                    className={`w-full h-11 px-3.5 text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none ${
+                      visibleRefUrlError
+                        ? 'border-[#E60000] bg-[#E60000]/[0.03] shadow-[2px_2px_0px_#E60000] focus:border-[#E60000]'
+                        : 'border-black bg-white focus:border-[#E60000]'
                     }`}
                   />
                   <FieldError id="custom-ref-error" message={visibleRefUrlError} />
@@ -1155,7 +1247,14 @@ export function CustomOrderSection() {
                   {/* Strict 7-row CSS Grid key/value alignment matrix */}
                   <dl className="grid grid-rows-7 divide-y divide-dotted divide-black/25 text-[11px] overflow-hidden">
                     <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
-                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                      <dt
+                        className={`uppercase tracking-wider truncate ${
+                          visibleInterventionsError
+                            ? 'text-[#E60000] font-bold'
+                            : 'text-neutral-500'
+                        }`}
+                      >
+                        {visibleInterventionsError ? '! ' : ''}
                         {t('TÉCNICA', 'TECHNIQUE')}
                       </dt>
                       <dd className="text-right font-bold uppercase text-[#E60000] truncate">
@@ -1163,25 +1262,52 @@ export function CustomOrderSection() {
                           ? activeData.interventions
                               .map(localizeIntervention)
                               .join(' + ')
+                          : visibleInterventionsError
+                          ? t('REQUERIDO', 'REQUIRED')
                           : '—'}
                       </dd>
                     </div>
 
                     <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
-                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                      <dt
+                        className={`uppercase tracking-wider truncate ${
+                          visibleNameError
+                            ? 'text-[#E60000] font-bold'
+                            : 'text-neutral-500'
+                        }`}
+                      >
+                        {visibleNameError ? '! ' : ''}
                         {t('CLIENTE', 'CLIENT')}
                       </dt>
-                      <dd className="text-right font-semibold text-black truncate">
-                        {activeData.fullName.trim() || '—'}
+                      <dd
+                        className={`text-right font-semibold truncate ${
+                          visibleNameError ? 'text-[#E60000]' : 'text-black'
+                        }`}
+                      >
+                        {activeData.fullName.trim() ||
+                          (visibleNameError ? t('REQUERIDO', 'REQUIRED') : '—')}
                       </dd>
                     </div>
 
                     <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
-                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
-                        EMAIL
+                      <dt
+                        className={`uppercase tracking-wider truncate ${
+                          visibleEmailError
+                            ? 'text-[#E60000] font-bold'
+                            : 'text-neutral-500'
+                        }`}
+                      >
+                        {visibleEmailError ? '! ' : ''}EMAIL
                       </dt>
-                      <dd className="text-right text-black truncate">
-                        {activeData.email.trim() || '—'}
+                      <dd
+                        className={`text-right truncate ${
+                          visibleEmailError
+                            ? 'text-[#E60000] font-semibold'
+                            : 'text-black'
+                        }`}
+                      >
+                        {activeData.email.trim() ||
+                          (visibleEmailError ? t('REQUERIDO', 'REQUIRED') : '—')}
                       </dd>
                     </div>
 
@@ -1195,19 +1321,44 @@ export function CustomOrderSection() {
                     </div>
 
                     <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
-                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                      <dt
+                        className={`uppercase tracking-wider truncate ${
+                          visibleAddressError
+                            ? 'text-[#E60000] font-bold'
+                            : 'text-neutral-500'
+                        }`}
+                      >
+                        {visibleAddressError ? '! ' : ''}
                         {t('ENVÍO', 'SHIPPING')}
                       </dt>
-                      <dd className="text-right text-black truncate">
-                        {activeData.shippingAddress.trim() || '—'}
+                      <dd
+                        className={`text-right truncate ${
+                          visibleAddressError
+                            ? 'text-[#E60000] font-semibold'
+                            : 'text-black'
+                        }`}
+                      >
+                        {activeData.shippingAddress.trim() ||
+                          (visibleAddressError ? t('REQUERIDO', 'REQUIRED') : '—')}
                       </dd>
                     </div>
 
                     <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
-                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                      <dt
+                        className={`uppercase tracking-wider truncate ${
+                          visibleRefUrlError
+                            ? 'text-[#E60000] font-bold'
+                            : 'text-neutral-500'
+                        }`}
+                      >
+                        {visibleRefUrlError ? '! ' : ''}
                         {t('ARCHIVOS', 'FILES')}
                       </dt>
-                      <dd className="text-right text-black tabular-nums truncate">
+                      <dd
+                        className={`text-right tabular-nums truncate ${
+                          visibleRefUrlError ? 'text-[#E60000] font-semibold' : 'text-black'
+                        }`}
+                      >
                         {activeData.referencePhotos.length}/{MAX_PHOTOS}{' '}
                         {t('FOTOS', 'PHOTOS')}
                         {activeData.referenceUrl.trim() ? ' + URL' : ''}
@@ -1215,11 +1366,25 @@ export function CustomOrderSection() {
                     </div>
 
                     <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
-                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                      <dt
+                        className={`uppercase tracking-wider truncate ${
+                          visibleDescriptionError
+                            ? 'text-[#E60000] font-bold'
+                            : 'text-neutral-500'
+                        }`}
+                      >
+                        {visibleDescriptionError ? '! ' : ''}
                         {t('IDEA', 'NOTES')}
                       </dt>
-                      <dd className="text-right text-black truncate">
-                        {activeData.description.trim() || '—'}
+                      <dd
+                        className={`text-right truncate ${
+                          visibleDescriptionError
+                            ? 'text-[#E60000] font-semibold'
+                            : 'text-black'
+                        }`}
+                      >
+                        {activeData.description.trim() ||
+                          (visibleDescriptionError ? t('REQUERIDO', 'REQUIRED') : '—')}
                       </dd>
                     </div>
                   </dl>

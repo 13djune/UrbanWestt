@@ -189,30 +189,27 @@ export function CartDrawer({
                 <p className="font-sans text-sm text-neutral-200 leading-relaxed">
                   {t(
                     <>
-                      Hemos registrado tu solicitud de compra a nombre de{' '}
+                      Pedido registrado para{' '}
                       <strong className="font-semibold text-white">
                         {orderReceipt.customerName}
                       </strong>
-                      . Recibirás la{' '}
-                      <strong className="font-semibold text-white">
-                        confirmación y los datos de pago y envío
-                      </strong>{' '}
-                      en{' '}
+                      . Te enviaremos{' '}
+                      <strong className="font-semibold text-white">pago y envío</strong> a{' '}
                       <strong className="font-mono font-semibold text-white">
                         {orderReceipt.customerEmail}
                       </strong>
                       .
                     </>,
                     <>
-                      We have registered your purchase request under{' '}
+                      Order registered for{' '}
                       <strong className="font-semibold text-white">
                         {orderReceipt.customerName}
                       </strong>
-                      . You will receive{' '}
+                      . We&apos;ll send{' '}
                       <strong className="font-semibold text-white">
-                        confirmation plus payment and shipping details
+                        payment &amp; shipping
                       </strong>{' '}
-                      at{' '}
+                      to{' '}
                       <strong className="font-mono font-semibold text-white">
                         {orderReceipt.customerEmail}
                       </strong>
@@ -237,15 +234,14 @@ export function CartDrawer({
                 <p className="text-[11px] text-neutral-300 border border-white/30 p-4 leading-relaxed">
                   {t(
                     <>
-                      Envío simulado en vista previa. Sustituye{' '}
-                      <strong className="text-white">TU_ENDPOINT_AQUI</strong> en el
-                      conector de Formspree para recibir los pedidos directamente por
-                      correo electrónico.
+                      Modo vista previa. Cambia{' '}
+                      <strong className="text-white">TU_ENDPOINT_AQUI</strong> en Formspree
+                      para recibir pedidos por email.
                     </>,
                     <>
-                      Simulated submission in preview mode. Replace{' '}
-                      <strong className="text-white">TU_ENDPOINT_AQUI</strong> in the
-                      Formspree connector to receive orders directly by email.
+                      Preview mode. Replace{' '}
+                      <strong className="text-white">TU_ENDPOINT_AQUI</strong> in Formspree
+                      to receive orders via email.
                     </>
                   )}
                 </p>
@@ -268,19 +264,14 @@ export function CartDrawer({
               <p className="font-sans text-base text-neutral-200 leading-relaxed">
                 {t(
                   <>
-                    Tu bolsa está vacía. Selecciona prendas del{' '}
-                    <strong className="font-semibold text-white">catálogo</strong> para
-                    preparar el{' '}
-                    <strong className="font-semibold text-white">
-                      resumen de tu pedido
-                    </strong>
-                    .
+                    Bolsa vacía. Añade prendas del{' '}
+                    <strong className="font-semibold text-white">catálogo</strong> para ver
+                    tu <strong className="font-semibold text-white">resumen</strong>.
                   </>,
                   <>
-                    Your bag is empty. Select garments from the{' '}
-                    <strong className="font-semibold text-white">catalog</strong> to
-                    prepare your{' '}
-                    <strong className="font-semibold text-white">order summary</strong>.
+                    Bag is empty. Add pieces from the{' '}
+                    <strong className="font-semibold text-white">catalog</strong> to build
+                    your <strong className="font-semibold text-white">summary</strong>.
                   </>
                 )}
               </p>

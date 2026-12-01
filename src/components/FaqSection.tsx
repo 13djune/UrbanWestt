@@ -17,172 +17,130 @@ interface FaqItem {
 const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'catalogo-vs-1of1',
-    questionEs: '¿Qué diferencia hay entre el catálogo y las piezas 1 of 1?',
-    questionEn: 'What is the difference between catalog items and 1 of 1 pieces?',
+    questionEs: '¿Diferencia entre catálogo y 1 of 1?',
+    questionEn: 'Catalog vs 1 of 1 pieces?',
     answerEs: (
       <>
-        Las prendas de catálogo se confeccionan en{' '}
-        <strong className="font-semibold text-black">tiradas cortas</strong> bajo{' '}
-        <strong className="font-semibold text-black">patronaje propio</strong> con tallas
-        seleccionables. Las piezas{' '}
-        <strong className="font-semibold text-black">1 of 1</strong> son{' '}
-        <strong className="font-semibold text-black">ejemplares irrepetibles</strong>{' '}
-        hechos íntegramente a mano en el taller y{' '}
-        <strong className="font-semibold text-black">
-          solo existe una unidad disponible
-        </strong>
-        .
+        <strong className="font-semibold text-black">Catálogo</strong>: tiradas cortas con
+        tallas a elegir. <strong className="font-semibold text-black">1 of 1</strong>:{' '}
+        <strong className="font-semibold text-black">pieza irrepetible</strong> hecha a
+        mano (solo 1 unidad).
       </>
     ),
     answerEn: (
       <>
-        Catalog garments are crafted in{' '}
-        <strong className="font-semibold text-black">small batches</strong> using our{' '}
-        <strong className="font-semibold text-black">in-house patterns</strong> with
-        selectable sizes. <strong className="font-semibold text-black">1 of 1</strong>{' '}
-        pieces are{' '}
-        <strong className="font-semibold text-black">unrepeatable editions</strong>{' '}
-        handcrafted entirely in our Madrid atelier, with{' '}
-        <strong className="font-semibold text-black">only one unit ever made</strong>.
+        <strong className="font-semibold text-black">Catalog</strong>: small batches in
+        selectable sizes. <strong className="font-semibold text-black">1 of 1</strong>:{' '}
+        <strong className="font-semibold text-black">unrepeatable piece</strong> made by
+        hand (only 1 unit).
       </>
     ),
   },
   {
     id: 'como-pedir-custom',
-    questionEs: '¿Cómo funciona un encargo custom o intervenir mi propia prenda?',
-    questionEn: 'How does a custom commission or intervening my own garment work?',
+    questionEs: '¿Cómo encargo un custom?',
+    questionEn: 'How do I commission a custom piece?',
     answerEs: (
       <>
-        Completa el formulario de la{' '}
-        <strong className="font-semibold text-black">sección Custom</strong> indicando la
-        prenda base, las técnicas deseadas y adjunta tus{' '}
-        <strong className="font-semibold text-black">fotos de referencia</strong>{' '}
-        directamente desde la web. Te responderemos por correo con{' '}
-        <strong className="font-semibold text-black">presupuesto cerrado y plazo</strong>{' '}
-        antes de empezar el trabajo en taller.
+        Rellena el <strong className="font-semibold text-black">formulario Custom</strong>{' '}
+        con tu prenda, técnicas y{' '}
+        <strong className="font-semibold text-black">fotos de referencia</strong>. Te
+        enviamos <strong className="font-semibold text-black">presupuesto y plazo</strong>{' '}
+        antes de empezar.
       </>
     ),
     answerEn: (
       <>
-        Fill out the form in the{' '}
-        <strong className="font-semibold text-black">Custom Orders section</strong>{' '}
-        specifying the base garment, desired techniques, and attach your{' '}
-        <strong className="font-semibold text-black">reference photos</strong> directly
-        on the site. We will reply by email with a{' '}
-        <strong className="font-semibold text-black">fixed quote and timeline</strong>{' '}
-        before starting work in the atelier.
+        Fill out the <strong className="font-semibold text-black">Custom form</strong>{' '}
+        with garment, techniques, and{' '}
+        <strong className="font-semibold text-black">reference photos</strong>. We email
+        you a <strong className="font-semibold text-black">fixed quote &amp; timeline</strong>{' '}
+        before starting.
       </>
     ),
   },
   {
     id: 'plazos-envio',
-    questionEs: '¿Cuánto tarda la confección y el envío?',
-    questionEn: 'How long do construction and shipping take?',
+    questionEs: '¿Plazos de confección y envío?',
+    questionEn: 'Production & shipping times?',
     answerEs: (
       <>
-        Las prendas disponibles en stock se preparan y envían en un plazo de{' '}
-        <strong className="font-semibold text-black">3 a 5 días laborables</strong>. Los{' '}
-        <strong className="font-semibold text-black">
-          encargos custom y prendas bajo pedido
-        </strong>{' '}
-        requieren entre{' '}
-        <strong className="font-semibold text-black">2 y 4 semanas</strong> según el nivel
-        de acolchado, patronaje o bordado.
+        <strong className="font-semibold text-black">En stock</strong>:{' '}
+        <strong className="font-semibold text-black">3 a 5 días</strong> laborables.{' '}
+        <strong className="font-semibold text-black">Custom o bajo pedido</strong>:{' '}
+        <strong className="font-semibold text-black">2 a 4 semanas</strong> según técnica.
       </>
     ),
     answerEn: (
       <>
-        In-stock garments are prepared and shipped within{' '}
+        <strong className="font-semibold text-black">In stock</strong>:{' '}
         <strong className="font-semibold text-black">3 to 5 business days</strong>.{' '}
-        <strong className="font-semibold text-black">
-          Custom commissions and made-to-order pieces
-        </strong>{' '}
-        require <strong className="font-semibold text-black">2 to 4 weeks</strong>{' '}
-        depending on quilting, patternmaking, or embroidery complexity.
+        <strong className="font-semibold text-black">Custom / made-to-order</strong>:{' '}
+        <strong className="font-semibold text-black">2 to 4 weeks</strong> depending on
+        detail.
       </>
     ),
   },
   {
     id: 'tallas-medidas',
-    questionEs: '¿Cómo sé qué talla elegir o si puedo pedir ajustes a medida?',
-    questionEn: 'How do I choose my size or request custom fit adjustments?',
+    questionEs: '¿Tallas y ajustes a medida?',
+    questionEn: 'Sizing & custom fit?',
     answerEs: (
       <>
-        Cada prenda del catálogo incluye sus{' '}
-        <strong className="font-semibold text-black">medidas principales</strong> y el
-        tipo de corte. Si necesitas ajustar el largo de manga, pierna o cintura, puedes
-        seleccionar la opción{' '}
-        <strong className="font-semibold text-black">A medida</strong> en la sección
-        Custom o indicarlo en las{' '}
-        <strong className="font-semibold text-black">notas del pedido</strong>.
+        Cada prenda muestra sus{' '}
+        <strong className="font-semibold text-black">medidas exactas en cm</strong>. Para
+        ajustes de largo o cintura, elige{' '}
+        <strong className="font-semibold text-black">A medida</strong> o indícalo en notas.
       </>
     ),
     answerEn: (
       <>
-        Every catalog garment includes its{' '}
-        <strong className="font-semibold text-black">flat-lay measurements</strong> and
-        silhouette cut. If you need sleeve, inseam, or waist adjustments, select{' '}
-        <strong className="font-semibold text-black">Custom fit</strong> in the Custom
-        section or add a note at checkout.
+        Every item lists{' '}
+        <strong className="font-semibold text-black">exact flat measurements in cm</strong>
+        . For sleeve or waist adjustments, choose{' '}
+        <strong className="font-semibold text-black">Bespoke fit</strong> or add a note.
       </>
     ),
   },
   {
     id: 'lavado-cuidado',
-    questionEs: '¿Cómo debo lavar y cuidar las prendas intervenidas?',
-    questionEn: 'How should I wash and care for intervened garments?',
+    questionEs: '¿Cómo lavar las prendas intervenidas?',
+    questionEn: 'How should I wash intervened pieces?',
     answerEs: (
       <>
-        Recomendamos lavar siempre{' '}
-        <strong className="font-semibold text-black">del revés en agua fría</strong> con
-        programa delicado o a mano,{' '}
-        <strong className="font-semibold text-black">evitar la secadora</strong> y{' '}
-        <strong className="font-semibold text-black">no planchar directamente</strong>{' '}
-        sobre acolchados, apliques crudos o bordados para mantener el volumen y las
-        costuras intactas.
+        Lava <strong className="font-semibold text-black">del revés en agua fría</strong>{' '}
+        (delicado o a mano).{' '}
+        <strong className="font-semibold text-black">Sin secadora</strong> y sin planchar
+        sobre acolchados o bordados.
       </>
     ),
     answerEn: (
       <>
-        We recommend washing{' '}
-        <strong className="font-semibold text-black">inside out in cold water</strong> on
-        a gentle cycle or by hand,{' '}
-        <strong className="font-semibold text-black">avoiding tumble drying</strong>, and{' '}
-        <strong className="font-semibold text-black">never ironing directly</strong> over
-        quilted panels, raw appliqués, or embroidery.
+        Wash <strong className="font-semibold text-black">inside out in cold water</strong>{' '}
+        (gentle or hand wash).{' '}
+        <strong className="font-semibold text-black">No tumble dry</strong> and avoid
+        ironing directly over quilting or embroidery.
       </>
     ),
   },
   {
     id: 'cambios-devoluciones',
-    questionEs: '¿Se aceptan cambios o devoluciones?',
-    questionEn: 'Do you accept exchanges or returns?',
+    questionEs: '¿Cambios y devoluciones?',
+    questionEn: 'Exchanges & returns?',
     answerEs: (
       <>
-        En prendas de catálogo estándar admitimos{' '}
-        <strong className="font-semibold text-black">
-          cambios de talla durante los 14 días
-        </strong>{' '}
-        posteriores a la entrega siempre que la prenda no haya sido usada. Las{' '}
-        <strong className="font-semibold text-black">
-          piezas 1 of 1 y los encargos custom a medida
-        </strong>{' '}
-        <strong className="font-semibold text-black">no admiten devolución</strong> salvo
-        defecto de confección.
+        <strong className="font-semibold text-black">Catálogo</strong>: cambio de talla en{' '}
+        <strong className="font-semibold text-black">14 días</strong> sin usar.{' '}
+        <strong className="font-semibold text-black">1 of 1 y Custom</strong>:{' '}
+        <strong className="font-semibold text-black">sin devolución</strong> salvo defecto.
       </>
     ),
     answerEn: (
       <>
-        For standard catalog garments we accept{' '}
-        <strong className="font-semibold text-black">
-          size exchanges within 14 days
-        </strong>{' '}
-        of delivery provided the item is unworn.{' '}
-        <strong className="font-semibold text-black">
-          1 of 1 pieces and bespoke custom orders
-        </strong>{' '}
-        <strong className="font-semibold text-black">are final sale</strong> unless there
-        is a construction defect.
+        <strong className="font-semibold text-black">Catalog</strong>:{' '}
+        <strong className="font-semibold text-black">14-day size exchange</strong> if
+        unworn. <strong className="font-semibold text-black">1 of 1 &amp; Custom</strong>:{' '}
+        <strong className="font-semibold text-black">final sale</strong> unless defective.
       </>
     ),
   },
@@ -223,26 +181,21 @@ export function FaqSection() {
                 </span>
               </h2>
             </BrutalistReveal>
-            <p className="mt-4 text-sm sm:text-base text-neutral-800 leading-relaxed max-w-sm">
+            <p className="mt-4 text-sm sm:text-base text-neutral-800 leading-relaxed max-w-xs">
               {t(
                 <>
-                  Resolvemos las dudas habituales sobre{' '}
+                  Respuestas rápidas sobre{' '}
                   <strong className="font-semibold text-black">tallas</strong>,{' '}
-                  <strong className="font-semibold text-black">encargos custom</strong>,{' '}
-                  <strong className="font-semibold text-black">plazos de envío</strong> y{' '}
-                  <strong className="font-semibold text-black">
-                    cuidado de cada prenda
-                  </strong>{' '}
-                  de taller.
+                  <strong className="font-semibold text-black">custom</strong>,{' '}
+                  <strong className="font-semibold text-black">envíos</strong> y{' '}
+                  <strong className="font-semibold text-black">cuidado textil</strong>.
                 </>,
                 <>
-                  Answers to common questions about{' '}
+                  Quick answers on{' '}
                   <strong className="font-semibold text-black">sizing</strong>,{' '}
-                  <strong className="font-semibold text-black">
-                    custom commissions
-                  </strong>
-                  , <strong className="font-semibold text-black">shipping times</strong>,
-                  and <strong className="font-semibold text-black">garment care</strong>.
+                  <strong className="font-semibold text-black">custom orders</strong>,{' '}
+                  <strong className="font-semibold text-black">shipping</strong>, and{' '}
+                  <strong className="font-semibold text-black">care</strong>.
                 </>
               )}
             </p>

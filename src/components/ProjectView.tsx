@@ -28,8 +28,14 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
       code: '01A',
       stage: t('Patronaje y mesa de corte', 'Patternmaking & cutting table'),
       caption: t(
-        'Trazado en papel kraft, ajustes de volumen y corte manual sin moldes estándar.',
-        'Drafting on kraft paper, volume adjustments, and hand cutting without standard templates.'
+        <>
+          <strong className="text-white font-semibold">Papel kraft</strong> y corte manual
+          sin moldes estándar.
+        </>,
+        <>
+          <strong className="text-white font-semibold">Kraft paper</strong> drafting and
+          hand cutting without standard blocks.
+        </>
       ),
       src: atelierWorkshopImg,
       alt: t(
@@ -40,10 +46,16 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
     },
     {
       code: '02A',
-      stage: t('Intervención y pespunte visto', 'Intervention & exposed topstitching'),
+      stage: t('Intervención y pespunte', 'Intervention & topstitching'),
       caption: t(
-        'Fijación de parches en denim crudo, costura industrial Juki y marcado con tiza.',
-        'Pinning raw denim patches, Juki industrial stitching, and tailor chalk markings.'
+        <>
+          <strong className="text-white font-semibold">Denim crudo</strong>, costura
+          industrial Juki y tiza de sastre.
+        </>,
+        <>
+          <strong className="text-white font-semibold">Raw denim</strong> patches, Juki
+          industrial stitching, and tailor chalk.
+        </>
       ),
       src: atelierStitchingImg,
       alt: t(
@@ -56,8 +68,14 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
       code: '03A',
       stage: t('Acolchado escultórico', 'Sculptural quilting'),
       caption: t(
-        'Construcción de relieves en telaraña y estructuras con volumen sobre la espalda.',
-        'Building spiderweb relief quilting and high-volume structures across the back.'
+        <>
+          Relieves en <strong className="text-white font-semibold">telaraña 3D</strong> y
+          volúmenes propios en espalda.
+        </>,
+        <>
+          <strong className="text-white font-semibold">3D spiderweb</strong> relief
+          quilting and custom back volumes.
+        </>
       ),
       src: PRODUCT_IMAGES.pufferBack,
       alt: t(
@@ -70,8 +88,14 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
       code: '04A',
       stage: t('Acabado final 1 of 1', 'Final 1 of 1 finish'),
       caption: t(
-        'Revisión de costuras vistas, remate de hilos y etiqueta numerada antes de entrega.',
-        'Inspecting exposed seams, thread finishing, and numbered atelier label before delivery.'
+        <>
+          Revisión de <strong className="text-white font-semibold">costuras vistas</strong>{' '}
+          y etiqueta numerada de taller.
+        </>,
+        <>
+          Inspection of <strong className="text-white font-semibold">exposed seams</strong>{' '}
+          and numbered atelier tag.
+        </>
       ),
       src: PRODUCT_IMAGES.chandalArkTop,
       alt: t(
@@ -86,22 +110,42 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
     {
       title: t('Felpa pesada 460 - 500 GSM', 'Heavyweight fleece 460 - 500 GSM'),
       detail: t(
-        'Algodón de alto gramaje con caída arquitectónica pensado para soportar apliques, bordados densos y desgaste controlado sin perder estructura.',
-        'High-density cotton with architectural drape designed to support raw appliqués, dense embroidery, and controlled distressing without losing structure.'
+        <>
+          <strong className="text-white font-semibold">Algodón de alto gramaje</strong>{' '}
+          con caída arquitectónica para soportar bordados densos y desgaste sin deformarse.
+        </>,
+        <>
+          <strong className="text-white font-semibold">High-density cotton</strong> with
+          architectural drape built to hold dense embroidery and distressing.
+        </>
       ),
     },
     {
       title: t('Denim crudo y lonas técnicas', 'Raw denim & technical canvas'),
       detail: t(
-        'Tejidos rígidos que evolucionan con el uso diario, combinados con costuras vistas, bordes deshilachados y paneles superpuestos a mano.',
-        'Rigid fabrics that evolve with daily wear, paired with exposed seams, frayed raw edges, and hand-layered panels.'
+        <>
+          <strong className="text-white font-semibold">Tejidos rígidos</strong> que
+          evolucionan con el uso, con costuras vistas y paneles deshilachados a mano.
+        </>,
+        <>
+          <strong className="text-white font-semibold">Rigid fabrics</strong> that age with
+          wear, finished with exposed seams and hand-frayed panels.
+        </>
       ),
     },
     {
       title: t('Acolchados y volúmenes propios', 'Custom quilting & volumes'),
       detail: t(
-        'Cada guata y dibujo de pespunte se traza directamente sobre el patrón base para construir siluetas escultóricas que no existen en serie.',
-        'Every batting layer and stitch line is drafted directly on the base pattern to build sculptural silhouettes that never exist in mass production.'
+        <>
+          Guata y pespunte trazados directo sobre el patrón para crear{' '}
+          <strong className="text-white font-semibold">siluetas escultóricas</strong> fuera
+          de serie.
+        </>,
+        <>
+          Batting and stitching drafted directly on the pattern for{' '}
+          <strong className="text-white font-semibold">sculptural silhouettes</strong>{' '}
+          never mass-produced.
+        </>
       ),
     },
   ];
@@ -145,58 +189,53 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
                 </h1>
               </BrutalistReveal>
 
-              <div className="mt-10 space-y-6 max-w-xl text-base sm:text-lg leading-relaxed text-neutral-800">
+              <div className="mt-10 space-y-4 max-w-xl text-base sm:text-lg leading-relaxed text-neutral-800">
                 <p>
                   {t(
                     <>
-                      <strong className="font-bold text-black">URBAN_WESTT</strong> nace
-                      en Madrid como un laboratorio independiente de{' '}
+                      <strong className="font-bold text-black">URBAN_WESTT</strong> es un
+                      laboratorio madrileño de{' '}
                       <strong className="font-bold text-black">
                         moda urbana e intervención textil
                       </strong>{' '}
                       dirigido por{' '}
-                      <strong className="font-bold text-black">Albus Westt</strong>.
-                      Frente a la producción acelerada en cadena, cada prenda parte de un{' '}
-                      <strong className="font-bold text-black">
-                        patrón trabajado a mano
-                      </strong>{' '}
-                      donde el volumen, la textura y el error controlado construyen el
-                      carácter de la pieza.
+                      <strong className="font-bold text-black">Albus Westt</strong>. Cada
+                      pieza nace de un{' '}
+                      <strong className="font-bold text-black">patrón a mano</strong>, sin
+                      producción en cadena.
                     </>,
                     <>
-                      <strong className="font-bold text-black">URBAN_WESTT</strong> was
-                      founded in Madrid as an independent laboratory for{' '}
+                      <strong className="font-bold text-black">URBAN_WESTT</strong> is a
+                      Madrid laboratory for{' '}
                       <strong className="font-bold text-black">
                         streetwear and textile intervention
                       </strong>{' '}
                       led by <strong className="font-bold text-black">Albus Westt</strong>
-                      . Against fast-fashion assembly lines, every garment starts from a{' '}
-                      <strong className="font-bold text-black">
-                        hand-drafted pattern
-                      </strong>{' '}
-                      where volume, texture, and controlled raw edges define the piece.
+                      . Every piece starts from a{' '}
+                      <strong className="font-bold text-black">hand-drafted pattern</strong>
+                      , never assembly lines.
                     </>
                   )}
                 </p>
                 <p>
                   {t(
                     <>
-                      El foco no está en replicar tendencias efímeras, sino en trasladar
-                      el rigor del{' '}
-                      <strong className="font-semibold text-black">
+                      Llevamos el rigor del{' '}
+                      <strong className="font-bold text-black">
                         patronaje industrial y la alta costura
                       </strong>{' '}
-                      a códigos streetwear crudos: acolchados gráficos, apliques sin
-                      rematar, pespuntes visibles y siluetas pensadas para durar.
+                      al streetwear: acolchados gráficos,{' '}
+                      <strong className="font-bold text-black">apliques crudos</strong> y
+                      pespuntes vistos hechos para durar.
                     </>,
                     <>
-                      Our focus is not on replicating fleeting trends, but on translating
-                      the technical rigor of{' '}
-                      <strong className="font-semibold text-black">
+                      We bring{' '}
+                      <strong className="font-bold text-black">
                         industrial patternmaking and haute couture
                       </strong>{' '}
-                      into raw streetwear codes: graphic quilting, unhemmed appliqués,
-                      exposed topstitching, and silhouettes built to last.
+                      rigor into streetwear: graphic quilting,{' '}
+                      <strong className="font-bold text-black">raw appliqués</strong>, and
+                      exposed topstitching built to last.
                     </>
                   )}
                 </p>
@@ -317,41 +356,46 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
                   </span>
                 </h2>
               </BrutalistReveal>
-              <div className="space-y-5 max-w-xl text-sm sm:text-base leading-relaxed text-neutral-300">
+              <div className="space-y-4 max-w-xl text-sm sm:text-base leading-relaxed text-neutral-300">
                 <p>
                   {t(
                     <>
-                      Cada prenda{' '}
-                      <strong className="text-white font-semibold">1 of 1</strong> se
-                      interviene una sola vez: los desgastes manuales, la posición de cada
-                      parche y el ritmo del acolchado dependen del gesto en mesa y de los
-                      retales seleccionados ese día.
+                      Cada pieza <strong className="text-white font-semibold">1 of 1</strong>{' '}
+                      se interviene una sola vez: desgastes, parches y acolchados nacen del{' '}
+                      <strong className="text-white font-semibold">gesto en mesa</strong> y
+                      los retales del día.
                     </>,
                     <>
-                      Every <strong className="text-white font-semibold">1 of 1</strong>{' '}
-                      garment is intervened only once: hand-distressing, patch placement,
-                      and quilting rhythm depend directly on the gesture at the cutting
-                      table and the fabric offcuts selected that day.
+                      Each <strong className="text-white font-semibold">1 of 1</strong>{' '}
+                      piece is intervened once: distressing, patches, and quilting follow
+                      the <strong className="text-white font-semibold">table gesture</strong>{' '}
+                      and day&apos;s offcuts.
                     </>
                   )}
                 </p>
                 <p>
                   {t(
                     <>
-                      Incluso en las piezas de catálogo, trabajamos en{' '}
+                      El catálogo se produce en{' '}
                       <strong className="text-white font-semibold">
                         micro-series controladas
                       </strong>{' '}
-                      bajo patronaje propio para garantizar control absoluto de costuras,
-                      calidad del tejido y cero sobreproducción.
+                      con patronaje propio y{' '}
+                      <strong className="text-white font-semibold">
+                        cero sobreproducción
+                      </strong>
+                      .
                     </>,
                     <>
-                      Even in our catalog pieces, we work in{' '}
+                      Catalog pieces run in{' '}
                       <strong className="text-white font-semibold">
                         controlled micro-batches
                       </strong>{' '}
-                      using in-house patterns to guarantee total seam quality control and
-                      zero overproduction.
+                      using in-house patterns and{' '}
+                      <strong className="text-white font-semibold">
+                        zero overproduction
+                      </strong>
+                      .
                     </>
                   )}
                 </p>
@@ -427,14 +471,14 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
               <p className="mt-4 text-sm sm:text-base text-neutral-800 leading-relaxed">
                 {t(
                   <>
-                    Del papel kraft a la prenda terminada: cuatro instantes de taller que
-                    resumen cómo se construye cada pieza de{' '}
-                    <strong className="font-semibold text-black">URBAN_WESTT</strong>.
+                    Del <strong className="font-semibold text-black">papel kraft</strong> a
+                    la <strong className="font-semibold text-black">prenda numerada</strong>
+                    : cuatro fases clave en taller.
                   </>,
                   <>
-                    From kraft paper to finished garment: four atelier moments summarizing
-                    how each <strong className="font-semibold text-black">URBAN_WESTT</strong>{' '}
-                    piece is built.
+                    From <strong className="font-semibold text-black">kraft paper</strong> to{' '}
+                    <strong className="font-semibold text-black">numbered garment</strong>:
+                    four core workshop stages.
                   </>
                 )}
               </p>

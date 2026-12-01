@@ -32,7 +32,7 @@ const PRODUCT_TRANSLATIONS_EN: Record<string, ProductTranslation> = {
     cut: 'Volumetric cropped fit with high balaclava collar',
     finish: 'Radial spiderweb quilting on back & sculptural front bow',
     description:
-      'One-of-one garment patterned and quilted entirely in Albus Westt’s studio. The back features a three-dimensional spiderweb drawn in continuous stitching, while the front integrates molded volume and a wrap-around hood closing up to the face.',
+      'Hand-quilted 1 of 1 puffer: 3D stitched spiderweb back, molded front volume, and wrap-around hood.',
     galleryLabels: ['Front', 'Back'],
     measurements: [
       { label: 'Chest width', value: '62 cm' },
@@ -48,7 +48,7 @@ const PRODUCT_TRANSLATIONS_EN: Record<string, ProductTranslation> = {
     cut: 'Ergonomic shell with vertical rear security zipper',
     finish: 'Frayed front cross, embroidered spiderweb base & metal charm',
     description:
-      'Constructed from scratch in heavy-duty black canvas with exposed white contrast stitching. Combines a raw-edge cross appliqué on the front panel, full spiderweb embroidery across the base, and a concealed back zipper.',
+      'Heavy black canvas with exposed white seams, frayed front cross appliqué, embroidered spiderweb base, and rear zip.',
     galleryLabels: ['Front', 'Base', 'Back'],
     measurements: [
       { label: 'Height', value: '42 cm' },
@@ -64,7 +64,7 @@ const PRODUCT_TRANSLATIONS_EN: Record<string, ProductTranslation> = {
     cut: 'Cropped boxy silhouette with dropped shoulders & wide ribbing',
     finish: 'Structured hood with five three-dimensional stitched crests',
     description:
-      'Architectural hoodie from the Ark line. Defined by its deep hood crowned with rigid sculptural crests cut from the same heavy fleece, balanced by dense ribbed cuffs and wide sleeves.',
+      'Architectural Ark hoodie in heavyweight fleece featuring five rigid hood crests and wide ribbed cuffs.',
     galleryLabels: ['Front', 'Profile'],
     measurements: [
       { label: 'Chest width (L)', value: '64 cm' },
@@ -80,7 +80,7 @@ const PRODUCT_TRANSLATIONS_EN: Record<string, ProductTranslation> = {
     cut: 'Wide straight leg with anatomical V-cut waistband',
     finish: 'Lateral textile spines set into side seams & raised front pleats',
     description:
-      'Heavy fleece sweatpants crafted to pair with the Ark hoodie. Outer seams house a sequence of molded textile spines alongside vertical front tucks that maintain constant architectural volume.',
+      '480 GSM Ark sweatpants with molded textile spines along outer seams and structured front pleats.',
     galleryLabels: ['Front', 'Detail'],
     measurements: [
       { label: 'Waist (L)', value: '41 cm' },
@@ -96,7 +96,7 @@ const PRODUCT_TRANSLATIONS_EN: Record<string, ProductTranslation> = {
     cut: 'Cropped bomber with wide batwing sleeves & ribbed waist',
     finish: 'Central metal zipper & extra-thick black ribbed cuffs and hem',
     description:
-      'Bold-silhouette bomber jacket tailored in high-contrast black-and-white newspaper twill. Pairs generous sleeves with long ribbed cuffs and a structured waist that locks in upper-body volume.',
+      'Cropped bomber in high-contrast newsprint twill with wide batwing sleeves and long black ribbed cuffs.',
     galleryLabels: ['Flat lay'],
     measurements: [
       { label: 'Chest width (L)', value: '63 cm' },
@@ -112,7 +112,7 @@ const PRODUCT_TRANSLATIONS_EN: Record<string, ProductTranslation> = {
     cut: 'Wide straight leg, mid-rise waist & five-pocket construction',
     finish: 'Newsprint panel cut with reinforced belt loops',
     description:
-      'Relaxed straight-cut trousers patterned in durable monochrome newsprint twill. Each piece varies subtly in headline placement according to the direct workshop cut along the fabric roll.',
+      'Wide straight trousers in monochrome newsprint twill. Direct roll cutting makes every headline layout unique.',
     galleryLabels: ['Front'],
     measurements: [
       { label: 'Waist (L)', value: '43 cm' },
@@ -128,7 +128,7 @@ const PRODUCT_TRANSLATIONS_EN: Record<string, ProductTranslation> = {
     cut: 'Deep structured box profile with double-denim straps',
     finish: 'Two raw-edge frayed appliqué silhouettes & silver pendant',
     description:
-      'Irrepeatable backpack sewn from 14-ounce raw indigo denim. Features two patches cut from the reverse weft of the same fabric and secured with dense perimeter stitching to encourage natural fraying over time.',
+      '1 of 1 backpack in 14 oz raw indigo denim with two reverse-weft patches stitched for natural raw fraying.',
     galleryLabels: ['3/4 View'],
     measurements: [
       { label: 'Height', value: '43 cm' },
@@ -144,7 +144,7 @@ const PRODUCT_TRANSLATIONS_EN: Record<string, ProductTranslation> = {
     cut: 'Complete set: crested cropped hoodie + spine-seam straight pants',
     finish: 'Cut together from the same workshop roll with numbered label',
     description:
-      'Complete Ark tracksuit cut and sewn from a single bolt of heavyweight fleece to guarantee exact tone and grain continuity between the five-crest hood and the spine-seam trousers.',
+      'Full Ark tracksuit cut from one 480 GSM fleece bolt: five-crest hoodie paired with spine-seam trousers.',
     galleryLabels: ['Hoodie', 'Hood', 'Trousers'],
     measurements: [
       { label: 'Hoodie chest', value: '64 cm' },

@@ -61,30 +61,27 @@ export function HeroSection() {
               </h1>
             </BrutalistReveal>
 
-            <p className="mt-7 sm:mt-9 max-w-xl text-sm sm:text-base lg:text-lg leading-relaxed text-neutral-200 font-normal">
+            <p className="mt-7 sm:mt-9 max-w-lg text-sm sm:text-base lg:text-lg leading-relaxed text-neutral-300 font-normal">
               {t(
                 <>
-                  Moda urbana y{' '}
+                  <strong className="text-white font-semibold">Moda urbana</strong> e{' '}
                   <strong className="text-white font-semibold">
-                    piezas intervenidas a mano
+                    intervención textil a mano
                   </strong>{' '}
-                  por <strong className="text-white font-semibold">Albus Westt</strong>.
-                  Volúmenes escultóricos,{' '}
-                  <strong className="text-white font-semibold">felpa pesada</strong>,{' '}
-                  <strong className="text-white font-semibold">denim crudo</strong> y
-                  confección de taller en{' '}
+                  por <strong className="text-white font-semibold">Albus Westt</strong>.{' '}
+                  <strong className="text-white font-semibold">Felpa pesada</strong>,{' '}
+                  <strong className="text-white font-semibold">denim crudo</strong> y{' '}
                   <strong className="text-white font-semibold">tiradas cortas</strong>.
                 </>,
                 <>
-                  Streetwear and{' '}
+                  <strong className="text-white font-semibold">Streetwear</strong> &amp;{' '}
                   <strong className="text-white font-semibold">
-                    hand-intervened garments
+                    hand-intervened pieces
                   </strong>{' '}
-                  by <strong className="text-white font-semibold">Albus Westt</strong>.
-                  Sculptural volumes,{' '}
-                  <strong className="text-white font-semibold">heavyweight fleece</strong>,{' '}
-                  <strong className="text-white font-semibold">raw denim</strong>, and
-                  small-batch atelier construction.
+                  by <strong className="text-white font-semibold">Albus Westt</strong>.{' '}
+                  <strong className="text-white font-semibold">Heavy fleece</strong>,{' '}
+                  <strong className="text-white font-semibold">raw denim</strong>, and{' '}
+                  <strong className="text-white font-semibold">small batches</strong>.
                 </>
               )}
             </p>

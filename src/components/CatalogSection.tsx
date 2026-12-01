@@ -245,7 +245,7 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
                   {t('ARCHIVO DE PRENDAS // AW-26', 'GARMENT ARCHIVE // AW-26')}
                 </span>
                 <span className="font-hand text-xl text-neutral-300">
-                  {t('Clic en cada pieza para zoom y medidas', 'Click any garment for zoom & sizing')}
+                  {t('Clic para zoom y medidas', 'Click for zoom & sizing')}
                 </span>
               </div>
               <BrutalistReveal>
@@ -258,29 +258,19 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
                   </span>
                 </h2>
               </BrutalistReveal>
-              <p className="mt-2.5 text-xs sm:text-sm text-neutral-300 max-w-xl leading-relaxed">
+              <p className="mt-2.5 text-xs sm:text-sm text-neutral-300 max-w-md leading-relaxed">
                 {t(
                   <>
                     <strong className="text-white font-semibold">Tiradas cortas</strong> y{' '}
-                    <strong className="text-white font-semibold">
-                      piezas únicas 1 of 1
-                    </strong>
-                    . Pulsa cualquier prenda para ver sus{' '}
-                    <strong className="text-white font-semibold">
-                      detalles con zoom, medidas y elegir talla
-                    </strong>
-                    .
+                    <strong className="text-white font-semibold">piezas 1 of 1</strong>.
+                    Pulsa una prenda para ver{' '}
+                    <strong className="text-white font-semibold">zoom y tallas</strong>.
                   </>,
                   <>
-                    <strong className="text-white font-semibold">Small batches</strong> and{' '}
-                    <strong className="text-white font-semibold">
-                      one-of-a-kind 1 of 1 pieces
-                    </strong>
-                    . Click any garment to inspect{' '}
-                    <strong className="text-white font-semibold">
-                      zoomed details, measurements, and select your size
-                    </strong>
-                    .
+                    <strong className="text-white font-semibold">Small batches</strong> &amp;{' '}
+                    <strong className="text-white font-semibold">1 of 1 pieces</strong>.
+                    Click any piece for{' '}
+                    <strong className="text-white font-semibold">zoom &amp; sizing</strong>.
                   </>
                 )}
               </p>

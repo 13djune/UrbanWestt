@@ -46,7 +46,7 @@ export const PRODUCTS: Product[] = [
     cut: 'Cropped volumétrico con cuello alto tipo pasamontañas',
     finish: 'Acolchado radial en telaraña en espalda y lazo escultórico frontal',
     description:
-      'Pieza única patronada y acolchada íntegramente en el taller de Albus Westt. La espalda dibuja una telaraña tridimensional mediante pespunte continuo, mientras el frente incorpora un volumen moldeado y capucha envolvente con cierre hasta el rostro.',
+      'Pieza 1 of 1 acolchada a mano: telaraña 3D en espalda, frente moldeado y capucha envolvente.',
     image: PRODUCT_IMAGES.pufferFront,
     imageClassName: 'object-cover object-[50%_10%]',
     secondaryImage: PRODUCT_IMAGES.pufferBack,
@@ -84,7 +84,7 @@ export const PRODUCTS: Product[] = [
     cut: 'Estructura ergonómica con acceso por cremallera vertical trasera',
     finish: 'Cruz frontal deshilachada, telaraña bordada en base y colgante metálico',
     description:
-      'Mochila construida desde cero sobre lona negra de alta resistencia con pespuntes en hilo blanco visto. Integra aplique de cruz en el panel delantero, bordado integral de telaraña en la base y cremallera antirrobo en la espalda.',
+      'Lona negra pesada con pespunte blanco visto, aplique de cruz frontal, telaraña bordada en base y cremallera trasera.',
     image: PRODUCT_IMAGES.mochilaCruzFront,
     imageClassName: 'object-cover object-center scale-[1.06]',
     secondaryImage: PRODUCT_IMAGES.mochilaCruzBase,
@@ -127,7 +127,7 @@ export const PRODUCTS: Product[] = [
     cut: 'Cropped boxy con hombro caído y canalé ancho',
     finish: 'Capucha estructurada con cinco crestas tridimensionales cosidas',
     description:
-      'Sudadera de patrón arquitectónico perteneciente a la serie Ark. Destaca por su capucha profunda rematada con crestas escultóricas rígidas en el mismo tejido y puños de canalé denso que equilibran la caída amplia de la manga.',
+      'Sudadera Ark en felpa pesada con capucha de cinco crestas rígidas y puños de canalé ancho.',
     image: PRODUCT_IMAGES.arkHoodieFront,
     imageClassName: 'object-contain object-bottom scale-[1.36] origin-bottom',
     secondaryImage: PRODUCT_IMAGES.arkHoodieSide,
@@ -165,7 +165,7 @@ export const PRODUCTS: Product[] = [
     cut: 'Pierna recta ancha con cintura anatómica en V',
     finish: 'Púas laterales integradas en costura y pinzas frontales en relieve',
     description:
-      'Pantalón de felpa pesada desarrollado para acompañar la sudadera Ark. Las costuras exteriores alojan una secuencia de púas textiles moldeadas y pliegues verticales frontales que dan volumen constante a toda la pernera.',
+      'Pantalón Ark en felpa 480 GSM con púas moldeadas en costuras laterales y pliegues frontales de volumen.',
     image: PRODUCT_IMAGES.arkPantsFront,
     imageClassName: 'object-cover object-center',
     secondaryImage: PRODUCT_IMAGES.chandalArkPants,
@@ -203,7 +203,7 @@ export const PRODUCTS: Product[] = [
     cut: 'Bomber corta de manga amplia murciélago y cintura entallada en canalé',
     finish: 'Cremallera metálica central y canalé negro extragrueso en puños y bajo',
     description:
-      'Chaqueta bomber de silueta marcada confeccionada en sarga estampada con hojas de periódico en alto contraste. Combina mangas generosas con puños largos y cintura de canalé negro que fijan el volumen superior.',
+      'Bomber en sarga estampada de periódico con mangas amplias y canalé negro largo en puños y cintura.',
     image: PRODUCT_IMAGES.bomberPeriodico,
     imageClassName: 'object-contain object-center p-1.5 scale-[1.12]',
     gallery: [
@@ -234,7 +234,7 @@ export const PRODUCTS: Product[] = [
     cut: 'Pierna ancha caída larga con tiro medio y cinco bolsillos',
     finish: 'Corte en bloques de periódico con trabillas reforzadas',
     description:
-      'Pantalón de corte recto holgado patronado en sarga resistente con estampado de periódico en blanco y negro. Cada unidad varía ligeramente en la disposición de titulares y columnas según el corte directo sobre el rollo de tejido.',
+      'Pantalón recto ancho en sarga de periódico monocromo. Cada corte en rollo varía la posición de los titulares.',
     image: PRODUCT_IMAGES.pantalonPeriodico,
     imageClassName: 'object-contain object-center py-1.5 px-2 scale-[1.04]',
     gallery: [
@@ -265,7 +265,7 @@ export const PRODUCTS: Product[] = [
     cut: 'Caja estructurada de perfil profundo con tirantes en denim doble',
     finish: 'Dos siluetas aplicadas con canto vivo deshilachado y dije plateado',
     description:
-      'Mochila de edición irrepetible cosida en denim crudo de 14 onzas. Incorpora dos parches cortados del revés del mismo tejido y fijados con pespunte perimetral denso para resaltar el deshilachado natural con el uso.',
+      'Mochila 1 of 1 en denim crudo de 14 oz con dos parches al revés y pespunte denso de canto deshilachado.',
     image: PRODUCT_IMAGES.mochilaDenim,
     imageClassName: 'object-cover object-center',
     gallery: [
@@ -296,7 +296,7 @@ export const PRODUCTS: Product[] = [
     cut: 'Set completo de sudadera cropped con crestas y pantalón recto con espinas',
     finish: 'Confección conjunta sobre el mismo corte de taller y etiqueta numerada',
     description:
-      'Conjunto completo de la línea Ark cortado y cosido sobre una misma pieza de felpa pesada para garantizar continuidad exacta de tono y textura entre la capucha con crestas y el pantalón con espinas laterales.',
+      'Set completo Ark cortado sobre el mismo baño de felpa 480 GSM: sudadera con crestas y pantalón con espinas.',
     image: PRODUCT_IMAGES.chandalArkTop,
     imageClassName: 'object-contain object-bottom scale-[1.36] origin-bottom',
     secondaryImage: PRODUCT_IMAGES.chandalArkPants,

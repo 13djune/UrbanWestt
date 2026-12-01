@@ -40,35 +40,97 @@ const SOFTWARE_SKILLS: SkillBarItem[] = [
 const SOFT_SKILLS = [
   {
     titleEs: 'Atención y asesoramiento',
-    titleEn: 'Client consultation & service',
-    detailEs:
-      'Trato directo en tienda, escucha activa y acompañamiento personalizado en cada encargo.',
-    detailEn:
-      'Direct in-store client service, active listening, and personalized guidance on every custom piece.',
+    titleEn: 'Client consultation',
+    detailEs: 'Trato directo en tienda y acompañamiento en cada encargo.',
+    detailEn: 'Direct retail service and custom commission guidance.',
+    nodeEs: (
+      <>
+        <strong className="text-white group-hover:text-black font-semibold">
+          Trato directo
+        </strong>{' '}
+        en tienda y guía en cada encargo.
+      </>
+    ),
+    nodeEn: (
+      <>
+        <strong className="text-white group-hover:text-black font-semibold">
+          Direct service
+        </strong>{' '}
+        and personal guidance per piece.
+      </>
+    ),
   },
   {
     titleEs: 'Precisión y rigor técnico',
-    titleEn: 'Technical precision & rigor',
-    detailEs:
-      'Control meticuloso de costuras vistas, medidas, volúmenes y acabados de cada prenda.',
-    detailEn:
-      'Meticulous control over exposed seams, measurements, volumes, and garment finishing.',
+    titleEn: 'Technical precision',
+    detailEs: 'Control exacto de costuras vistas, medidas y acabados.',
+    detailEn: 'Strict control of exposed seams, fit, and finishes.',
+    nodeEs: (
+      <>
+        Control exacto de{' '}
+        <strong className="text-white group-hover:text-black font-semibold">
+          costuras vistas
+        </strong>
+        , medidas y volumen.
+      </>
+    ),
+    nodeEn: (
+      <>
+        Strict control of{' '}
+        <strong className="text-white group-hover:text-black font-semibold">
+          exposed seams
+        </strong>
+        , fit, and volume.
+      </>
+    ),
   },
   {
-    titleEs: 'Dirección creativa y autonomía',
-    titleEn: 'Creative direction & autonomy',
-    detailEs:
-      'Gestión completa desde el concepto y patronaje base hasta la entrega de piezas 1 of 1.',
-    detailEn:
-      'End-to-end management from concept and base patternmaking to final delivery of 1 of 1 pieces.',
+    titleEs: 'Dirección y autonomía',
+    titleEn: 'Creative autonomy',
+    detailEs: 'Gestión integral del patrón base a la entrega 1 of 1.',
+    detailEn: 'End-to-end execution from base pattern to 1 of 1 delivery.',
+    nodeEs: (
+      <>
+        Gestión completa del{' '}
+        <strong className="text-white group-hover:text-black font-semibold">
+          patrón base
+        </strong>{' '}
+        a la entrega 1 of 1.
+      </>
+    ),
+    nodeEn: (
+      <>
+        End-to-end flow from{' '}
+        <strong className="text-white group-hover:text-black font-semibold">
+          base pattern
+        </strong>{' '}
+        to 1 of 1 delivery.
+      </>
+    ),
   },
   {
-    titleEs: 'Resolución y adaptabilidad',
-    titleEn: 'Problem-solving & adaptability',
-    detailEs:
-      'Capacidad para traducir referencias complejas en patrones viables y soluciones de taller.',
-    detailEn:
-      'Ability to translate complex visual references into viable patterns and workshop solutions.',
+    titleEs: 'Resolución en taller',
+    titleEn: 'Atelier problem-solving',
+    detailEs: 'Traducción de referencias complejas a patrones viables.',
+    detailEn: 'Turning complex references into viable garment patterns.',
+    nodeEs: (
+      <>
+        Convierto referencias complejas en{' '}
+        <strong className="text-white group-hover:text-black font-semibold">
+          patrones viables
+        </strong>
+        .
+      </>
+    ),
+    nodeEn: (
+      <>
+        Turning complex ideas into{' '}
+        <strong className="text-white group-hover:text-black font-semibold">
+          viable patterns
+        </strong>
+        .
+      </>
+    ),
   },
 ];
 
@@ -540,35 +602,23 @@ export function AboutView() {
                     <p className="text-sm sm:text-base leading-relaxed text-neutral-800 max-w-xl">
                       {t(
                         <>
-                          Diseño prendas urbanas desde el{' '}
-                          <strong className="font-semibold text-black">
-                            patrón en plano
-                          </strong>{' '}
-                          hasta el acabado manual. Combino{' '}
-                          <strong className="font-semibold text-black">
-                            alta costura
-                          </strong>
-                          , acolchado escultórico y{' '}
-                          <strong className="font-semibold text-black">
-                            apliques en crudo
-                          </strong>{' '}
-                          para construir piezas 1 of 1 y encargos custom con identidad
-                          propia.
+                          Del <strong className="font-bold text-black">patrón en plano</strong>{' '}
+                          al acabado manual: uno{' '}
+                          <strong className="font-bold text-black">alta costura</strong>,
+                          acolchados y{' '}
+                          <strong className="font-bold text-black">apliques crudos</strong>{' '}
+                          en piezas <strong className="font-bold text-black">1 of 1</strong> y
+                          custom.
                         </>,
                         <>
-                          I design streetwear garments from{' '}
-                          <strong className="font-semibold text-black">
-                            flat-lay pattern drafting
-                          </strong>{' '}
-                          to hand-finished details. Combining{' '}
-                          <strong className="font-semibold text-black">
-                            haute couture techniques
-                          </strong>
-                          , sculptural quilting, and{' '}
-                          <strong className="font-semibold text-black">
-                            raw-edge appliqués
-                          </strong>{' '}
-                          to build 1 of 1 garments and bespoke commissions.
+                          From{' '}
+                          <strong className="font-bold text-black">flat-lay pattern</strong>{' '}
+                          to hand finish: merging{' '}
+                          <strong className="font-bold text-black">haute couture</strong>,
+                          quilting, and{' '}
+                          <strong className="font-bold text-black">raw appliqués</strong> into{' '}
+                          <strong className="font-bold text-black">1 of 1</strong> &amp;
+                          custom pieces.
                         </>
                       )}
                     </p>
@@ -1075,53 +1125,47 @@ export function AboutView() {
                         {item.company === 'Pertiñez' ? (
                           t(
                             <>
-                              Trabajo en{' '}
                               <strong className="text-white font-semibold">
-                                Pertiñez
+                                Atención directa
                               </strong>
-                              , tienda situada en el{' '}
+                              , asesoramiento textil y operativa diaria en el{' '}
                               <strong className="text-white font-semibold">
                                 centro de Madrid
                               </strong>
-                              . Atención directa, asesoramiento de producto y gestión
-                              diaria de tienda.
+                              .
                             </>,
                             <>
-                              Working at{' '}
                               <strong className="text-white font-semibold">
-                                Pertiñez
+                                Direct retail service
                               </strong>
-                              , located in{' '}
+                              , textile consultation, and daily ops in{' '}
                               <strong className="text-white font-semibold">
                                 downtown Madrid
                               </strong>
-                              . Direct client service, textile consultation, and daily
-                              store operations.
+                              .
                             </>
                           )
                         ) : (
                           t(
                             <>
-                              Dirección creativa,{' '}
                               <strong className="text-white font-semibold">
-                                patronaje propio
+                                Patronaje propio
                               </strong>
-                              , intervención textil y producción de{' '}
+                              , intervención textil y producción{' '}
                               <strong className="text-white font-semibold">
-                                piezas 1 of 1 y encargos custom
+                                1 of 1 y custom
                               </strong>
                               .
                             </>,
                             <>
-                              Creative direction,{' '}
                               <strong className="text-white font-semibold">
-                                in-house patternmaking
+                                In-house patterns
                               </strong>
-                              , textile intervention, and production of{' '}
+                              , textile intervention, and{' '}
                               <strong className="text-white font-semibold">
-                                1 of 1 pieces and custom commissions
-                              </strong>
-                              .
+                                1 of 1 &amp; custom
+                              </strong>{' '}
+                              runs.
                             </>
                           )
                         )}
@@ -1180,47 +1224,46 @@ export function AboutView() {
                           {edu.institution === 'Vélez Per' &&
                             t(
                               <>
-                                Ejecución de técnicas de{' '}
+                                Técnicas de{' '}
                                 <strong className="text-black font-semibold">
                                   alta costura
                                 </strong>
                                 ,{' '}
                                 <strong className="text-black font-semibold">
-                                  conocimiento técnico de tejidos
+                                  tejidos técnicos
                                 </strong>{' '}
-                                y acabados manuales.
+                                y acabados a mano.
                               </>,
                               <>
-                                Execution of{' '}
                                 <strong className="text-black font-semibold">
-                                  haute couture techniques
-                                </strong>
-                                ,{' '}
+                                  Haute couture
+                                </strong>{' '}
+                                methods,{' '}
                                 <strong className="text-black font-semibold">
-                                  advanced textile science
+                                  textile science
                                 </strong>
-                                , and hand-sewn finishes.
+                                , and hand finishing.
                               </>
                             )}
                           {edu.institution === 'CampusFP' &&
                             t(
                               <>
                                 <strong className="text-black font-semibold">
-                                  Patronaje industrial en textil y piel
-                                </strong>
-                                : elaboración y ajuste de patrones base,{' '}
-                                <strong className="text-black font-semibold">
-                                  industrialización y escalado
+                                  Patronaje industrial
                                 </strong>{' '}
-                                para tallas y series de producción.
+                                en textil y piel, ajuste y{' '}
+                                <strong className="text-black font-semibold">
+                                  escalado de tallas
+                                </strong>
+                                .
                               </>,
                               <>
                                 <strong className="text-black font-semibold">
-                                  Industrial patternmaking in textile and leather
-                                </strong>
-                                : drafting and fitting base patterns,{' '}
+                                  Industrial patternmaking
+                                </strong>{' '}
+                                in textile &amp; leather, fitting, and{' '}
                                 <strong className="text-black font-semibold">
-                                  production grading and scaling
+                                  size grading
                                 </strong>
                                 .
                               </>
@@ -1228,19 +1271,20 @@ export function AboutView() {
                           {edu.institution === 'Colegio Ortega y Gasset' &&
                             t(
                               <>
-                                Formación en{' '}
+                                Base en{' '}
                                 <strong className="text-black font-semibold">
                                   artes plásticas
                                 </strong>
-                                , composición visual y fundamentos de dibujo y volumen.
+                                , dibujo y{' '}
+                                <strong className="text-black font-semibold">volumen</strong>.
                               </>,
                               <>
-                                Training in{' '}
+                                Foundations in{' '}
                                 <strong className="text-black font-semibold">
-                                  fine &amp; studio arts
+                                  fine arts
                                 </strong>
-                                , visual composition, and fundamentals of drawing and
-                                sculpture.
+                                , drawing, and{' '}
+                                <strong className="text-black font-semibold">volume</strong>.
                               </>
                             )}
                         </p>
@@ -1275,7 +1319,7 @@ export function AboutView() {
                       {t(soft.titleEs, soft.titleEn)}
                     </h4>
                     <p className="text-xs sm:text-sm leading-relaxed text-neutral-300 group-hover:text-neutral-800 transition-colors duration-200">
-                      {t(soft.detailEs, soft.detailEn)}
+                      {t(soft.nodeEs, soft.nodeEn)}
                     </p>
                   </div>
                 ))}
@@ -1400,13 +1444,12 @@ export function AboutView() {
               <p className="pt-1 text-[11px] text-neutral-400 leading-relaxed">
                 {t(
                   <>
-                    Atención a <strong className="text-white">pedidos custom</strong> y
-                    pruebas de taller bajo confirmación por email.
+                    <strong className="text-white">Pedidos custom</strong> y pruebas en
+                    taller con cita por email.
                   </>,
                   <>
-                    Consultations for{' '}
-                    <strong className="text-white">custom commissions</strong> and
-                    atelier fittings confirmed via email.
+                    <strong className="text-white">Custom orders</strong> &amp; studio
+                    fittings booked via email.
                   </>
                 )}
               </p>
