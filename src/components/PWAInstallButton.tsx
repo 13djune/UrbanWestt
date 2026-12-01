@@ -18,8 +18,8 @@ export function PWAInstallButton({ variant = 'header' }: PWAInstallButtonProps) 
 
   const buttonClass =
     variant === 'header'
-      ? 'inline-flex items-center justify-center gap-1.5 h-10 px-3.5 border border-white/50 bg-black text-white hover:bg-[#E60000] hover:border-[#E60000] font-mono text-xs uppercase tracking-wider cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0'
-      : 'inline-flex items-center justify-center gap-2 h-10 px-4 border border-black bg-white text-black hover:bg-[#E60000] hover:border-[#E60000] hover:text-white font-mono text-xs uppercase tracking-wider cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0';
+      ? 'inline-flex items-center justify-center gap-1.5 h-10 px-3.5 border border-[#111111]/35 bg-[#FAF8F4] text-[#111111] hover:bg-[#111111] hover:text-[#FAF8F4] hover:border-[#111111] font-mono text-xs uppercase tracking-wider cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0'
+      : 'inline-flex items-center justify-center gap-2 h-10 px-4 border border-[#111111]/40 bg-[#FAF8F4] text-[#111111] hover:bg-[#111111] hover:border-[#111111] hover:text-[#FAF8F4] font-mono text-xs uppercase tracking-wider cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0';
 
   if (isInstallable) {
     return (

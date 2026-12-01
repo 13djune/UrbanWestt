@@ -111,11 +111,11 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
       title: t('Felpa pesada 460 - 500 GSM', 'Heavyweight fleece 460 - 500 GSM'),
       detail: t(
         <>
-          <strong className="text-white font-semibold">Algodón de alto gramaje</strong>{' '}
+          <strong className="text-[#111111] font-semibold">Algodón de alto gramaje</strong>{' '}
           con caída arquitectónica para soportar bordados densos y desgaste sin deformarse.
         </>,
         <>
-          <strong className="text-white font-semibold">High-density cotton</strong> with
+          <strong className="text-[#111111] font-semibold">High-density cotton</strong> with
           architectural drape built to hold dense embroidery and distressing.
         </>
       ),
@@ -124,11 +124,11 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
       title: t('Denim crudo y lonas técnicas', 'Raw denim & technical canvas'),
       detail: t(
         <>
-          <strong className="text-white font-semibold">Tejidos rígidos</strong> que
+          <strong className="text-[#111111] font-semibold">Tejidos rígidos</strong> que
           evolucionan con el uso, con costuras vistas y paneles deshilachados a mano.
         </>,
         <>
-          <strong className="text-white font-semibold">Rigid fabrics</strong> that age with
+          <strong className="text-[#111111] font-semibold">Rigid fabrics</strong> that age with
           wear, finished with exposed seams and hand-frayed panels.
         </>
       ),
@@ -138,12 +138,12 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
       detail: t(
         <>
           Guata y pespunte trazados directo sobre el patrón para crear{' '}
-          <strong className="text-white font-semibold">siluetas escultóricas</strong> fuera
+          <strong className="text-[#111111] font-semibold">siluetas escultóricas</strong> fuera
           de serie.
         </>,
         <>
           Batting and stitching drafted directly on the pattern for{' '}
-          <strong className="text-white font-semibold">sculptural silhouettes</strong>{' '}
+          <strong className="text-[#111111] font-semibold">sculptural silhouettes</strong>{' '}
           never mass-produced.
         </>
       ),
@@ -152,11 +152,11 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
 
   return (
     <div className="pt-16">
-      {/* 1. Spacious Editorial Intro on Pure White */}
+      {/* 1. Spacious Editorial Intro on Raw Cream */}
       <section
         id="proyecto"
         data-surface="light"
-        className="relative bg-white text-black border-b border-black"
+        className="relative bg-[#F4F1EA] text-[#111111] border-b border-[#111111]/25"
       >
         <SectionDivider
           title={t('El Proyecto', 'The Project')}
@@ -167,20 +167,20 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
         <div className="w-full px-6 sm:px-10 lg:px-16 py-20 sm:py-24 lg:py-32">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
             <div className="lg:col-span-7 relative">
-              <BrushMarkX className="hidden sm:block absolute -top-6 right-0 w-10 h-10 opacity-90" />
+              <BrushMarkX className="hidden sm:block absolute -top-6 right-0 w-10 h-10 opacity-85" />
 
               <div className="flex flex-wrap items-center gap-3">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E60000] font-bold">
                   URBAN_WESTT / Madrid
                 </p>
-                <span className="font-hand text-2xl text-neutral-700">
+                <span className="font-hand text-2xl text-stone-600">
                   {t('Patronaje propio y costura vista', 'In-house patternmaking & exposed seams')}
                 </span>
               </div>
 
               <BrutalistReveal immediate>
                 <h1 className="mt-3 uppercase leading-[0.9] tracking-[-0.03em] text-[clamp(2.85rem,6.4vw,5.6rem)]">
-                  <span className="font-display font-extrabold text-black">
+                  <span className="font-display font-extrabold text-[#111111]">
                     {t('El', 'The')}{' '}
                   </span>
                   <span className="font-condensed font-black uw-text-stroke-black tracking-wide">
@@ -189,30 +189,30 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
                 </h1>
               </BrutalistReveal>
 
-              <div className="mt-10 space-y-4 max-w-xl text-base sm:text-lg leading-relaxed text-neutral-800">
+              <div className="mt-10 space-y-4 max-w-xl text-base sm:text-lg leading-relaxed text-stone-700">
                 <p>
                   {t(
                     <>
-                      <strong className="font-bold text-black">URBAN_WESTT</strong> es un
+                      <strong className="font-bold text-[#111111]">URBAN_WESTT</strong> es un
                       laboratorio madrileño de{' '}
-                      <strong className="font-bold text-black">
+                      <strong className="font-bold text-[#111111]">
                         moda urbana e intervención textil
                       </strong>{' '}
                       dirigido por{' '}
-                      <strong className="font-bold text-black">Albus Westt</strong>. Cada
+                      <strong className="font-bold text-[#111111]">Albus Westt</strong>. Cada
                       pieza nace de un{' '}
-                      <strong className="font-bold text-black">patrón a mano</strong>, sin
+                      <strong className="font-bold text-[#111111]">patrón a mano</strong>, sin
                       producción en cadena.
                     </>,
                     <>
-                      <strong className="font-bold text-black">URBAN_WESTT</strong> is a
+                      <strong className="font-bold text-[#111111]">URBAN_WESTT</strong> is a
                       Madrid laboratory for{' '}
-                      <strong className="font-bold text-black">
+                      <strong className="font-bold text-[#111111]">
                         streetwear and textile intervention
                       </strong>{' '}
-                      led by <strong className="font-bold text-black">Albus Westt</strong>
+                      led by <strong className="font-bold text-[#111111]">Albus Westt</strong>
                       . Every piece starts from a{' '}
-                      <strong className="font-bold text-black">hand-drafted pattern</strong>
+                      <strong className="font-bold text-[#111111]">hand-drafted pattern</strong>
                       , never assembly lines.
                     </>
                   )}
@@ -221,20 +221,20 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
                   {t(
                     <>
                       Llevamos el rigor del{' '}
-                      <strong className="font-bold text-black">
+                      <strong className="font-bold text-[#111111]">
                         patronaje industrial y la alta costura
                       </strong>{' '}
                       al streetwear: acolchados gráficos,{' '}
-                      <strong className="font-bold text-black">apliques crudos</strong> y
+                      <strong className="font-bold text-[#111111]">apliques crudos</strong> y
                       pespuntes vistos hechos para durar.
                     </>,
                     <>
                       We bring{' '}
-                      <strong className="font-bold text-black">
+                      <strong className="font-bold text-[#111111]">
                         industrial patternmaking and haute couture
                       </strong>{' '}
                       rigor into streetwear: graphic quilting,{' '}
-                      <strong className="font-bold text-black">raw appliqués</strong>, and
+                      <strong className="font-bold text-[#111111]">raw appliqués</strong>, and
                       exposed topstitching built to last.
                     </>
                   )}
@@ -245,31 +245,31 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
             <div className="lg:col-span-5 flex flex-col items-start lg:items-end justify-between gap-10">
               <GarmentSilhouetteSketch
                 surface="light"
-                className="w-56 sm:w-64 h-auto opacity-90"
+                className="w-56 sm:w-64 h-auto opacity-85"
               />
 
-              <div className="w-full max-w-sm border border-black p-6 space-y-4 font-mono text-xs bg-white shadow-[6px_6px_0px_#000000]">
-                <div className="flex items-center justify-between border-b border-black pb-2.5">
-                  <span className="uppercase tracking-wider text-neutral-500">
+              <div className="w-full max-w-sm border border-[#111111]/30 p-6 space-y-4 font-mono text-xs bg-[#FAF8F4] shadow-[4px_4px_0px_rgba(17,17,17,0.1)]">
+                <div className="flex items-center justify-between border-b border-[#111111]/25 pb-2.5">
+                  <span className="uppercase tracking-wider text-stone-500">
                     {t('Producción', 'Production')}
                   </span>
                   <strong className="text-[#E60000] uppercase">
                     {t('1 of 1 / Tirada corta', '1 of 1 / Small batch')}
                   </strong>
                 </div>
-                <div className="flex items-center justify-between border-b border-black/20 pb-2.5">
-                  <span className="uppercase tracking-wider text-neutral-500">
+                <div className="flex items-center justify-between border-b border-[#111111]/15 pb-2.5">
+                  <span className="uppercase tracking-wider text-stone-500">
                     {t('Ubicación', 'Location')}
                   </span>
-                  <strong className="text-black uppercase">
+                  <strong className="text-[#111111] uppercase">
                     {t('Taller Madrid', 'Madrid Atelier')}
                   </strong>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="uppercase tracking-wider text-neutral-500">
+                  <span className="uppercase tracking-wider text-stone-500">
                     {t('Técnica', 'Technique')}
                   </span>
-                  <strong className="text-black uppercase">
+                  <strong className="text-[#111111] uppercase">
                     {t('Patrón e intervención', 'Pattern & intervention')}
                   </strong>
                 </div>
@@ -281,8 +281,8 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
         <StitchRuleDivider surface="light" />
 
         {/* Large Documentary Workshop Photograph */}
-        <div className="px-6 sm:px-10 lg:px-16 py-16 sm:py-20 lg:py-24 bg-white">
-          <figure className="relative border border-black bg-black overflow-visible">
+        <div className="px-6 sm:px-10 lg:px-16 py-16 sm:py-20 lg:py-24 bg-[#F4F1EA]">
+          <figure className="relative border border-[#111111]/30 bg-[#181818] overflow-visible">
             <div className="aspect-[16/9] w-full overflow-hidden bg-neutral-900">
               <EditorialImage
                 src={atelierWorkshopImg}
@@ -301,7 +301,7 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
               />
             </div>
 
-            <figcaption className="px-5 sm:px-8 py-4 bg-white text-black border-t border-black flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-wider">
+            <figcaption className="px-5 sm:px-8 py-4 bg-[#FAF8F4] text-[#111111] border-t border-[#111111]/25 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-wider">
               <span>
                 {t(
                   'Mesa de patronaje y confección manual — Taller Madrid',
@@ -332,10 +332,10 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
         </div>
       </section>
 
-      {/* 2. Philosophy, Materials & Technical Pattern Sketches on Deep Black */}
+      {/* 2. Philosophy, Materials & Technical Pattern Sketches on Warm Sand */}
       <section
-        data-surface="dark"
-        className="bg-black text-white border-b border-white/25"
+        data-surface="light"
+        className="bg-[#EAE5DA] text-[#111111] border-b border-[#111111]/25"
       >
         <div className="w-full px-6 sm:px-10 lg:px-16 py-20 sm:py-24 lg:py-32 space-y-20 lg:space-y-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -348,27 +348,27 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
               </p>
               <BrutalistReveal>
                 <h2 className="uppercase leading-[0.95] tracking-[-0.02em] text-3xl sm:text-4xl lg:text-5xl">
-                  <span className="font-display font-extrabold text-white">
+                  <span className="font-display font-extrabold text-[#111111]">
                     {t('Sin stock infinito ', 'No endless stock ')}
                   </span>
-                  <span className="font-condensed font-black uw-text-stroke-white">
+                  <span className="font-condensed font-black uw-text-stroke-black">
                     {t('ni copias en cadena', 'or mass copies')}
                   </span>
                 </h2>
               </BrutalistReveal>
-              <div className="space-y-4 max-w-xl text-sm sm:text-base leading-relaxed text-neutral-300">
+              <div className="space-y-4 max-w-xl text-sm sm:text-base leading-relaxed text-stone-700">
                 <p>
                   {t(
                     <>
-                      Cada pieza <strong className="text-white font-semibold">1 of 1</strong>{' '}
+                      Cada pieza <strong className="text-[#111111] font-semibold">1 of 1</strong>{' '}
                       se interviene una sola vez: desgastes, parches y acolchados nacen del{' '}
-                      <strong className="text-white font-semibold">gesto en mesa</strong> y
+                      <strong className="text-[#111111] font-semibold">gesto en mesa</strong> y
                       los retales del día.
                     </>,
                     <>
-                      Each <strong className="text-white font-semibold">1 of 1</strong>{' '}
+                      Each <strong className="text-[#111111] font-semibold">1 of 1</strong>{' '}
                       piece is intervened once: distressing, patches, and quilting follow
-                      the <strong className="text-white font-semibold">table gesture</strong>{' '}
+                      the <strong className="text-[#111111] font-semibold">table gesture</strong>{' '}
                       and day&apos;s offcuts.
                     </>
                   )}
@@ -377,22 +377,22 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
                   {t(
                     <>
                       El catálogo se produce en{' '}
-                      <strong className="text-white font-semibold">
+                      <strong className="text-[#111111] font-semibold">
                         micro-series controladas
                       </strong>{' '}
                       con patronaje propio y{' '}
-                      <strong className="text-white font-semibold">
+                      <strong className="text-[#111111] font-semibold">
                         cero sobreproducción
                       </strong>
                       .
                     </>,
                     <>
                       Catalog pieces run in{' '}
-                      <strong className="text-white font-semibold">
+                      <strong className="text-[#111111] font-semibold">
                         controlled micro-batches
                       </strong>{' '}
                       using in-house patterns and{' '}
-                      <strong className="text-white font-semibold">
+                      <strong className="text-[#111111] font-semibold">
                         zero overproduction
                       </strong>
                       .
@@ -403,41 +403,41 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
             </div>
 
             <div className="lg:col-span-6 flex justify-start lg:justify-end">
-              <div className="w-full max-w-md border border-white/25 p-6 sm:p-8 bg-neutral-950">
-                <PatternDraftSketch surface="dark" className="w-full h-auto" />
+              <div className="w-full max-w-md border border-[#111111]/25 p-6 sm:p-8 bg-[#FAF8F4]">
+                <PatternDraftSketch surface="light" className="w-full h-auto" />
               </div>
             </div>
           </div>
 
-          <StitchRuleDivider surface="dark" />
+          <StitchRuleDivider surface="light" />
 
           {/* Materials & Construction Pillars */}
           <div className="space-y-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-neutral-400">
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-stone-600">
                   {t('Materia prima y construcción', 'Raw materials & construction')}
                 </p>
-                <h3 className="mt-2 font-display uppercase text-2xl sm:text-3xl text-white tracking-tight">
+                <h3 className="mt-2 font-display uppercase text-2xl sm:text-3xl text-[#111111] tracking-tight">
                   {t('Materiales de taller', 'Atelier Materials')}
                 </h3>
               </div>
               <TailorShearsSketch
-                surface="dark"
+                surface="light"
                 className="hidden sm:block w-44 h-auto opacity-75"
               />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
               {materialPillars.map((pillar) => (
                 <div
                   key={pillar.title}
-                  className="border border-white/25 p-7 sm:p-8 bg-black flex flex-col justify-between gap-5 hover:border-white transition-colors duration-200"
+                  className="border border-[#111111]/20 p-7 sm:p-8 bg-[#FAF8F4] flex flex-col justify-between gap-5 hover:border-[#111111] transition-colors duration-200"
                 >
                   <h4 className="font-mono text-xs font-bold uppercase tracking-widest text-[#E60000]">
                     {pillar.title}
                   </h4>
-                  <p className="text-sm sm:text-base leading-relaxed text-neutral-300">
+                  <p className="text-sm sm:text-base leading-relaxed text-stone-700">
                     {pillar.detail}
                   </p>
                 </div>
@@ -447,10 +447,10 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
         </div>
       </section>
 
-      {/* 3. Black & White Contact Sheet (Tira de Proceso) on White */}
+      {/* 3. Black & White Contact Sheet (Tira de Proceso) on Raw Cream */}
       <section
         data-surface="light"
-        className="relative bg-white text-black border-b border-black"
+        className="relative bg-[#F4F1EA] text-[#111111] border-b border-[#111111]/25"
       >
         <div className="w-full px-6 sm:px-10 lg:px-16 py-20 sm:py-24 lg:py-32">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12">
@@ -460,7 +460,7 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
               </p>
               <BrutalistReveal>
                 <h2 className="mt-3 uppercase leading-[0.95] tracking-[-0.02em] text-3xl sm:text-4xl lg:text-5xl">
-                  <span className="font-display font-extrabold text-black">
+                  <span className="font-display font-extrabold text-[#111111]">
                     {t('Proceso ', 'Workshop ')}
                   </span>
                   <span className="font-condensed font-black uw-text-stroke-black">
@@ -468,16 +468,16 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
                   </span>
                 </h2>
               </BrutalistReveal>
-              <p className="mt-4 text-sm sm:text-base text-neutral-800 leading-relaxed">
+              <p className="mt-4 text-sm sm:text-base text-stone-700 leading-relaxed">
                 {t(
                   <>
-                    Del <strong className="font-semibold text-black">papel kraft</strong> a
-                    la <strong className="font-semibold text-black">prenda numerada</strong>
+                    Del <strong className="font-semibold text-[#111111]">papel kraft</strong> a
+                    la <strong className="font-semibold text-[#111111]">prenda numerada</strong>
                     : cuatro fases clave en taller.
                   </>,
                   <>
-                    From <strong className="font-semibold text-black">kraft paper</strong> to{' '}
-                    <strong className="font-semibold text-black">numbered garment</strong>:
+                    From <strong className="font-semibold text-[#111111]">kraft paper</strong> to{' '}
+                    <strong className="font-semibold text-[#111111]">numbered garment</strong>:
                     four core workshop stages.
                   </>
                 )}
@@ -487,23 +487,26 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
             <CircularAtelierStamp className="hidden sm:block w-24 h-24 lg:w-28 lg:h-28 -rotate-12 shrink-0" />
           </div>
 
-          {/* Analog Film Contact Sheet Container */}
-          <div className="border border-black bg-black text-white">
+          {/* Analog 35mm Film Contact Sheet Container */}
+          <div
+            data-surface="dark"
+            className="border border-[#111111] bg-[#161616] text-[#FAF8F4]"
+          >
             {/* Top film strip metadata bar */}
-            <div className="px-5 py-2.5 border-b border-white/25 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-400">
+            <div className="px-5 py-2.5 border-b border-white/20 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-400">
               <span>UW-400 B&amp;W / CONTACT SHEET</span>
               <span className="text-[#E60000] font-bold">ATELIER MADRID</span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-white/20 gap-[1px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-white/15 gap-[1px]">
               {contactSheetFrames.map((frame) => (
-                <figure key={frame.code} className="bg-black p-4 sm:p-5 flex flex-col gap-4">
+                <figure key={frame.code} className="bg-[#161616] p-4 sm:p-5 flex flex-col gap-4">
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-400 tabular-nums">
                     <span className="text-[#E60000] font-bold">{frame.code}</span>
                     <span>35MM</span>
                   </div>
 
-                  <div className="aspect-[4/3] w-full overflow-hidden border border-white/25 bg-neutral-900">
+                  <div className="aspect-[4/3] w-full overflow-hidden border border-white/20 bg-neutral-900">
                     <EditorialImage
                       src={frame.src}
                       alt={frame.alt}
@@ -532,19 +535,19 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
           </div>
 
           {/* Spacious Editorial Footer Actions */}
-          <div className="mt-16 pt-12 border-t border-black flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <p className="max-w-xl text-sm sm:text-base text-neutral-800 leading-relaxed">
+          <div className="mt-16 pt-12 border-t border-[#111111]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <p className="max-w-xl text-sm sm:text-base text-stone-700 leading-relaxed">
               {t(
                 <>
                   ¿Quieres ver las piezas disponibles o encargar una{' '}
-                  <strong className="font-semibold text-black">
+                  <strong className="font-semibold text-[#111111]">
                     intervención a medida
                   </strong>
                   ?
                 </>,
                 <>
                   Want to explore available garments or commission a{' '}
-                  <strong className="font-semibold text-black">
+                  <strong className="font-semibold text-[#111111]">
                     bespoke textile intervention
                   </strong>
                   ?
@@ -555,7 +558,7 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('tienda', 'catalogo')}
-                className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 h-11 px-6 bg-[#E60000] text-white font-mono text-xs font-bold uppercase tracking-wider border border-[#E60000] hover:border-black transition-colors duration-150 whitespace-nowrap"
+                className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 h-11 px-6 bg-[#E60000] text-white font-mono text-xs font-bold uppercase tracking-wider border border-[#E60000] hover:border-[#111111] transition-colors duration-150 whitespace-nowrap"
               >
                 <MaterialSymbol name="checkroom" className="w-4 h-4 shrink-0" />
                 <span>{t('Explorar tienda', 'Explore store')}</span>
@@ -563,7 +566,7 @@ export function ProjectView({ onNavigate }: ProjectViewProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('sobre-mi')}
-                className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 h-11 px-6 bg-white text-black hover:text-white font-mono text-xs uppercase tracking-wider border border-black transition-colors duration-150 whitespace-nowrap"
+                className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 h-11 px-6 bg-[#FAF8F4] text-[#111111] hover:text-white font-mono text-xs uppercase tracking-wider border border-[#111111] transition-colors duration-150 whitespace-nowrap"
               >
                 <MaterialSymbol name="person" className="w-4 h-4 shrink-0" />
                 <span>{t('Ver expediente', 'View dossier')}</span>

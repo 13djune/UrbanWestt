@@ -432,7 +432,7 @@ export function CustomOrderSection() {
     <section
       id="custom"
       data-surface="light"
-      className="scroll-mt-16 bg-white text-black border-b border-black"
+      className="scroll-mt-16 bg-[#FAF8F4] text-[#111111] border-b border-[#111111]/25"
     >
       <SectionDivider
         title={t('Pedidos Custom', 'Custom Orders')}
@@ -441,13 +441,13 @@ export function CustomOrderSection() {
       />
 
       <div className="w-full">
-        <div className="px-6 sm:px-10 lg:px-16 pt-16 sm:pt-24 lg:pt-28 pb-10 sm:pb-12 border-b border-black flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="px-6 sm:px-10 lg:px-16 pt-16 sm:pt-20 lg:pt-24 pb-10 sm:pb-12 border-b border-[#111111]/20 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
             <div className="mb-2 flex items-center gap-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E60000] font-bold">
-                {t('HOJA DE TALLER // 1 OF 1', 'WORKSHOP SHEET // 1 OF 1')}
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E60000] font-bold">
+                {t('Hoja de taller / 1 of 1', 'Workshop sheet / 1 of 1')}
               </span>
-              <span className="font-hand text-xl text-neutral-700">
+              <span className="font-hand text-xl text-stone-600">
                 {t('Presupuesto a medida sin compromiso', 'Tailored quote with no obligation')}
               </span>
             </div>
@@ -501,9 +501,9 @@ export function CustomOrderSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Left column: Interactive workshop order form (scrollable as usual) */}
-          <div className="lg:col-span-7 px-6 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20 border-b lg:border-b-0 lg:border-r border-black">
+          <div className="lg:col-span-7 px-6 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-20 border-b lg:border-b-0 lg:border-r border-[#111111]/20">
             {submittedResult ? (
-              <div className="border border-black p-6 sm:p-8 space-y-5 bg-white shadow-[6px_6px_0px_#E60000]">
+              <div className="border border-[#111111]/35 p-6 sm:p-8 space-y-5 bg-[#FFFDF9] shadow-[4px_4px_0px_rgba(17,17,17,0.12)]">
                 <div className="border-b border-black pb-4 flex flex-wrap items-center justify-between gap-4">
                   <h3 className="font-display uppercase text-2xl text-black">
                     {t('Resumen de pedido enviado', 'Order summary submitted')}
@@ -656,10 +656,10 @@ export function CustomOrderSection() {
                         if (errorMessage) setErrorMessage('');
                       }}
                       placeholder={t('Nombre y apellidos', 'First and last name')}
-                      className={`w-full h-11 px-3.5 text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none ${
+                      className={`w-full h-11 px-3.5 text-[#111111] border font-mono text-sm placeholder:text-stone-400 transition-colors duration-150 focus:outline-none ${
                         visibleNameError
                           ? 'border-[#E60000] bg-[#E60000]/[0.03] shadow-[2px_2px_0px_#E60000] focus:border-[#E60000]'
-                          : 'border-black bg-white focus:border-[#E60000]'
+                          : 'border-[#111111]/30 bg-white focus:border-[#111111]'
                       }`}
                     />
                     <FieldError id="custom-name-error" message={visibleNameError} />
@@ -700,10 +700,10 @@ export function CustomOrderSection() {
                         if (errorMessage) setErrorMessage('');
                       }}
                       placeholder={t('nombre@correo.com', 'name@email.com')}
-                      className={`w-full h-11 px-3.5 text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none ${
+                      className={`w-full h-11 px-3.5 text-[#111111] border font-mono text-sm placeholder:text-stone-400 transition-colors duration-150 focus:outline-none ${
                         visibleEmailError
                           ? 'border-[#E60000] bg-[#E60000]/[0.03] shadow-[2px_2px_0px_#E60000] focus:border-[#E60000]'
-                          : 'border-black bg-white focus:border-[#E60000]'
+                          : 'border-[#111111]/30 bg-white focus:border-[#111111]'
                       }`}
                     />
                     <FieldError id="custom-email-error" message={visibleEmailError} />
@@ -725,7 +725,7 @@ export function CustomOrderSection() {
                       value={form.instagram}
                       onChange={(e) => setForm({ ...form, instagram: e.target.value })}
                       placeholder={t('@tu_usuario', '@your_handle')}
-                      className="w-full h-11 px-3.5 bg-white text-black border border-black font-mono text-sm placeholder:text-neutral-400 focus:border-[#E60000]"
+                      className="w-full h-11 px-3.5 bg-white text-[#111111] border border-[#111111]/30 font-mono text-sm placeholder:text-stone-400 focus:border-[#111111] focus:outline-none"
                     />
                   </div>
 
@@ -741,7 +741,7 @@ export function CustomOrderSection() {
                       name="size"
                       value={form.size}
                       onChange={(e) => setForm({ ...form, size: e.target.value })}
-                      className="w-full h-11 px-3.5 bg-white text-black border border-black font-mono text-sm focus:border-[#E60000]"
+                      className="w-full h-11 px-3.5 bg-white text-[#111111] border border-[#111111]/30 font-mono text-sm focus:border-[#111111] focus:outline-none"
                     >
                       {SIZE_OPTIONS.map((sz) => (
                         <option key={sz} value={sz}>
@@ -792,10 +792,10 @@ export function CustomOrderSection() {
                       'Calle, número, CP y ciudad',
                       'Street, number, zip & city'
                     )}
-                    className={`w-full h-11 px-3.5 text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none ${
+                    className={`w-full h-11 px-3.5 text-[#111111] border font-mono text-sm placeholder:text-stone-400 transition-colors duration-150 focus:outline-none ${
                       visibleAddressError
                         ? 'border-[#E60000] bg-[#E60000]/[0.03] shadow-[2px_2px_0px_#E60000] focus:border-[#E60000]'
-                        : 'border-black bg-white focus:border-[#E60000]'
+                        : 'border-[#111111]/30 bg-white focus:border-[#111111]'
                     }`}
                   />
                   <FieldError id="custom-address-error" message={visibleAddressError} />
@@ -819,8 +819,8 @@ export function CustomOrderSection() {
                           onClick={() => setForm({ ...form, baseGarment: garment })}
                           className={`min-h-[42px] px-4 py-2 inline-flex items-center justify-center font-mono text-xs uppercase tracking-wider border cursor-pointer select-none transition-all duration-150 active:scale-[0.95] active:translate-y-[1px] whitespace-nowrap ${
                             selected
-                              ? 'bg-black text-white border-black'
-                              : 'bg-white text-black border-black hover:bg-black hover:text-white'
+                              ? 'bg-[#111111] text-[#FAF8F4] border-[#111111]'
+                              : 'bg-white text-[#111111] border-[#111111]/30 hover:border-[#111111] hover:bg-[#EAE5DA]'
                           }`}
                         >
                           <span className="pointer-events-none">
@@ -871,8 +871,8 @@ export function CustomOrderSection() {
                             active
                               ? 'bg-[#E60000] text-white border-[#E60000]'
                               : visibleInterventionsError
-                              ? 'bg-white text-black border-[#E60000] hover:bg-black hover:text-white hover:border-black'
-                              : 'bg-white text-black border-black hover:bg-black hover:text-white'
+                              ? 'bg-white text-[#111111] border-[#E60000] hover:bg-[#111111] hover:text-white hover:border-[#111111]'
+                              : 'bg-white text-[#111111] border-[#111111]/30 hover:border-[#111111] hover:bg-[#EAE5DA]'
                           }`}
                         >
                           <span className="pointer-events-none">
@@ -928,10 +928,10 @@ export function CustomOrderSection() {
                       'Colores, zonas a intervenir o si envías tu prenda.',
                       'Colors, placement zones, or if sending your own piece.'
                     )}
-                    className={`w-full p-3.5 text-black border font-mono text-sm leading-relaxed placeholder:text-neutral-400 transition-colors duration-150 resize-y focus:outline-none ${
+                    className={`w-full p-3.5 text-[#111111] border font-mono text-sm leading-relaxed placeholder:text-stone-400 transition-colors duration-150 resize-y focus:outline-none ${
                       visibleDescriptionError
                         ? 'border-[#E60000] bg-[#E60000]/[0.03] shadow-[2px_2px_0px_#E60000] focus:border-[#E60000]'
-                        : 'border-black bg-white focus:border-[#E60000]'
+                        : 'border-[#111111]/30 bg-white focus:border-[#111111]'
                     }`}
                   />
                   <FieldError
@@ -988,8 +988,8 @@ export function CustomOrderSection() {
                     onDrop={handleDrop}
                     className={`border border-dashed p-5 cursor-pointer select-none transition-colors duration-150 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                       isDragging
-                        ? 'border-[#E60000] bg-neutral-100'
-                        : 'border-black bg-white hover:bg-neutral-50'
+                        ? 'border-[#E60000] bg-[#EAE5DA]'
+                        : 'border-[#111111]/35 bg-white hover:bg-[#F4F1EA]'
                     }`}
                   >
                     <div className="space-y-1 pointer-events-none">
@@ -1110,10 +1110,10 @@ export function CustomOrderSection() {
                       'https://drive.google.com/...',
                       'https://drive.google.com/...'
                     )}
-                    className={`w-full h-11 px-3.5 text-black border font-mono text-sm placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none ${
+                    className={`w-full h-11 px-3.5 text-[#111111] border font-mono text-sm placeholder:text-stone-400 transition-colors duration-150 focus:outline-none ${
                       visibleRefUrlError
                         ? 'border-[#E60000] bg-[#E60000]/[0.03] shadow-[2px_2px_0px_#E60000] focus:border-[#E60000]'
-                        : 'border-black bg-white focus:border-[#E60000]'
+                        : 'border-[#111111]/30 bg-white focus:border-[#111111]'
                     }`}
                   />
                   <FieldError id="custom-ref-error" message={visibleRefUrlError} />
@@ -1154,28 +1154,28 @@ export function CustomOrderSection() {
           {/* ========================================================================= */}
           {/* Right column: Ultra-Minimalist Workshop Ticket (Fixed Size, No Scroll)    */}
           {/* ========================================================================= */}
-          <div className="lg:col-span-5 px-5 sm:px-8 lg:px-10 py-10 sm:py-12 lg:py-16 bg-neutral-100">
+          <div className="lg:col-span-5 px-5 sm:px-8 lg:px-10 py-10 sm:py-12 lg:py-16 bg-[#EAE5DA]">
             <div className="mx-auto w-full max-w-[380px] lg:sticky lg:top-20">
               {/* Fixed-height, overflow-hidden brutalist receipt block structured with strict CSS Grid */}
               <div
                 aria-label={t('Resumen del pedido en formato ticket', 'Order summary receipt ticket')}
-                className="w-full h-[468px] overflow-hidden bg-white text-black border border-black shadow-[6px_6px_0px_#000000] font-mono grid grid-rows-[auto_1fr_auto] select-none"
+                className="w-full h-[468px] overflow-hidden bg-[#FFFDF9] text-[#111111] border border-[#111111]/80 shadow-[4px_4px_0px_rgba(17,17,17,0.14)] font-mono grid grid-rows-[auto_1fr_auto] select-none"
               >
                 {/* ROW 1: Top SVG dotted perforation border + Strict CSS Grid Header */}
-                <div className="bg-white overflow-hidden">
+                <div className="bg-[#FFFDF9] overflow-hidden">
                   <svg
                     viewBox="0 0 380 10"
                     preserveAspectRatio="none"
                     aria-hidden="true"
                     className="block w-full h-[10px]"
                   >
-                    <rect x="0" y="0" width="380" height="10" fill="#FAFAFA" />
+                    <rect x="0" y="0" width="380" height="10" fill="#F4F1EA" />
                     <line
                       x1="8"
                       y1="5"
                       x2="372"
                       y2="5"
-                      stroke="#000000"
+                      stroke="#111111"
                       strokeWidth="3"
                       strokeDasharray="1 8"
                       strokeLinecap="round"
@@ -1225,7 +1225,7 @@ export function CustomOrderSection() {
                 {/* ROW 2: Strict CSS Grid Monospace Data Matrix (Fixed Tracks, Zero Scroll, Overflow Hidden) */}
                 <div className="px-5 py-1.5 overflow-hidden grid grid-rows-[44px_1fr] gap-1">
                   {/* Top 2-column primary garment & size grid */}
-                  <div className="grid grid-cols-[1fr_92px] border border-black bg-neutral-50 divide-x divide-black overflow-hidden">
+                  <div className="grid grid-cols-[1fr_92px] border border-[#111111]/60 bg-[#F4F1EA] divide-x divide-[#111111]/50 overflow-hidden">
                     <div className="px-2.5 py-1 grid grid-rows-[auto_1fr] items-center overflow-hidden">
                       <span className="text-[9px] uppercase tracking-widest text-neutral-500 truncate">
                         {t('PRENDA BASE', 'BASE GARMENT')}
@@ -1391,7 +1391,7 @@ export function CustomOrderSection() {
                 </div>
 
                 {/* ROW 3: Bottom Receipt Totals Grid + Barcode + SVG Dotted Border */}
-                <div className="bg-neutral-50 overflow-hidden">
+                <div className="bg-[#F4F1EA] overflow-hidden">
                   {/* SVG Dotted Horizontal Rule */}
                   <svg
                     viewBox="0 0 380 4"
@@ -1489,13 +1489,13 @@ export function CustomOrderSection() {
                     aria-hidden="true"
                     className="block w-full h-[10px]"
                   >
-                    <rect x="0" y="0" width="380" height="10" fill="#FAFAFA" />
+                    <rect x="0" y="0" width="380" height="10" fill="#F4F1EA" />
                     <line
                       x1="8"
                       y1="5"
                       x2="372"
                       y2="5"
-                      stroke="#000000"
+                      stroke="#111111"
                       strokeWidth="3"
                       strokeDasharray="1 8"
                       strokeLinecap="round"

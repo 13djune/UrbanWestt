@@ -137,7 +137,7 @@ export function NeedleCursor() {
     let lastY = height * 0.5;
     let lastTarget: EventTarget | null = null;
     let isInteractive = false;
-    let isLightSurface = false;
+    let isLightSurface = true;
     let lastScrollCheck = 0;
     let scrollCheckRaf = 0;
 
@@ -148,13 +148,13 @@ export function NeedleCursor() {
 
       if (!(target instanceof Element)) {
         isInteractive = false;
-        isLightSurface = false;
+        isLightSurface = true;
         return;
       }
 
       isInteractive = Boolean(target.closest(INTERACTIVE_SELECTOR));
       const surfaceEl = target.closest('[data-surface]');
-      isLightSurface = surfaceEl?.getAttribute('data-surface') === 'light';
+      isLightSurface = surfaceEl?.getAttribute('data-surface') !== 'dark';
     };
 
     const handleResize = () => {

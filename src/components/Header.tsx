@@ -67,19 +67,19 @@ export function Header({
 
   return (
     <header
-      data-surface="dark"
-      className="fixed top-0 inset-x-0 z-40 bg-black text-white border-b border-white/25"
+      data-surface="light"
+      className="fixed top-0 inset-x-0 z-40 bg-[#F4F1EA]/95 backdrop-blur-sm text-[#111111] border-b border-[#111111]/25"
     >
       <div className="w-full h-16 px-4 sm:px-10 lg:px-14 flex items-center justify-between gap-4 sm:gap-8">
-        {/* Zone 1: Authentic white liquid URBAN WEST brand mark */}
+        {/* Zone 1: Authentic black liquid URBAN WEST brand mark */}
         <button
           type="button"
           onClick={() => handleSelectView('tienda')}
           aria-label={t('URBAN_WESTT Tienda Inicio', 'URBAN_WESTT Store Home')}
-          className="h-full px-2 -ml-2 inline-flex items-center justify-center shrink-0 cursor-pointer select-none transition-opacity duration-150 hover:opacity-80"
+          className="h-full px-2 -ml-2 inline-flex items-center justify-center shrink-0 cursor-pointer select-none transition-opacity duration-150 hover:opacity-75"
         >
           <img
-            src={BRAND_ASSETS.logoWhite}
+            src={BRAND_ASSETS.logoBlack}
             alt="URBAN WEST"
             loading="eager"
             decoding="async"
@@ -92,7 +92,7 @@ export function Header({
         {/* Zone 2: Clean 3-view single-line editorial navigation with full-height clickable area */}
         <nav
           aria-label={t('Navegación principal', 'Main navigation')}
-          className="hidden md:flex items-stretch h-full gap-1 lg:gap-2 text-sm font-medium text-white"
+          className="hidden md:flex items-stretch h-full gap-1 lg:gap-2 text-sm font-medium text-[#111111]"
         >
           {navViews.map((view) => {
             const isActive = activeView === view.id;
@@ -104,8 +104,8 @@ export function Header({
                 onClick={() => handleSelectView(view.id)}
                 className={`group relative h-full px-4 lg:px-6 inline-flex items-center justify-center whitespace-nowrap shrink-0 cursor-pointer select-none font-mono text-xs uppercase tracking-[0.14em] transition-colors duration-150 ${
                   isActive
-                    ? 'text-white font-bold'
-                    : 'text-neutral-300 hover:text-white hover:bg-white/5'
+                    ? 'text-[#111111] font-bold'
+                    : 'text-stone-600 hover:text-[#111111] hover:bg-[#111111]/[0.04]'
                 }`}
               >
                 <span className="relative py-1.5 pointer-events-none">
@@ -128,7 +128,7 @@ export function Header({
           <div
             role="group"
             aria-label={t('Selector de idioma', 'Language selector')}
-            className="inline-flex items-stretch h-10 border border-white/60 bg-black font-mono text-xs uppercase tracking-wider shrink-0"
+            className="inline-flex items-stretch h-10 border border-[#111111]/35 bg-[#FAF8F4] font-mono text-xs uppercase tracking-wider shrink-0"
           >
             <button
               type="button"
@@ -137,8 +137,8 @@ export function Header({
               aria-label={t('Español (cambiar idioma)', 'Spanish (switch language)')}
               className={`h-full min-w-[44px] px-3.5 inline-flex items-center justify-center font-bold cursor-pointer select-none transition-colors duration-150 ${
                 lang === 'es'
-                  ? 'bg-[#E60000] text-white'
-                  : 'bg-black text-neutral-300 hover:bg-white/15 hover:text-white'
+                  ? 'bg-[#111111] text-[#FAF8F4]'
+                  : 'bg-transparent text-stone-600 hover:bg-[#EAE5DA] hover:text-[#111111]'
               }`}
             >
               <span className="pointer-events-none">ES</span>
@@ -148,10 +148,10 @@ export function Header({
               onClick={() => setLang(lang === 'en' ? 'es' : 'en')}
               aria-pressed={lang === 'en'}
               aria-label={t('Inglés (cambiar idioma)', 'English (switch language)')}
-              className={`h-full min-w-[44px] px-3.5 inline-flex items-center justify-center font-bold border-l border-white/40 cursor-pointer select-none transition-colors duration-150 ${
+              className={`h-full min-w-[44px] px-3.5 inline-flex items-center justify-center font-bold border-l border-[#111111]/25 cursor-pointer select-none transition-colors duration-150 ${
                 lang === 'en'
-                  ? 'bg-[#E60000] text-white'
-                  : 'bg-black text-neutral-300 hover:bg-white/15 hover:text-white'
+                  ? 'bg-[#111111] text-[#FAF8F4]'
+                  : 'bg-transparent text-stone-600 hover:bg-[#EAE5DA] hover:text-[#111111]'
               }`}
             >
               <span className="pointer-events-none">EN</span>
@@ -171,7 +171,7 @@ export function Header({
                 ? t('Cerrar menú', 'Close menu')
                 : t('Abrir menú de navegación', 'Open navigation menu')
             }
-            className="md:hidden inline-flex items-center justify-center gap-1.5 h-10 px-3.5 border border-white/50 font-mono text-xs uppercase text-white hover:bg-white hover:text-black cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0"
+            className="md:hidden inline-flex items-center justify-center gap-1.5 h-10 px-3.5 border border-[#111111]/40 bg-[#FAF8F4] font-mono text-xs uppercase text-[#111111] hover:bg-[#111111] hover:text-[#FAF8F4] cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0"
           >
             <MaterialSymbol
               name={mobileMenuOpen ? 'close' : 'menu'}
@@ -185,7 +185,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenCart}
-            className="uw-btn-slide uw-btn-slide-white inline-flex items-center justify-center gap-2 h-10 px-4 sm:px-5 border border-white bg-black text-white hover:text-black font-mono text-xs uppercase tracking-wider cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0 tabular-nums"
+            className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 h-10 px-4 sm:px-5 border border-[#111111] bg-[#FAF8F4] text-[#111111] hover:text-[#FAF8F4] font-mono text-xs uppercase tracking-wider cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0 tabular-nums"
           >
             <MaterialSymbol
               name="shopping_bag"
@@ -209,7 +209,7 @@ export function Header({
       {mobileMenuOpen && (
         <nav
           aria-label={t('Navegación móvil', 'Mobile navigation')}
-          className="md:hidden bg-black border-t border-white/25 px-5 py-4 flex flex-col gap-1 font-mono text-sm uppercase"
+          className="md:hidden bg-[#F4F1EA] border-t border-[#111111]/20 px-5 py-4 flex flex-col gap-1 font-mono text-sm uppercase"
         >
           {navViews.map((view) => {
             const isActive = activeView === view.id;
@@ -219,10 +219,10 @@ export function Header({
                 type="button"
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => handleSelectView(view.id)}
-                className={`w-full min-h-[48px] px-3 py-3 text-left border-b border-white/15 flex items-center justify-between cursor-pointer select-none transition-colors duration-150 ${
+                className={`w-full min-h-[48px] px-3 py-3 text-left border-b border-[#111111]/15 flex items-center justify-between cursor-pointer select-none transition-colors duration-150 ${
                   isActive
-                    ? 'text-[#E60000] font-bold bg-white/5'
-                    : 'text-white hover:text-[#E60000] hover:bg-white/5'
+                    ? 'text-[#E60000] font-bold bg-[#EAE5DA]/70'
+                    : 'text-[#111111] hover:text-[#E60000] hover:bg-[#EAE5DA]/50'
                 }`}
               >
                 <span className="pointer-events-none">{view.label}</span>

@@ -178,7 +178,10 @@ function AppContent() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-black text-white flex flex-col">
+      <div
+        data-surface="light"
+        className="min-h-screen bg-[#F4F1EA] text-[#111111] flex flex-col"
+      >
         <NeedleCursor />
 
         <Header

@@ -158,7 +158,7 @@ export function FaqSection() {
     <section
       id="faqs"
       data-surface="light"
-      className="scroll-mt-16 bg-white text-black border-b border-black"
+      className="scroll-mt-16 bg-[#F4F1EA] text-[#111111] border-b border-[#111111]/25"
     >
       <SectionDivider
         title="FAQs"
@@ -168,34 +168,34 @@ export function FaqSection() {
 
       <div className="w-full grid grid-cols-1 lg:grid-cols-12">
         {/* Left header column */}
-        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-black flex flex-col justify-between">
+        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#111111]/20 flex flex-col justify-between">
           <div className="px-6 sm:px-10 lg:px-16 py-14 sm:py-20 lg:py-24">
             <span className="font-hand text-2xl text-[#E60000] block mb-1">
               {t('Guía rápida de taller', 'Quick atelier guide')}
             </span>
             <BrutalistReveal>
               <h2 className="uppercase leading-[0.92] tracking-[-0.02em] text-3xl sm:text-5xl">
-                <span className="font-display font-extrabold text-black">FAQs </span>
+                <span className="font-display font-extrabold text-[#111111]">FAQs </span>
                 <span className="font-condensed font-black uw-text-stroke-black">
                   INFO
                 </span>
               </h2>
             </BrutalistReveal>
-            <p className="mt-4 text-sm sm:text-base text-neutral-800 leading-relaxed max-w-xs">
+            <p className="mt-4 text-sm sm:text-base text-stone-700 leading-relaxed max-w-xs">
               {t(
                 <>
                   Respuestas rápidas sobre{' '}
-                  <strong className="font-semibold text-black">tallas</strong>,{' '}
-                  <strong className="font-semibold text-black">custom</strong>,{' '}
-                  <strong className="font-semibold text-black">envíos</strong> y{' '}
-                  <strong className="font-semibold text-black">cuidado textil</strong>.
+                  <strong className="font-semibold text-[#111111]">tallas</strong>,{' '}
+                  <strong className="font-semibold text-[#111111]">custom</strong>,{' '}
+                  <strong className="font-semibold text-[#111111]">envíos</strong> y{' '}
+                  <strong className="font-semibold text-[#111111]">cuidado textil</strong>.
                 </>,
                 <>
                   Quick answers on{' '}
-                  <strong className="font-semibold text-black">sizing</strong>,{' '}
-                  <strong className="font-semibold text-black">custom orders</strong>,{' '}
-                  <strong className="font-semibold text-black">shipping</strong>, and{' '}
-                  <strong className="font-semibold text-black">care</strong>.
+                  <strong className="font-semibold text-[#111111]">sizing</strong>,{' '}
+                  <strong className="font-semibold text-[#111111]">custom orders</strong>,{' '}
+                  <strong className="font-semibold text-[#111111]">shipping</strong>, and{' '}
+                  <strong className="font-semibold text-[#111111]">care</strong>.
                 </>
               )}
             </p>
@@ -204,12 +204,12 @@ export function FaqSection() {
           <div>
             <StitchRuleDivider surface="light" />
             <div className="px-6 sm:px-10 lg:px-16 py-8 sm:py-10 flex items-center justify-between lg:flex-col lg:items-start gap-4">
-              <p className="font-mono text-xs uppercase tracking-wider text-neutral-600">
+              <p className="font-mono text-xs uppercase tracking-wider text-stone-600">
                 {t('¿Tienes otra consulta?', 'Have another question?')}
               </p>
               <a
                 href="mailto:urbanwesttcomunity@gmail.com"
-                className="uw-btn-slide uw-btn-slide-red inline-flex items-center justify-center gap-2 h-11 px-5 bg-black text-white font-mono text-xs uppercase tracking-wider border border-black hover:border-[#E60000] transition-colors duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap shrink-0"
+                className="uw-btn-slide uw-btn-slide-red inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#111111] text-[#FAF8F4] font-mono text-xs uppercase tracking-wider border border-[#111111] hover:border-[#E60000] transition-colors duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap shrink-0"
               >
                 <MaterialSymbol name="mail" className="w-4 h-4 shrink-0" />
                 <span>{t('Escribir al taller', 'Email the atelier')}</span>
@@ -219,29 +219,29 @@ export function FaqSection() {
         </div>
 
         {/* Right accordion list — flush top-to-bottom brutalist grid with zero vertical gaps */}
-        <div className="lg:col-span-8 divide-y divide-black flex flex-col">
+        <div className="lg:col-span-8 divide-y divide-[#111111]/20 flex flex-col">
           {FAQ_ITEMS.map((item) => {
             const isOpen = openId === item.id;
             return (
               <div
                 key={item.id}
-                className="bg-white flex-1 flex flex-col justify-center"
+                className="bg-[#FAF8F4] flex-1 flex flex-col justify-center"
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${item.id}`}
                   onClick={() => toggleItem(item.id)}
-                  className="w-full flex-1 px-6 sm:px-10 lg:px-14 py-6 sm:py-7 flex items-center justify-between gap-4 sm:gap-6 text-left cursor-pointer select-none transition-colors duration-150 hover:bg-neutral-100"
+                  className="w-full flex-1 px-6 sm:px-10 lg:px-14 py-6 sm:py-7 flex items-center justify-between gap-4 sm:gap-6 text-left cursor-pointer select-none transition-colors duration-150 hover:bg-[#EAE5DA]/60"
                 >
-                  <span className="font-display text-sm sm:text-base font-bold text-black leading-snug pointer-events-none">
+                  <span className="font-display text-sm sm:text-base font-bold text-[#111111] leading-snug pointer-events-none">
                     {t(item.questionEs, item.questionEn)}
                   </span>
                   <span
-                    className={`w-8 h-8 border border-black inline-flex items-center justify-center shrink-0 pointer-events-none transition-colors duration-150 ${
+                    className={`w-8 h-8 border inline-flex items-center justify-center shrink-0 pointer-events-none transition-colors duration-150 ${
                       isOpen
                         ? 'bg-[#E60000] border-[#E60000] text-white'
-                        : 'bg-white text-black'
+                        : 'bg-[#FAF8F4] border-[#111111]/40 text-[#111111]'
                     }`}
                   >
                     <MaterialSymbol
@@ -261,7 +261,7 @@ export function FaqSection() {
                       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 sm:px-10 lg:px-14 pb-6 pt-0.5 text-sm sm:text-base text-neutral-800 leading-relaxed max-w-3xl">
+                      <div className="px-6 sm:px-10 lg:px-14 pb-6 pt-0.5 text-sm sm:text-base text-stone-700 leading-relaxed max-w-3xl">
                         {t(item.answerEs, item.answerEn)}
                       </div>
                     </motion.div>

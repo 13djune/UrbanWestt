@@ -113,7 +113,7 @@ function CatalogProductCard({ product, onSelect }: CatalogProductCardProps) {
         }
       }}
       onFocus={triggerSecondaryLoad}
-      className="uw-lazy-card group relative bg-black border border-white/25 flex flex-col justify-between cursor-pointer transition-colors duration-200 hover:border-white"
+      className="uw-lazy-card group relative bg-[#FAF8F4] border border-[#111111]/20 flex flex-col justify-between cursor-pointer transition-colors duration-200 hover:border-[#111111]"
     >
       <button
         type="button"
@@ -125,7 +125,7 @@ function CatalogProductCard({ product, onSelect }: CatalogProductCardProps) {
         className="w-full text-left flex flex-col flex-1 focus-visible:outline-2 focus-visible:outline-[#E60000]"
       >
         {/* Pure white 1:1 studio stage with native lazy-loaded product photography */}
-        <div className="relative aspect-square w-full overflow-hidden bg-neutral-100 border-b border-white/25">
+        <div className="relative aspect-square w-full overflow-hidden bg-white border-b border-[#111111]/15">
           <div
             className={`w-full h-full bg-white transition-[transform,opacity] duration-300 ease-out ${
               product.secondaryImage
@@ -158,36 +158,36 @@ function CatalogProductCard({ product, onSelect }: CatalogProductCardProps) {
           )}
 
           {product.isOneOfOne && (
-            <span className="absolute top-0 left-0 z-10 bg-[#E60000] text-white font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-widest px-2.5 py-1 border-r border-b border-black">
+            <span className="absolute top-0 left-0 z-10 bg-[#E60000] text-white font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-1">
               1 OF 1
             </span>
           )}
 
           {product.gallery.length > 1 && (
-            <span className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 bg-black/85 text-white font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 tabular-nums">
+            <span className="absolute bottom-2.5 right-2.5 z-10 inline-flex items-center gap-1 bg-[#F4F1EA]/95 border border-[#111111]/25 text-[#111111] font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 tabular-nums">
               <MaterialSymbol name="photo_library" className="w-3 h-3" />
               <span>{product.gallery.length}</span>
             </span>
           )}
         </div>
 
-        <div className="relative p-3.5 sm:p-4 flex flex-col justify-between flex-1 gap-2.5 w-full transition-colors duration-200 group-hover:bg-white group-hover:text-black">
+        <div className="relative p-3.5 sm:p-4 flex flex-col justify-between flex-1 gap-2.5 w-full transition-colors duration-200 group-hover:bg-[#EAE5DA]/65">
           <div>
-            <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-neutral-400 group-hover:text-neutral-600 transition-colors duration-200">
+            <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-stone-500">
               <span className="truncate">{localizeCategory(product.category)}</span>
               <span className="tabular-nums shrink-0">{localized.gsm}</span>
             </div>
 
-            <h3 className="mt-1 font-display text-sm sm:text-base font-bold uppercase tracking-tight text-white group-hover:text-black leading-snug transition-transform duration-200 group-hover:translate-x-1 line-clamp-1">
+            <h3 className="mt-1 font-display text-sm sm:text-base font-bold uppercase tracking-tight text-[#111111] leading-snug transition-transform duration-200 group-hover:translate-x-1 line-clamp-1">
               {localized.name}
             </h3>
           </div>
 
-          <div className="pt-2 border-t border-white/15 group-hover:border-black/25 flex items-center justify-between gap-2 font-mono text-xs transition-colors duration-200">
-            <span className="font-condensed text-lg sm:text-xl font-black tracking-wide text-white group-hover:text-black tabular-nums transition-colors duration-200 shrink-0">
+          <div className="pt-2 border-t border-[#111111]/12 flex items-center justify-between gap-2 font-mono text-xs">
+            <span className="font-condensed text-lg sm:text-xl font-black tracking-wide text-[#111111] tabular-nums shrink-0">
               {formatEur(product.priceEur)}
             </span>
-            <span className="text-[11px] uppercase tracking-wider text-neutral-400 group-hover:text-[#E60000] tabular-nums truncate transition-colors duration-200">
+            <span className="text-[11px] uppercase tracking-wider text-stone-500 group-hover:text-[#E60000] tabular-nums truncate transition-colors duration-200">
               {product.sizes.length === 1
                 ? localizeSize(product.sizes[0])
                 : product.sizes.map(localizeSize).join(' / ')}
@@ -196,7 +196,7 @@ function CatalogProductCard({ product, onSelect }: CatalogProductCardProps) {
 
           <span
             aria-hidden="true"
-            className="uw-seam-bar absolute bottom-0 left-0 right-0 h-[3px] bg-[#E60000]"
+            className="uw-seam-bar absolute bottom-0 left-0 right-0 h-[2px] bg-[#E60000]"
           />
         </div>
       </button>
@@ -226,51 +226,51 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
   return (
     <section
       id="catalogo"
-      data-surface="dark"
-      className="relative scroll-mt-16 bg-black text-white border-b border-white/25"
+      data-surface="light"
+      className="relative scroll-mt-16 bg-[#F4F1EA] text-[#111111] border-b border-[#111111]/25"
     >
       <SectionDivider
         title={t('Catálogo', 'Catalog')}
         meta={countLabel}
-        surface="dark"
+        surface="light"
       />
 
-      <div className="w-full py-10 sm:py-14 lg:py-16">
+      <div className="w-full py-12 sm:py-16 lg:py-20">
         {/* Compact catalog header & pipe-separated brutalist filter line */}
-        <div className="px-6 sm:px-10 lg:px-16 pb-6 sm:pb-8">
+        <div className="px-6 sm:px-10 lg:px-16 pb-8 sm:pb-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
               <div className="mb-1.5 flex items-center gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E60000] font-bold">
-                  {t('ARCHIVO DE PRENDAS // AW-26', 'GARMENT ARCHIVE // AW-26')}
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E60000] font-bold">
+                  {t('Archivo de prendas / AW-26', 'Garment archive / AW-26')}
                 </span>
-                <span className="font-hand text-xl text-neutral-300">
+                <span className="font-hand text-xl text-stone-600">
                   {t('Clic para zoom y medidas', 'Click for zoom & sizing')}
                 </span>
               </div>
               <BrutalistReveal>
                 <h2 className="uppercase leading-[0.92] tracking-[-0.02em] text-3xl sm:text-4xl lg:text-5xl">
-                  <span className="font-display font-extrabold text-white">
+                  <span className="font-display font-extrabold text-[#111111]">
                     {t('Catálogo', 'Catalog')}{' '}
                   </span>
-                  <span className="font-condensed font-black uw-text-stroke-white tracking-wide">
+                  <span className="font-condensed font-black uw-text-stroke-black tracking-wide">
                     {t('Taller', 'Atelier')}
                   </span>
                 </h2>
               </BrutalistReveal>
-              <p className="mt-2.5 text-xs sm:text-sm text-neutral-300 max-w-md leading-relaxed">
+              <p className="mt-2.5 text-xs sm:text-sm text-stone-600 max-w-md leading-relaxed">
                 {t(
                   <>
-                    <strong className="text-white font-semibold">Tiradas cortas</strong> y{' '}
-                    <strong className="text-white font-semibold">piezas 1 of 1</strong>.
+                    <strong className="text-[#111111] font-semibold">Tiradas cortas</strong> y{' '}
+                    <strong className="text-[#111111] font-semibold">piezas 1 of 1</strong>.
                     Pulsa una prenda para ver{' '}
-                    <strong className="text-white font-semibold">zoom y tallas</strong>.
+                    <strong className="text-[#111111] font-semibold">zoom y tallas</strong>.
                   </>,
                   <>
-                    <strong className="text-white font-semibold">Small batches</strong> &amp;{' '}
-                    <strong className="text-white font-semibold">1 of 1 pieces</strong>.
+                    <strong className="text-[#111111] font-semibold">Small batches</strong> &amp;{' '}
+                    <strong className="text-[#111111] font-semibold">1 of 1 pieces</strong>.
                     Click any piece for{' '}
-                    <strong className="text-white font-semibold">zoom &amp; sizing</strong>.
+                    <strong className="text-[#111111] font-semibold">zoom &amp; sizing</strong>.
                   </>
                 )}
               </p>
@@ -282,45 +282,32 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
                 'Filtrar catálogo por categoría',
                 'Filter catalog by category'
               )}
-              className="uw-no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 flex flex-nowrap sm:flex-wrap items-center overflow-x-auto gap-y-2 font-mono text-xs uppercase tracking-wider"
+              className="uw-no-scrollbar -mx-6 px-6 sm:mx-0 sm:px-0 flex flex-nowrap sm:flex-wrap items-center overflow-x-auto gap-1.5 font-mono text-xs uppercase tracking-wider"
             >
-              {CATALOG_CATEGORIES.map((category, idx) => {
+              {CATALOG_CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
                 const isOneOfOneTab = category === 'Piezas únicas 1 of 1';
                 const label = isOneOfOneTab ? '1 of 1' : localizeCategory(category);
-                const isCrimsonHighlighted = isActive || isOneOfOneTab;
 
                 return (
-                  <span
+                  <button
                     key={category}
-                    className="inline-flex items-center whitespace-nowrap shrink-0"
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategory(category)}
+                    className={`min-h-[40px] px-3.5 sm:px-4 inline-flex items-center justify-center font-mono text-xs uppercase tracking-wider border cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                      isActive
+                        ? isOneOfOneTab
+                          ? 'bg-[#E60000] text-white border-[#E60000] font-bold'
+                          : 'bg-[#111111] text-[#FAF8F4] border-[#111111] font-bold'
+                        : isOneOfOneTab
+                          ? 'bg-[#FAF8F4] text-[#E60000] border-[#E60000]/45 hover:bg-[#E60000] hover:text-white hover:border-[#E60000] font-semibold'
+                          : 'bg-[#FAF8F4] text-stone-700 border-[#111111]/20 hover:border-[#111111] hover:text-[#111111]'
+                    }`}
                   >
-                    {idx > 0 && (
-                      <span
-                        aria-hidden="true"
-                        className="px-1 text-white/35 select-none pointer-events-none"
-                      >
-                        |
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveCategory(category)}
-                      className={`min-h-[40px] px-3.5 sm:px-4 inline-flex items-center justify-center font-mono text-xs uppercase tracking-wider cursor-pointer select-none transition-colors duration-150 whitespace-nowrap shrink-0 ${
-                        isCrimsonHighlighted
-                          ? `bg-[#E60000] text-white font-bold ${
-                              isActive && isOneOfOneTab
-                                ? 'underline underline-offset-4'
-                                : ''
-                            }`
-                          : 'bg-transparent text-neutral-300 hover:text-white hover:bg-white/10'
-                      }`}
-                    >
-                      <span className="pointer-events-none">{label}</span>
-                    </button>
-                  </span>
+                    <span className="pointer-events-none">{label}</span>
+                  </button>
                 );
               })}
             </div>
@@ -329,7 +316,7 @@ export function CatalogSection({ products, onSelectProduct }: CatalogSectionProp
 
         {/* 2-Row Compact Grid: 4 columns on desktop (2 rows x 4 = 8 products), 2 columns on mobile/tablet */}
         <div className="px-6 sm:px-10 lg:px-16">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-7">
             {filteredProducts.map((product) => (
               <CatalogProductCard
                 key={product.id}

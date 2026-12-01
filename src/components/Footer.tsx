@@ -13,12 +13,15 @@ export function Footer({ onNavigate }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer data-surface="light" className="bg-white text-black border-t border-black">
+    <footer
+      data-surface="light"
+      className="bg-[#EAE5DA] text-[#111111] border-t border-[#111111]/25"
+    >
       <div className="w-full">
-        {/* Clean 3-column white brutalist footer divided by 1px black lines */}
-        <div className="grid grid-cols-1 md:grid-cols-3 md:divide-x divide-black border-b border-black">
+        {/* Clean 3-column warm cream brutalist footer divided by subtle 1px ink lines */}
+        <div className="grid grid-cols-1 md:grid-cols-3 md:divide-x divide-[#111111]/20">
           {/* Column 1: Logo & brand description */}
-          <div className="px-6 sm:px-10 lg:px-14 py-12 border-b md:border-b-0 border-black flex flex-col justify-between gap-5">
+          <div className="px-6 sm:px-10 lg:px-14 py-12 border-b md:border-b-0 border-[#111111]/20 flex flex-col justify-between gap-5">
             <div>
               <button
                 type="button"
@@ -38,24 +41,24 @@ export function Footer({ onNavigate }: FooterProps) {
                   className="h-16 sm:h-20 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
                 />
               </button>
-              <p className="mt-4 text-sm text-neutral-700 max-w-sm leading-relaxed">
+              <p className="mt-4 text-sm text-stone-700 max-w-sm leading-relaxed">
                 {t(
                   <>
-                    <strong className="font-semibold text-black">
+                    <strong className="font-semibold text-[#111111]">
                       Moda urbana e intervención textil
                     </strong>{' '}
                     por{' '}
-                    <strong className="font-semibold text-black">
+                    <strong className="font-semibold text-[#111111]">
                       Alba Romero Moral (Albus Westt)
                     </strong>
                     .
                   </>,
                   <>
-                    <strong className="font-semibold text-black">
+                    <strong className="font-semibold text-[#111111]">
                       Streetwear and textile intervention
                     </strong>{' '}
                     by{' '}
-                    <strong className="font-semibold text-black">
+                    <strong className="font-semibold text-[#111111]">
                       Alba Romero Moral (Albus Westt)
                     </strong>
                     .
@@ -69,14 +72,14 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Column 2: Monospace contact & social links */}
-          <div className="px-6 sm:px-10 py-12 border-b md:border-b-0 border-black font-mono text-xs space-y-2">
-            <p className="uppercase tracking-wider text-neutral-500 font-semibold pb-1">
+          <div className="px-6 sm:px-10 py-12 border-b md:border-b-0 border-[#111111]/20 font-mono text-xs space-y-2">
+            <p className="uppercase tracking-wider text-stone-600 font-semibold pb-1">
               {t('Contacto y redes', 'Contact & Social')}
             </p>
             <div>
               <a
                 href="mailto:urbanwesttcomunity@gmail.com"
-                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-black hover:text-[#E60000] hover:bg-neutral-100 cursor-pointer transition-colors duration-150 break-all"
+                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-[#111111] hover:text-[#E60000] hover:bg-[#FAF8F4]/70 cursor-pointer transition-colors duration-150 break-all"
               >
                 <MaterialSymbol
                   name="mail"
@@ -90,7 +93,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href="https://www.instagram.com/urban_westt"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-black hover:text-[#E60000] hover:bg-neutral-100 cursor-pointer transition-colors duration-150"
+                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-[#111111] hover:text-[#E60000] hover:bg-[#FAF8F4]/70 cursor-pointer transition-colors duration-150"
               >
                 <MaterialSymbol
                   name="link"
@@ -104,7 +107,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href="https://www.tiktok.com/@urban_westt"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-black hover:text-[#E60000] hover:bg-neutral-100 cursor-pointer transition-colors duration-150"
+                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-[#111111] hover:text-[#E60000] hover:bg-[#FAF8F4]/70 cursor-pointer transition-colors duration-150"
               >
                 <MaterialSymbol
                   name="link"
@@ -118,7 +121,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 href="https://www.linkedin.com/in/alba-romero-moral-257045144/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-black hover:text-[#E60000] hover:bg-neutral-100 cursor-pointer transition-colors duration-150"
+                className="w-full min-h-[40px] px-2.5 -mx-2.5 py-2 inline-flex items-center gap-2.5 text-[#111111] hover:text-[#E60000] hover:bg-[#FAF8F4]/70 cursor-pointer transition-colors duration-150"
               >
                 <MaterialSymbol
                   name="person"
@@ -134,21 +137,21 @@ export function Footer({ onNavigate }: FooterProps) {
           {/* Column 3: Monospace navigation & legal */}
           <div className="px-6 sm:px-10 py-12 font-mono text-xs flex flex-col justify-between gap-6">
             <div className="space-y-3">
-              <p className="uppercase tracking-wider text-neutral-500 font-semibold">
+              <p className="uppercase tracking-wider text-stone-600 font-semibold">
                 {t('Vistas y acceso directo', 'Views & Quick Links')}
               </p>
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => onNavigate('tienda')}
-                  className="min-h-[38px] px-3.5 py-1.5 border border-black/30 bg-white text-black hover:bg-black hover:text-white hover:border-black inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-[#111111]/30 bg-[#FAF8F4] text-[#111111] hover:bg-[#111111] hover:text-[#FAF8F4] hover:border-[#111111] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
                   <span className="pointer-events-none">{t('Tienda', 'Store')}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('proyecto')}
-                  className="min-h-[38px] px-3.5 py-1.5 border border-black/30 bg-white text-black hover:bg-black hover:text-white hover:border-black inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-[#111111]/30 bg-[#FAF8F4] text-[#111111] hover:bg-[#111111] hover:text-[#FAF8F4] hover:border-[#111111] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
                   <span className="pointer-events-none">
                     {t('El Proyecto', 'The Project')}
@@ -157,7 +160,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('sobre-mi')}
-                  className="min-h-[38px] px-3.5 py-1.5 border border-black/30 bg-white text-black hover:bg-black hover:text-white hover:border-black inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-[#111111]/30 bg-[#FAF8F4] text-[#111111] hover:bg-[#111111] hover:text-[#FAF8F4] hover:border-[#111111] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
                   <span className="pointer-events-none">
                     {t('Sobre mí', 'About Me')}
@@ -166,7 +169,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('tienda', 'catalogo')}
-                  className="min-h-[38px] px-3.5 py-1.5 border border-black/25 bg-neutral-50 text-neutral-800 hover:bg-[#E60000] hover:text-white hover:border-[#E60000] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-[#111111]/20 bg-[#F4F1EA] text-stone-800 hover:bg-[#E60000] hover:text-white hover:border-[#E60000] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
                   <span className="pointer-events-none">
                     {t('Catálogo', 'Catalog')}
@@ -175,7 +178,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('tienda', 'custom')}
-                  className="min-h-[38px] px-3.5 py-1.5 border border-black/25 bg-neutral-50 text-neutral-800 hover:bg-[#E60000] hover:text-white hover:border-[#E60000] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-[#111111]/20 bg-[#F4F1EA] text-stone-800 hover:bg-[#E60000] hover:text-white hover:border-[#E60000] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
                   <span className="pointer-events-none">
                     {t('Pedidos Custom', 'Custom Orders')}
@@ -184,14 +187,14 @@ export function Footer({ onNavigate }: FooterProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('tienda', 'faqs')}
-                  className="min-h-[38px] px-3.5 py-1.5 border border-black/25 bg-neutral-50 text-neutral-800 hover:bg-[#E60000] hover:text-white hover:border-[#E60000] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
+                  className="min-h-[38px] px-3.5 py-1.5 border border-[#111111]/20 bg-[#F4F1EA] text-stone-800 hover:bg-[#E60000] hover:text-white hover:border-[#E60000] inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150"
                 >
                   <span className="pointer-events-none">FAQs</span>
                 </button>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-black/15 text-[11px] uppercase tracking-wider text-neutral-600 space-y-1.5 tabular-nums">
+            <div className="pt-4 border-t border-[#111111]/15 text-[11px] uppercase tracking-wider text-stone-600 space-y-1.5 tabular-nums">
               <p>URBAN_WESTT — Madrid</p>
               <p>
                 {year}{' '}
@@ -203,7 +206,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href="https://belencastillo.netlify.app/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-black font-semibold underline underline-offset-4 hover:text-[#E60000] transition-colors duration-150"
+                  className="text-[#111111] font-semibold underline underline-offset-4 hover:text-[#E60000] transition-colors duration-150"
                 >
                   June Castillo
                 </a>

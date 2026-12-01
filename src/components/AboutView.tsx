@@ -45,7 +45,7 @@ const SOFT_SKILLS = [
     detailEn: 'Direct retail service and custom commission guidance.',
     nodeEs: (
       <>
-        <strong className="text-white group-hover:text-black font-semibold">
+        <strong className="text-[#111111] font-semibold">
           Trato directo
         </strong>{' '}
         en tienda y guía en cada encargo.
@@ -53,7 +53,7 @@ const SOFT_SKILLS = [
     ),
     nodeEn: (
       <>
-        <strong className="text-white group-hover:text-black font-semibold">
+        <strong className="text-[#111111] font-semibold">
           Direct service
         </strong>{' '}
         and personal guidance per piece.
@@ -68,7 +68,7 @@ const SOFT_SKILLS = [
     nodeEs: (
       <>
         Control exacto de{' '}
-        <strong className="text-white group-hover:text-black font-semibold">
+        <strong className="text-[#111111] font-semibold">
           costuras vistas
         </strong>
         , medidas y volumen.
@@ -77,7 +77,7 @@ const SOFT_SKILLS = [
     nodeEn: (
       <>
         Strict control of{' '}
-        <strong className="text-white group-hover:text-black font-semibold">
+        <strong className="text-[#111111] font-semibold">
           exposed seams
         </strong>
         , fit, and volume.
@@ -92,7 +92,7 @@ const SOFT_SKILLS = [
     nodeEs: (
       <>
         Gestión completa del{' '}
-        <strong className="text-white group-hover:text-black font-semibold">
+        <strong className="text-[#111111] font-semibold">
           patrón base
         </strong>{' '}
         a la entrega 1 of 1.
@@ -101,7 +101,7 @@ const SOFT_SKILLS = [
     nodeEn: (
       <>
         End-to-end flow from{' '}
-        <strong className="text-white group-hover:text-black font-semibold">
+        <strong className="text-[#111111] font-semibold">
           base pattern
         </strong>{' '}
         to 1 of 1 delivery.
@@ -116,7 +116,7 @@ const SOFT_SKILLS = [
     nodeEs: (
       <>
         Convierto referencias complejas en{' '}
-        <strong className="text-white group-hover:text-black font-semibold">
+        <strong className="text-[#111111] font-semibold">
           patrones viables
         </strong>
         .
@@ -125,7 +125,7 @@ const SOFT_SKILLS = [
     nodeEn: (
       <>
         Turning complex ideas into{' '}
-        <strong className="text-white group-hover:text-black font-semibold">
+        <strong className="text-[#111111] font-semibold">
           viable patterns
         </strong>
         .
@@ -237,13 +237,13 @@ const PAINT_TOOLS: {
 ];
 
 const PAINT_PALETTE = [
-  { hex: '#000000', labelEs: 'Negro tinta', labelEn: 'Ink Black' },
-  { hex: '#FFFFFF', labelEs: 'Blanco patrón', labelEn: 'Pattern White' },
+  { hex: '#111111', labelEs: 'Negro tinta', labelEn: 'Ink Black' },
+  { hex: '#F4F1EA', labelEs: 'Crema taller', labelEn: 'Raw Atelier Cream' },
+  { hex: '#FAF8F4', labelEs: 'Papel patrón', labelEn: 'Pattern Paper' },
   { hex: '#E60000', labelEs: 'Rojo hilo taller', labelEn: 'Atelier Thread Red' },
-  { hex: '#262626', labelEs: 'Grafito oscuro', labelEn: 'Dark Graphite' },
-  { hex: '#525252', labelEs: 'Gris técnico', labelEn: 'Technical Gray' },
-  { hex: '#A3A3A3', labelEs: 'Acero aguja', labelEn: 'Needle Steel' },
-  { hex: '#E5E5E5', labelEs: 'Papel archivo', labelEn: 'Archive Paper' },
+  { hex: '#EAE5DA', labelEs: 'Arena kraft', labelEn: 'Kraft Sand' },
+  { hex: '#57534E', labelEs: 'Gris técnico', labelEn: 'Technical Stone' },
+  { hex: '#A8A29E', labelEs: 'Acero aguja', labelEn: 'Needle Steel' },
 ];
 
 function PaintToolIcon({ id }: { id: PaintToolId }) {
@@ -389,7 +389,7 @@ export function AboutView() {
       {/* ========================================================================= */}
       <section
         data-surface="light"
-        className="bg-white text-black border-b border-black"
+        className="bg-[#F4F1EA] text-[#111111] border-b border-[#111111]/25"
       >
         <SectionDivider
           title={t('Sobre mí', 'About Me')}
@@ -401,15 +401,15 @@ export function AboutView() {
           <div className="max-w-6xl mx-auto">
             {/* Folder top tab welded flush onto the dossier sheet */}
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <div className="inline-flex items-center border-t border-x border-black bg-white">
-                <span className="px-4 sm:px-5 py-2 bg-black text-white font-mono text-[11px] font-bold uppercase tracking-[0.2em]">
+              <div className="inline-flex items-center border-t border-x border-[#111111] bg-[#FAF8F4]">
+                <span className="px-4 sm:px-5 py-2 bg-[#111111] text-[#FAF8F4] font-mono text-[11px] font-bold uppercase tracking-[0.2em]">
                   FILE NO. UW-2026
                 </span>
                 <span className="px-4 sm:px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#E60000]">
                   PROFILE: [AW]
                 </span>
               </div>
-              <span className="hidden sm:inline-block pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+              <span className="hidden sm:inline-block pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-stone-500">
                 {t(
                   'EXPEDIENTE DE DISEÑADOR / ARCHIVO MADRID',
                   'DESIGNER DOSSIER / MADRID ARCHIVE'
@@ -418,17 +418,17 @@ export function AboutView() {
             </div>
 
             {/* Main hard 1px dossier sheet */}
-            <div className="border border-black bg-white grid grid-cols-1 lg:grid-cols-12 shadow-[8px_8px_0px_#000000]">
+            <div className="border border-[#111111] bg-[#FAF8F4] grid grid-cols-1 lg:grid-cols-12 shadow-[5px_5px_0px_rgba(17,17,17,0.12)]">
               {/* Left column: Full-body B&W cutout with red scanner HUD + paperclipped portrait */}
-              <div className="lg:col-span-5 relative border-b lg:border-b-0 lg:border-r border-black p-6 sm:p-8 flex flex-col justify-between bg-white">
+              <div className="lg:col-span-5 relative border-b lg:border-b-0 lg:border-r border-[#111111]/30 p-6 sm:p-8 flex flex-col justify-between bg-[#FAF8F4]">
                 {/* HUD top telemetry header */}
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-500 pb-4">
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-stone-500 pb-4">
                   <span className="text-[#E60000] font-bold">SCANNER HUD / 1:1</span>
                   <span className="tabular-nums">40.4168 N / 3.7038 W</span>
                 </div>
 
                 {/* Full-body cutout + crimson targeting reticle + paperclipped portrait */}
-                <div className="relative flex-1 min-h-[420px] sm:min-h-[480px] border border-black/15 bg-white flex items-end justify-center overflow-visible">
+                <div className="relative flex-1 min-h-[420px] sm:min-h-[480px] border border-[#111111]/15 bg-[#F4F1EA] flex items-end justify-center overflow-visible">
                   {/* Subtle red HUD corner brackets & fine crosshair lines */}
                   <span
                     aria-hidden="true"
@@ -448,11 +448,11 @@ export function AboutView() {
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-6 top-1/2 h-px border-t border-dashed border-[#E60000]/35 z-10"
+                    className="pointer-events-none absolute inset-x-6 top-1/2 h-px border-t border-dashed border-[#E60000]/30 z-10"
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-6 left-1/2 w-px border-l border-dashed border-[#E60000]/35 z-10"
+                    className="pointer-events-none absolute inset-y-6 left-1/2 w-px border-l border-dashed border-[#E60000]/30 z-10"
                   />
 
                   {/* Full-body B&W studio cutout */}
@@ -470,7 +470,7 @@ export function AboutView() {
                   />
 
                   {/* Secondary portrait held with a metallic SVG paperclip in the top-left corner */}
-                  <div className="absolute -top-3 -left-2 sm:-left-3 z-30 w-24 sm:w-28 bg-white border border-black p-1 shadow-[4px_4px_0px_rgba(0,0,0,0.16)] -rotate-3">
+                  <div className="absolute -top-3 -left-2 sm:-left-3 z-30 w-24 sm:w-28 bg-[#FAF8F4] border border-[#111111]/60 p-1 shadow-[3px_3px_0px_rgba(17,17,17,0.14)] -rotate-3">
                     <PaperclipSvg className="absolute -top-5 left-4 w-5 h-10 z-40" />
                     <div className="aspect-[3/4] w-full overflow-hidden bg-neutral-900">
                       <EditorialImage
@@ -489,19 +489,19 @@ export function AboutView() {
                         className="w-full h-full object-cover object-top grayscale contrast-125"
                       />
                     </div>
-                    <p className="mt-1 font-mono text-[8px] uppercase tracking-widest text-center text-black">
+                    <p className="mt-1 font-mono text-[8px] uppercase tracking-widest text-center text-[#111111]">
                       REF. AW-01
                     </p>
                   </div>
 
                   {/* HUD bottom-left technical coordinates */}
-                  <div className="pointer-events-none absolute bottom-4 left-4 z-20 font-mono text-[9px] uppercase tracking-widest text-[#E60000] bg-white/85 px-1.5 py-0.5 tabular-nums">
+                  <div className="pointer-events-none absolute bottom-4 left-4 z-20 font-mono text-[9px] uppercase tracking-widest text-[#E60000] bg-[#FAF8F4]/90 px-1.5 py-0.5 tabular-nums">
                     TARGET: ALBUS_WESTT
                   </div>
                 </div>
 
                 {/* Dossier left-column footer strip */}
-                <div className="pt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-600 tabular-nums">
+                <div className="pt-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-stone-500 tabular-nums">
                   <span>{t('ESTATURA PATRÓN / B&W', 'PATTERN SCALE / B&W')}</span>
                   <span>MADRID, ES</span>
                 </div>
@@ -509,11 +509,11 @@ export function AboutView() {
 
               {/* Right column: Personal dossier fields (mono labels + raw handwritten entries) */}
               <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 relative">
-                <BrushMarkX className="hidden sm:block absolute top-6 right-7 w-9 h-9 opacity-85" />
+                <BrushMarkX className="hidden sm:block absolute top-6 right-7 w-9 h-9 opacity-80" />
 
                 <div className="space-y-6">
                   <div>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">
                       {t(
                         'PROFILE: [AW] / FICHA DE DIRECCIÓN CREATIVA',
                         'PROFILE: [AW] / CREATIVE DIRECTION RECORD'
@@ -521,7 +521,7 @@ export function AboutView() {
                     </p>
                     <BrutalistReveal immediate>
                       <h1 className="mt-2 uppercase text-3xl sm:text-5xl lg:text-6xl tracking-[-0.02em] leading-[0.92]">
-                        <span className="font-display font-extrabold text-black">
+                        <span className="font-display font-extrabold text-[#111111]">
                           Albus{' '}
                         </span>
                         <span className="font-condensed font-black uw-text-stroke-black">
@@ -532,16 +532,16 @@ export function AboutView() {
                   </div>
 
                   {/* Key-Value Dossier Grid with handwritten answers & black confidential redactions */}
-                  <div className="border-t border-b border-black divide-y divide-black/25">
+                  <div className="border-t border-b border-[#111111]/30 divide-y divide-[#111111]/15">
                     <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
-                      <span className="sm:col-span-4 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                      <span className="sm:col-span-4 font-mono text-[11px] uppercase tracking-wider text-stone-500">
                         {t('Nombre / Alias', 'Name / Alias')}
                       </span>
                       <div className="sm:col-span-8 flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span className="font-hand text-3xl sm:text-4xl font-bold leading-none text-black">
+                        <span className="font-hand text-3xl sm:text-4xl font-bold leading-none text-[#111111]">
                           ALBUS WESTT
                         </span>
-                        <span className="font-mono text-[11px] uppercase text-neutral-600">
+                        <span className="font-mono text-[11px] uppercase text-stone-600">
                           (Alba Romero Moral)
                         </span>
                         <span
@@ -549,7 +549,7 @@ export function AboutView() {
                             'Dato confidencial tachado',
                             'Redacted confidential data'
                           )}
-                          className="inline-block bg-black text-black px-2.5 py-0.5 font-mono text-[10px] select-none"
+                          className="inline-block bg-[#111111] text-[#111111] px-2.5 py-0.5 font-mono text-[10px] select-none"
                         >
                           CONFIDENTIAL
                         </span>
@@ -557,11 +557,11 @@ export function AboutView() {
                     </div>
 
                     <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
-                      <span className="sm:col-span-4 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                      <span className="sm:col-span-4 font-mono text-[11px] uppercase tracking-wider text-stone-500">
                         {t('Base / Registro', 'Base / Registry')}
                       </span>
                       <div className="sm:col-span-8 flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <span className="font-hand text-2xl sm:text-3xl leading-none text-black">
+                        <span className="font-hand text-2xl sm:text-3xl leading-none text-[#111111]">
                           {t(
                             'Madrid — Taller independiente',
                             'Madrid — Independent Atelier'
@@ -572,7 +572,7 @@ export function AboutView() {
                             'Código interno tachado',
                             'Redacted internal code'
                           )}
-                          className="inline-block bg-black text-black px-2 py-0.5 font-mono text-[10px] select-none"
+                          className="inline-block bg-[#111111] text-[#111111] px-2 py-0.5 font-mono text-[10px] select-none"
                         >
                           28013-AW
                         </span>
@@ -580,11 +580,11 @@ export function AboutView() {
                     </div>
 
                     <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline">
-                      <span className="sm:col-span-4 font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                      <span className="sm:col-span-4 font-mono text-[11px] uppercase tracking-wider text-stone-500">
                         {t('Especialidad', 'Specialty')}
                       </span>
                       <div className="sm:col-span-8">
-                        <span className="font-hand text-2xl sm:text-3xl leading-none text-black">
+                        <span className="font-hand text-2xl sm:text-3xl leading-none text-[#111111]">
                           {t(
                             'Patronaje industrial, alta costura e intervención textil',
                             'Industrial patternmaking, haute couture & textile intervention'
@@ -596,28 +596,28 @@ export function AboutView() {
 
                   {/* Brief Manifesto */}
                   <div className="space-y-2">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-neutral-500">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-stone-500">
                       {t('Enfoque / Manifiesto', 'Focus / Manifesto')}
                     </p>
-                    <p className="text-sm sm:text-base leading-relaxed text-neutral-800 max-w-xl">
+                    <p className="text-sm sm:text-base leading-relaxed text-stone-700 max-w-xl">
                       {t(
                         <>
-                          Del <strong className="font-bold text-black">patrón en plano</strong>{' '}
+                          Del <strong className="font-bold text-[#111111]">patrón en plano</strong>{' '}
                           al acabado manual: uno{' '}
-                          <strong className="font-bold text-black">alta costura</strong>,
+                          <strong className="font-bold text-[#111111]">alta costura</strong>,
                           acolchados y{' '}
-                          <strong className="font-bold text-black">apliques crudos</strong>{' '}
-                          en piezas <strong className="font-bold text-black">1 of 1</strong> y
+                          <strong className="font-bold text-[#111111]">apliques crudos</strong>{' '}
+                          en piezas <strong className="font-bold text-[#111111]">1 of 1</strong> y
                           custom.
                         </>,
                         <>
                           From{' '}
-                          <strong className="font-bold text-black">flat-lay pattern</strong>{' '}
+                          <strong className="font-bold text-[#111111]">flat-lay pattern</strong>{' '}
                           to hand finish: merging{' '}
-                          <strong className="font-bold text-black">haute couture</strong>,
+                          <strong className="font-bold text-[#111111]">haute couture</strong>,
                           quilting, and{' '}
-                          <strong className="font-bold text-black">raw appliqués</strong> into{' '}
-                          <strong className="font-bold text-black">1 of 1</strong> &amp;
+                          <strong className="font-bold text-[#111111]">raw appliqués</strong> into{' '}
+                          <strong className="font-bold text-[#111111]">1 of 1</strong> &amp;
                           custom pieces.
                         </>
                       )}
@@ -626,28 +626,28 @@ export function AboutView() {
 
                   {/* Square 1px checkboxes with hand-drawn crimson checks */}
                   <div className="pt-1 space-y-2.5">
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-black">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">
                       {t('Modo de trabajo:', 'Work mode:')}
                     </p>
                     <div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-xs uppercase tracking-wider">
                       <div className="inline-flex items-center gap-2.5">
-                        <span className="relative w-5 h-5 border border-black bg-white inline-flex items-center justify-center shrink-0">
+                        <span className="relative w-5 h-5 border border-[#111111] bg-[#F4F1EA] inline-flex items-center justify-center shrink-0">
                           <HandDrawnCheckSvg className="w-5 h-5 -mt-0.5 -mr-0.5" />
                         </span>
-                        <strong className="text-black">
+                        <strong className="text-[#111111]">
                           {t('Taller propio', 'In-house atelier')}
                         </strong>
                       </div>
 
                       <div className="inline-flex items-center gap-2.5">
-                        <span className="relative w-5 h-5 border border-black bg-white inline-flex items-center justify-center shrink-0">
+                        <span className="relative w-5 h-5 border border-[#111111] bg-[#F4F1EA] inline-flex items-center justify-center shrink-0">
                           <HandDrawnCheckSvg className="w-5 h-5 -mt-0.5 -mr-0.5" />
                         </span>
-                        <strong className="text-black">1 of 1</strong>
+                        <strong className="text-[#111111]">1 of 1</strong>
                       </div>
 
-                      <div className="inline-flex items-center gap-2.5 text-neutral-400">
-                        <span className="w-5 h-5 border border-black bg-white inline-flex items-center justify-center shrink-0" />
+                      <div className="inline-flex items-center gap-2.5 text-stone-400">
+                        <span className="w-5 h-5 border border-[#111111]/40 bg-[#F4F1EA] inline-flex items-center justify-center shrink-0" />
                         <span className="line-through">
                           {t('Producción masiva', 'Mass production')}
                         </span>
@@ -657,9 +657,9 @@ export function AboutView() {
                 </div>
 
                 {/* Dossier footer: Handwritten SVG signature + vertical barcode */}
-                <div className="pt-6 border-t border-dashed border-black flex items-end justify-between gap-6">
+                <div className="pt-6 border-t border-dashed border-[#111111]/35 flex items-end justify-between gap-6">
                   <div className="space-y-1">
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                    <p className="font-mono text-[10px] uppercase tracking-widest text-stone-500">
                       {t(
                         'Firma autorizada / Dirección creativa',
                         'Authorized signature / Creative direction'
@@ -670,13 +670,13 @@ export function AboutView() {
 
                   {/* Vertical barcode */}
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-neutral-500 [writing-mode:vertical-rl] rotate-180 tabular-nums">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-stone-500 [writing-mode:vertical-rl] rotate-180 tabular-nums">
                       UW-AW-2026
                     </span>
                     <svg
                       viewBox="0 0 28 84"
                       aria-hidden="true"
-                      className="w-7 h-20 text-black"
+                      className="w-7 h-20 text-[#111111]"
                     >
                       <g fill="currentColor">
                         <rect x="0" y="0" width="28" height="3" />
@@ -709,8 +709,8 @@ export function AboutView() {
       {/* BLOQUE B: Habilidades estilo Ventana "Paint" Brutalista + Datos HUD       */}
       {/* ========================================================================= */}
       <section
-        data-surface="dark"
-        className="bg-black text-white border-b border-white/25"
+        data-surface="light"
+        className="bg-[#EAE5DA] text-[#111111] border-b border-[#111111]/25"
       >
         <div className="w-full px-5 sm:px-10 lg:px-16 py-20 sm:py-24 lg:py-32">
           <div className="max-w-6xl mx-auto">
@@ -720,15 +720,15 @@ export function AboutView() {
                   {t('Matriz de destreza técnica', 'Technical proficiency matrix')}
                 </p>
                 <BrutalistReveal>
-                  <h2 className="mt-2 uppercase text-3xl sm:text-5xl text-white tracking-[-0.02em] leading-[0.92]">
+                  <h2 className="mt-2 uppercase text-3xl sm:text-5xl text-[#111111] tracking-[-0.02em] leading-[0.92]">
                     <span className="font-display font-extrabold">Skills &amp; </span>
-                    <span className="font-condensed font-black uw-text-stroke-white">
+                    <span className="font-condensed font-black uw-text-stroke-black">
                       Software
                     </span>
                   </h2>
                 </BrutalistReveal>
               </div>
-              <p className="font-mono text-xs uppercase tracking-wider text-neutral-400">
+              <p className="font-mono text-xs uppercase tracking-wider text-stone-600">
                 {t(
                   'Taller manual + herramientas digitales',
                   'Manual craft + digital tools'
@@ -739,12 +739,12 @@ export function AboutView() {
             {/* Retro Brutalist "Paint" Application Window */}
             <div
               data-surface="light"
-              className="border border-white bg-white text-black shadow-[8px_8px_0px_#E60000]"
+              className="border border-[#111111] bg-[#FAF8F4] text-[#111111] shadow-[5px_5px_0px_rgba(17,17,17,0.14)]"
             >
-              {/* Classic solid black title bar with minimalist _, □, X controls */}
-              <div className="bg-black text-white px-3.5 py-2 border-b border-black flex items-center justify-between gap-4 select-none">
+              {/* Classic solid charcoal title bar with minimalist _, □, X controls */}
+              <div className="bg-[#181818] text-[#FAF8F4] px-3.5 py-2 border-b border-[#111111] flex items-center justify-between gap-4 select-none">
                 <div className="flex items-center gap-2.5 font-mono text-xs tracking-wider min-w-0">
-                  <span className="inline-block w-3 h-3 bg-[#E60000] border border-white shrink-0" />
+                  <span className="inline-block w-3 h-3 bg-[#E60000] border border-[#FAF8F4] shrink-0" />
                   <span className="truncate font-bold">albus_skills.exe - Paint</span>
                 </div>
 
@@ -752,10 +752,10 @@ export function AboutView() {
                   aria-hidden="true"
                   className="flex items-center gap-1 shrink-0 font-mono text-[11px] leading-none"
                 >
-                  <span className="w-6 h-5 border border-white/70 bg-black text-white inline-flex items-center justify-center">
+                  <span className="w-6 h-5 border border-[#FAF8F4]/50 bg-[#181818] text-[#FAF8F4] inline-flex items-center justify-center">
                     _
                   </span>
-                  <span className="w-6 h-5 border border-white/70 bg-black text-white inline-flex items-center justify-center">
+                  <span className="w-6 h-5 border border-[#FAF8F4]/50 bg-[#181818] text-[#FAF8F4] inline-flex items-center justify-center">
                     □
                   </span>
                   <span className="w-6 h-5 border border-[#E60000] bg-[#E60000] text-white inline-flex items-center justify-center font-bold">
@@ -765,7 +765,7 @@ export function AboutView() {
               </div>
 
               {/* Classic menu bar */}
-              <div className="px-4 py-1.5 border-b border-black bg-neutral-100 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-black">
+              <div className="px-4 py-1.5 border-b border-[#111111]/25 bg-[#F4F1EA] flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-[#111111]">
                 <div className="flex items-center gap-4 sm:gap-6">
                   <span>{t('Archivo', 'File')}</span>
                   <span>{t('Edición', 'Edit')}</span>
@@ -785,7 +785,7 @@ export function AboutView() {
                 <div
                   role="toolbar"
                   aria-label={t('Herramientas de taller', 'Atelier tools')}
-                  className="sm:w-14 border-b sm:border-b-0 sm:border-r border-black bg-neutral-100 p-2 flex sm:flex-col items-center justify-center sm:justify-start gap-1.5 shrink-0"
+                  className="sm:w-14 border-b sm:border-b-0 sm:border-r border-[#111111]/25 bg-[#F4F1EA] p-2 flex sm:flex-col items-center justify-center sm:justify-start gap-1.5 shrink-0"
                 >
                   {PAINT_TOOLS.map((tool) => {
                     const isSelected = activeTool === tool.id;
@@ -798,10 +798,10 @@ export function AboutView() {
                         aria-label={label}
                         aria-pressed={isSelected}
                         onClick={() => setActiveTool(tool.id)}
-                        className={`w-10 h-10 border border-black inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150 ${
+                        className={`w-10 h-10 border inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-150 ${
                           isSelected
-                            ? 'bg-black text-white'
-                            : 'bg-white text-black hover:bg-neutral-200'
+                            ? 'border-[#111111] bg-[#111111] text-[#FAF8F4]'
+                            : 'border-[#111111]/35 bg-[#FAF8F4] text-[#111111] hover:bg-[#EAE5DA]'
                         }`}
                       >
                         <span className="pointer-events-none inline-flex items-center justify-center">
@@ -812,12 +812,12 @@ export function AboutView() {
                   })}
                 </div>
 
-                {/* Central White Canvas: 2 clear columns with brutalist rectangular progress bars */}
-                <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-black bg-white">
+                {/* Central Paper Canvas: 2 clear columns with brutalist rectangular progress bars */}
+                <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#111111]/25 bg-[#FAF8F4]">
                   {/* Column 1: Habilidades Manuales / Taller (Crimson #E60000 fill) */}
                   <div className="p-6 sm:p-8 lg:p-10 space-y-6">
-                    <div className="flex items-center justify-between gap-3 pb-3 border-b border-black">
-                      <h3 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-black">
+                    <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#111111]/25">
+                      <h3 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#111111]">
                         {t('Habilidades manuales / Taller', 'Manual / Atelier Skills')}
                       </h3>
                       <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E60000]">
@@ -831,7 +831,7 @@ export function AboutView() {
                         return (
                           <div key={skill.nameEs} className="space-y-2">
                             <div className="flex items-baseline justify-between gap-4 font-mono text-xs">
-                              <span className="text-black font-medium">{skillName}</span>
+                              <span className="text-[#111111] font-medium">{skillName}</span>
                               <strong className="text-[#E60000] font-bold tabular-nums shrink-0">
                                 {skill.level}%
                               </strong>
@@ -842,19 +842,19 @@ export function AboutView() {
                               aria-valuenow={skill.level}
                               aria-valuemin={0}
                               aria-valuemax={100}
-                              className="relative h-3.5 w-full border border-black bg-white overflow-hidden"
+                              className="relative h-3.5 w-full border border-[#111111]/60 bg-[#F4F1EA] overflow-hidden"
                             >
                               <span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-y-0 left-1/4 w-px bg-black/15 z-10"
+                                className="pointer-events-none absolute inset-y-0 left-1/4 w-px bg-[#111111]/15 z-10"
                               />
                               <span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-y-0 left-2/4 w-px bg-black/15 z-10"
+                                className="pointer-events-none absolute inset-y-0 left-2/4 w-px bg-[#111111]/15 z-10"
                               />
                               <span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-y-0 left-3/4 w-px bg-black/15 z-10"
+                                className="pointer-events-none absolute inset-y-0 left-3/4 w-px bg-[#111111]/15 z-10"
                               />
                               <motion.div
                                 initial={{ scaleX: 0 }}
@@ -870,13 +870,13 @@ export function AboutView() {
                     </div>
                   </div>
 
-                  {/* Column 2: Programas / Software (Solid Black #000000 fill) */}
+                  {/* Column 2: Programas / Software (Solid Ink #111111 fill) */}
                   <div className="p-6 sm:p-8 lg:p-10 space-y-6">
-                    <div className="flex items-center justify-between gap-3 pb-3 border-b border-black">
-                      <h3 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-black">
+                    <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#111111]/25">
+                      <h3 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#111111]">
                         {t('Programas / Software', 'Software / Digital')}
                       </h3>
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-600">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-stone-500">
                         DIGITAL
                       </span>
                     </div>
@@ -887,8 +887,8 @@ export function AboutView() {
                         return (
                           <div key={skill.nameEs} className="space-y-2">
                             <div className="flex items-baseline justify-between gap-4 font-mono text-xs">
-                              <span className="text-black font-medium">{skillName}</span>
-                              <strong className="text-black font-bold tabular-nums shrink-0">
+                              <span className="text-[#111111] font-medium">{skillName}</span>
+                              <strong className="text-[#111111] font-bold tabular-nums shrink-0">
                                 {skill.level}%
                               </strong>
                             </div>
@@ -898,26 +898,26 @@ export function AboutView() {
                               aria-valuenow={skill.level}
                               aria-valuemin={0}
                               aria-valuemax={100}
-                              className="relative h-3.5 w-full border border-black bg-white overflow-hidden"
+                              className="relative h-3.5 w-full border border-[#111111]/60 bg-[#F4F1EA] overflow-hidden"
                             >
                               <span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-y-0 left-1/4 w-px bg-black/15 z-10"
+                                className="pointer-events-none absolute inset-y-0 left-1/4 w-px bg-[#111111]/15 z-10"
                               />
                               <span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-y-0 left-2/4 w-px bg-black/15 z-10"
+                                className="pointer-events-none absolute inset-y-0 left-2/4 w-px bg-[#111111]/15 z-10"
                               />
                               <span
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-y-0 left-3/4 w-px bg-black/15 z-10"
+                                className="pointer-events-none absolute inset-y-0 left-3/4 w-px bg-[#111111]/15 z-10"
                               />
                               <motion.div
                                 initial={{ scaleX: 0 }}
                                 whileInView={{ scaleX: skill.level / 100 }}
                                 viewport={{ once: true, amount: 0.25 }}
                                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                                className="h-full w-full origin-left bg-black"
+                                className="h-full w-full origin-left bg-[#111111]"
                               />
                             </div>
                           </div>
@@ -929,18 +929,18 @@ export function AboutView() {
               </div>
 
               {/* Bottom Color Palette Strip + Solid Crimson DESCARGAR DOSSIER CTA */}
-              <div className="border-t border-black bg-neutral-100 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+              <div className="border-t border-[#111111]/25 bg-[#F4F1EA] px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-3">
                   {/* Active swatch dual-square indicator */}
                   <div
                     aria-hidden="true"
-                    className="relative w-8 h-8 border border-black bg-white shrink-0"
+                    className="relative w-8 h-8 border border-[#111111]/50 bg-[#FAF8F4] shrink-0"
                   >
                     <span
-                      className="absolute top-1 left-1 w-4 h-4 border border-black"
+                      className="absolute top-1 left-1 w-4 h-4 border border-[#111111]/60"
                       style={{ backgroundColor: activeSwatch }}
                     />
-                    <span className="absolute bottom-1 right-1 w-3.5 h-3.5 border border-black bg-black" />
+                    <span className="absolute bottom-1 right-1 w-3.5 h-3.5 border border-[#111111] bg-[#111111]" />
                   </div>
 
                   {/* Brand color palette swatches */}
@@ -958,7 +958,7 @@ export function AboutView() {
                           title={`${swatchLabel} (${swatch.hex})`}
                           aria-label={`${swatchLabel} ${swatch.hex}`}
                           onClick={() => setActiveSwatch(swatch.hex)}
-                          className={`w-8 h-8 border border-black cursor-pointer select-none transition-transform duration-150 ${
+                          className={`w-8 h-8 border border-[#111111]/50 cursor-pointer select-none transition-transform duration-150 ${
                             activeSwatch === swatch.hex
                               ? 'scale-110 ring-2 ring-[#E60000]'
                               : ''
@@ -969,7 +969,7 @@ export function AboutView() {
                     })}
                   </div>
 
-                  <span className="hidden md:inline font-mono text-[10px] uppercase tracking-wider text-neutral-600 pl-2">
+                  <span className="hidden md:inline font-mono text-[10px] uppercase tracking-wider text-stone-600 pl-2">
                     {t(activeToolObj.noteEs, activeToolObj.noteEn)}
                   </span>
                 </div>
@@ -977,7 +977,7 @@ export function AboutView() {
                 <button
                   type="button"
                   onClick={() => downloadWorkshopDossier(lang)}
-                  className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#E60000] text-white font-mono text-xs font-bold uppercase tracking-wider border border-[#E60000] hover:border-black cursor-pointer select-none transition-colors duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap"
+                  className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 h-11 px-5 bg-[#E60000] text-white font-mono text-xs font-bold uppercase tracking-wider border border-[#E60000] hover:border-[#111111] cursor-pointer select-none transition-colors duration-150 active:scale-[0.97] active:translate-y-[1px] whitespace-nowrap"
                 >
                   <MaterialSymbol
                     name="download"
@@ -998,8 +998,8 @@ export function AboutView() {
       {/* ========================================================================= */}
       <section
         id="cv"
-        data-surface="dark"
-        className="bg-black text-white"
+        data-surface="light"
+        className="bg-[#F4F1EA] text-[#111111]"
       >
         <div className="w-full px-5 sm:px-10 lg:px-16 py-20 sm:py-24 lg:py-28 space-y-14">
           <div className="max-w-6xl mx-auto space-y-12">
@@ -1009,11 +1009,11 @@ export function AboutView() {
                   {t('Trayectoria y formación', 'Background & training')}
                 </p>
                 <BrutalistReveal>
-                  <h2 className="mt-2 uppercase text-3xl sm:text-5xl text-white tracking-[-0.02em] leading-[0.92]">
+                  <h2 className="mt-2 uppercase text-3xl sm:text-5xl text-[#111111] tracking-[-0.02em] leading-[0.92]">
                     <span className="font-display font-extrabold">
                       {t('Experiencia ', 'Experience ')}{' '}
                     </span>
-                    <span className="font-condensed font-black uw-text-stroke-white">
+                    <span className="font-condensed font-black uw-text-stroke-black">
                       {t('y Educación', '& Education')}
                     </span>
                   </h2>
@@ -1023,7 +1023,7 @@ export function AboutView() {
                 href="https://www.linkedin.com/in/alba-romero-moral-257045144/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="uw-btn-slide uw-btn-slide-white inline-flex items-center justify-center gap-2 h-10 px-5 bg-black text-white hover:text-black font-mono text-xs uppercase tracking-wider border border-white transition-colors duration-150 whitespace-nowrap self-start sm:self-auto"
+                className="uw-btn-slide uw-btn-slide-black inline-flex items-center justify-center gap-2 h-10 px-5 bg-[#FAF8F4] text-[#111111] hover:text-white font-mono text-xs uppercase tracking-wider border border-[#111111] transition-colors duration-150 whitespace-nowrap self-start sm:self-auto"
               >
                 <MaterialSymbol name="person" className="w-4 h-4 shrink-0" />
                 <span>LinkedIn</span>
@@ -1037,17 +1037,17 @@ export function AboutView() {
                 'Alternar experiencia y educación',
                 'Switch between experience and education'
               )}
-              className="grid grid-cols-2 lg:hidden border border-white/30 bg-neutral-950"
+              className="grid grid-cols-2 lg:hidden border border-[#111111]/30 bg-[#FAF8F4]"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={mobileTab === 'experiencia'}
                 onClick={() => setMobileTab('experiencia')}
-                className={`h-11 px-4 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border-r border-white/25 transition-colors duration-150 ${
+                className={`h-11 px-4 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border-r border-[#111111]/25 transition-colors duration-150 ${
                   mobileTab === 'experiencia'
                     ? 'bg-[#E60000] text-white'
-                    : 'bg-black text-neutral-300 hover:text-white'
+                    : 'bg-[#FAF8F4] text-stone-600 hover:text-[#111111]'
                 }`}
               >
                 <MaterialSymbol name="work" className="w-4 h-4 shrink-0" />
@@ -1062,8 +1062,8 @@ export function AboutView() {
                 onClick={() => setMobileTab('educacion')}
                 className={`h-11 px-4 font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors duration-150 ${
                   mobileTab === 'educacion'
-                    ? 'bg-white text-black'
-                    : 'bg-black text-neutral-300 hover:text-white'
+                    ? 'bg-[#111111] text-[#FAF8F4]'
+                    : 'bg-[#FAF8F4] text-stone-600 hover:text-[#111111]'
                 }`}
               >
                 <MaterialSymbol name="school" className="w-4 h-4 shrink-0" />
@@ -1073,15 +1073,15 @@ export function AboutView() {
               </button>
             </div>
 
-            {/* Two high-contrast 1px-bordered containers */}
+            {/* Two crisp 1px-bordered containers */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-              {/* Experience Container — Dark Black + Crimson Header */}
+              {/* Experience Container — Warm Sand + Crimson Header */}
               <div
-                className={`lg:col-span-5 border border-white/45 bg-black text-white flex-col ${
+                className={`lg:col-span-5 border border-[#111111]/30 bg-[#EAE5DA] text-[#111111] flex-col ${
                   mobileTab === 'experiencia' ? 'flex' : 'hidden lg:flex'
                 }`}
               >
-                <div className="px-6 py-4 border-b border-white/45 bg-[#E60000] text-white flex items-center justify-between gap-2.5">
+                <div className="px-6 py-4 border-b border-[#111111]/25 bg-[#E60000] text-white flex items-center justify-between gap-2.5">
                   <div className="inline-flex items-center gap-2.5">
                     <MaterialSymbol name="work" className="w-4 h-4 text-white shrink-0" />
                     <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-white">
@@ -1093,53 +1093,53 @@ export function AboutView() {
                   </span>
                 </div>
 
-                <div className="divide-y divide-white/25 flex-1">
+                <div className="divide-y divide-[#111111]/20 flex-1">
                   {EXPERIENCE_ITEMS.map((item) => (
                     <article
                       key={item.id}
                       data-interactive="true"
-                      className="group relative px-6 py-7 space-y-2.5 transition-colors duration-200 hover:bg-neutral-950"
+                      className="group relative px-6 py-7 space-y-2.5 transition-colors duration-200 hover:bg-[#FAF8F4]/70"
                     >
                       <div className="uw-seam-bar absolute bottom-0 inset-x-0 h-[3px] bg-[#E60000]" />
-                      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-white/15">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#111111]/15">
                         <strong className="font-mono text-xs font-bold uppercase tracking-wider text-[#E60000] tabular-nums">
                           {t(item.periodEs, item.periodEn)}
                         </strong>
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-stone-600">
                           {t(item.locationEs, item.locationEn)}
                         </span>
                       </div>
 
                       <div className="space-y-1">
-                        <h4 className="font-display uppercase text-xl text-white tracking-tight transition-transform duration-200 group-hover:translate-x-1.5">
+                        <h4 className="font-display uppercase text-xl text-[#111111] tracking-tight transition-transform duration-200 group-hover:translate-x-1.5">
                           {item.company}
                         </h4>
-                        <p className="font-mono text-xs uppercase tracking-wider text-white">
+                        <p className="font-mono text-xs uppercase tracking-wider text-[#111111]">
                           <strong className="font-bold">
                             {t(item.roleEs, item.roleEn)}
                           </strong>
                         </p>
                       </div>
 
-                      <p className="text-sm leading-relaxed text-neutral-300">
+                      <p className="text-sm leading-relaxed text-stone-700">
                         {item.company === 'Pertiñez' ? (
                           t(
                             <>
-                              <strong className="text-white font-semibold">
+                              <strong className="text-[#111111] font-semibold">
                                 Atención directa
                               </strong>
                               , asesoramiento textil y operativa diaria en el{' '}
-                              <strong className="text-white font-semibold">
+                              <strong className="text-[#111111] font-semibold">
                                 centro de Madrid
                               </strong>
                               .
                             </>,
                             <>
-                              <strong className="text-white font-semibold">
+                              <strong className="text-[#111111] font-semibold">
                                 Direct retail service
                               </strong>
                               , textile consultation, and daily ops in{' '}
-                              <strong className="text-white font-semibold">
+                              <strong className="text-[#111111] font-semibold">
                                 downtown Madrid
                               </strong>
                               .
@@ -1148,21 +1148,21 @@ export function AboutView() {
                         ) : (
                           t(
                             <>
-                              <strong className="text-white font-semibold">
+                              <strong className="text-[#111111] font-semibold">
                                 Patronaje propio
                               </strong>
                               , intervención textil y producción{' '}
-                              <strong className="text-white font-semibold">
+                              <strong className="text-[#111111] font-semibold">
                                 1 of 1 y custom
                               </strong>
                               .
                             </>,
                             <>
-                              <strong className="text-white font-semibold">
+                              <strong className="text-[#111111] font-semibold">
                                 In-house patterns
                               </strong>
                               , textile intervention, and{' '}
-                              <strong className="text-white font-semibold">
+                              <strong className="text-[#111111] font-semibold">
                                 1 of 1 &amp; custom
                               </strong>{' '}
                               runs.
@@ -1175,44 +1175,44 @@ export function AboutView() {
                 </div>
               </div>
 
-              {/* Education Container — Inverted Pure White + Black Header */}
+              {/* Education Container — Warm Paper + Charcoal Header */}
               <div
                 data-surface="light"
-                className={`lg:col-span-7 border border-white bg-white text-black flex-col ${
+                className={`lg:col-span-7 border border-[#111111]/30 bg-[#FAF8F4] text-[#111111] flex-col ${
                   mobileTab === 'educacion' ? 'flex' : 'hidden lg:flex'
                 }`}
               >
-                <div className="px-6 py-4 border-b border-black bg-black text-white flex items-center justify-between gap-2.5">
+                <div className="px-6 py-4 border-b border-[#111111] bg-[#181818] text-[#FAF8F4] flex items-center justify-between gap-2.5">
                   <div className="inline-flex items-center gap-2.5">
-                    <MaterialSymbol name="school" className="w-4 h-4 text-white shrink-0" />
-                    <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-white">
+                    <MaterialSymbol name="school" className="w-4 h-4 text-[#FAF8F4] shrink-0" />
+                    <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#FAF8F4]">
                       {t('Educación', 'Education')}
                     </h3>
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-300">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-stone-400">
                     {t('Formación académica', 'Academic training')}
                   </span>
                 </div>
 
-                <div className="divide-y divide-black flex-1">
+                <div className="divide-y divide-[#111111]/20 flex-1">
                   {EDUCATION_ITEMS.map((edu) => (
                     <article
                       key={edu.id}
                       data-interactive="true"
-                      className="group relative grid grid-cols-1 sm:grid-cols-12 transition-colors duration-200 hover:bg-neutral-50"
+                      className="group relative grid grid-cols-1 sm:grid-cols-12 transition-colors duration-200 hover:bg-[#F4F1EA]"
                     >
                       <div className="uw-seam-bar absolute bottom-0 inset-x-0 h-[3px] bg-[#E60000]" />
-                      <div className="sm:col-span-4 px-5 py-5 border-b sm:border-b-0 sm:border-r border-black/20 bg-neutral-100/80 flex sm:flex-col justify-between items-baseline sm:items-start gap-2">
-                        <strong className="font-mono text-xs font-bold uppercase tracking-wider text-black tabular-nums leading-snug">
+                      <div className="sm:col-span-4 px-5 py-5 border-b sm:border-b-0 sm:border-r border-[#111111]/15 bg-[#EAE5DA]/55 flex sm:flex-col justify-between items-baseline sm:items-start gap-2">
+                        <strong className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111] tabular-nums leading-snug">
                           {t(edu.periodEs, edu.periodEn)}
                         </strong>
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-600">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-stone-600">
                           {t(edu.levelEs, edu.levelEn)}
                         </span>
                       </div>
 
                       <div className="sm:col-span-8 px-6 py-5 space-y-1.5">
-                        <h4 className="font-display uppercase text-lg sm:text-xl text-black tracking-tight transition-transform duration-200 group-hover:translate-x-1.5">
+                        <h4 className="font-display uppercase text-lg sm:text-xl text-[#111111] tracking-tight transition-transform duration-200 group-hover:translate-x-1.5">
                           {edu.institution}
                         </h4>
                         <p className="font-mono text-xs uppercase tracking-wide text-[#E60000]">
@@ -1220,26 +1220,26 @@ export function AboutView() {
                             {t(edu.degreeEs, edu.degreeEn)}
                           </strong>
                         </p>
-                        <p className="pt-0.5 text-sm leading-relaxed text-neutral-800">
+                        <p className="pt-0.5 text-sm leading-relaxed text-stone-700">
                           {edu.institution === 'Vélez Per' &&
                             t(
                               <>
                                 Técnicas de{' '}
-                                <strong className="text-black font-semibold">
+                                <strong className="text-[#111111] font-semibold">
                                   alta costura
                                 </strong>
                                 ,{' '}
-                                <strong className="text-black font-semibold">
+                                <strong className="text-[#111111] font-semibold">
                                   tejidos técnicos
                                 </strong>{' '}
                                 y acabados a mano.
                               </>,
                               <>
-                                <strong className="text-black font-semibold">
+                                <strong className="text-[#111111] font-semibold">
                                   Haute couture
                                 </strong>{' '}
                                 methods,{' '}
-                                <strong className="text-black font-semibold">
+                                <strong className="text-[#111111] font-semibold">
                                   textile science
                                 </strong>
                                 , and hand finishing.
@@ -1248,21 +1248,21 @@ export function AboutView() {
                           {edu.institution === 'CampusFP' &&
                             t(
                               <>
-                                <strong className="text-black font-semibold">
+                                <strong className="text-[#111111] font-semibold">
                                   Patronaje industrial
                                 </strong>{' '}
                                 en textil y piel, ajuste y{' '}
-                                <strong className="text-black font-semibold">
+                                <strong className="text-[#111111] font-semibold">
                                   escalado de tallas
                                 </strong>
                                 .
                               </>,
                               <>
-                                <strong className="text-black font-semibold">
+                                <strong className="text-[#111111] font-semibold">
                                   Industrial patternmaking
                                 </strong>{' '}
                                 in textile &amp; leather, fitting, and{' '}
-                                <strong className="text-black font-semibold">
+                                <strong className="text-[#111111] font-semibold">
                                   size grading
                                 </strong>
                                 .
@@ -1272,19 +1272,19 @@ export function AboutView() {
                             t(
                               <>
                                 Base en{' '}
-                                <strong className="text-black font-semibold">
+                                <strong className="text-[#111111] font-semibold">
                                   artes plásticas
                                 </strong>
                                 , dibujo y{' '}
-                                <strong className="text-black font-semibold">volumen</strong>.
+                                <strong className="text-[#111111] font-semibold">volumen</strong>.
                               </>,
                               <>
                                 Foundations in{' '}
-                                <strong className="text-black font-semibold">
+                                <strong className="text-[#111111] font-semibold">
                                   fine arts
                                 </strong>
                                 , drawing, and{' '}
-                                <strong className="text-black font-semibold">volume</strong>.
+                                <strong className="text-[#111111] font-semibold">volume</strong>.
                               </>
                             )}
                         </p>
@@ -1295,30 +1295,30 @@ export function AboutView() {
               </div>
             </div>
 
-            <StitchRuleDivider surface="dark" />
+            <StitchRuleDivider surface="light" />
 
             {/* Soft Skills 4-column hairline grid */}
-            <div className="border border-white/25 bg-black">
-              <div className="px-6 py-3.5 border-b border-white/25 bg-neutral-950 flex items-center justify-between gap-4">
-                <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-white">
+            <div className="border border-[#111111]/25 bg-[#FAF8F4]">
+              <div className="px-6 py-3.5 border-b border-[#111111]/20 bg-[#EAE5DA] flex items-center justify-between gap-4">
+                <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#111111]">
                   Soft Skills
                 </h3>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-stone-600">
                   {t('Metodología y trato en taller', 'Atelier methodology & workflow')}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-white/20 gap-[1px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-[#111111]/15 gap-[1px]">
                 {SOFT_SKILLS.map((soft) => (
                   <div
                     key={soft.titleEs}
                     data-interactive="true"
-                    className="group bg-black p-6 space-y-2.5 transition-colors duration-200 hover:bg-white hover:text-black"
+                    className="group bg-[#FAF8F4] p-6 space-y-2.5 transition-colors duration-200 hover:bg-[#EAE5DA]/65"
                   >
                     <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#E60000]">
                       {t(soft.titleEs, soft.titleEn)}
                     </h4>
-                    <p className="text-xs sm:text-sm leading-relaxed text-neutral-300 group-hover:text-neutral-800 transition-colors duration-200">
+                    <p className="text-xs sm:text-sm leading-relaxed text-stone-700">
                       {t(soft.nodeEs, soft.nodeEn)}
                     </p>
                   </div>
@@ -1329,23 +1329,23 @@ export function AboutView() {
         </div>
 
         {/* Lower brutalist 1px-divided vertical social & atelier contact grid */}
-        <div className="border-t border-white/25 grid grid-cols-2 lg:grid-cols-12 divide-x divide-white/25">
+        <div className="bg-[#EAE5DA] border-t border-[#111111]/25 grid grid-cols-2 lg:grid-cols-12 divide-x divide-[#111111]/20">
           {/* Vertical rotated INSTAGRAM column */}
           <a
             href="https://www.instagram.com/urban_westt"
             target="_blank"
             rel="noopener noreferrer"
-            className="lg:col-span-3 group relative min-h-[250px] sm:min-h-[290px] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 border-white/25 hover:bg-[#E60000] transition-colors duration-200"
+            className="lg:col-span-3 group relative min-h-[250px] sm:min-h-[290px] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 border-[#111111]/20 hover:bg-[#181818] transition-colors duration-200"
           >
-            <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 group-hover:text-white">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-stone-600 group-hover:text-[#E60000]">
               @urban_westt
             </span>
             <div className="flex-1 flex items-center justify-center py-4">
-              <span className="font-display uppercase text-2xl sm:text-3xl lg:text-4xl tracking-[-0.02em] text-white [writing-mode:vertical-rl] rotate-180 leading-none select-none">
+              <span className="font-display uppercase text-2xl sm:text-3xl lg:text-4xl tracking-[-0.02em] text-[#111111] group-hover:text-[#FAF8F4] [writing-mode:vertical-rl] rotate-180 leading-none select-none transition-colors duration-200">
                 INSTAGRAM
               </span>
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 group-hover:text-white">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-stone-600 group-hover:text-stone-300">
               {t('Abrir perfil', 'Open profile')}
             </span>
           </a>
@@ -1355,34 +1355,34 @@ export function AboutView() {
             href="https://www.tiktok.com/@urban_westt"
             target="_blank"
             rel="noopener noreferrer"
-            className="lg:col-span-3 group relative min-h-[250px] sm:min-h-[290px] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 border-white/25 hover:bg-[#E60000] transition-colors duration-200"
+            className="lg:col-span-3 group relative min-h-[250px] sm:min-h-[290px] p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 border-[#111111]/20 hover:bg-[#181818] transition-colors duration-200"
           >
-            <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 group-hover:text-white">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-stone-600 group-hover:text-[#E60000]">
               @urban_westt
             </span>
             <div className="flex-1 flex items-center justify-center py-4">
-              <span className="font-display uppercase text-2xl sm:text-3xl lg:text-4xl tracking-[-0.02em] text-white [writing-mode:vertical-rl] rotate-180 leading-none select-none">
+              <span className="font-display uppercase text-2xl sm:text-3xl lg:text-4xl tracking-[-0.02em] text-[#111111] group-hover:text-[#FAF8F4] [writing-mode:vertical-rl] rotate-180 leading-none select-none transition-colors duration-200">
                 TIKTOK
               </span>
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400 group-hover:text-white">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-stone-600 group-hover:text-stone-300">
               {t('Ver proceso', 'Watch process')}
             </span>
           </a>
 
           {/* Clean CONTACTO column */}
-          <div className="col-span-2 sm:col-span-1 lg:col-span-3 p-6 sm:p-8 flex flex-col justify-between gap-6 border-b sm:border-b-0 border-white/25 font-mono text-xs">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-3 p-6 sm:p-8 flex flex-col justify-between gap-6 border-b sm:border-b-0 border-[#111111]/20 font-mono text-xs">
             <h3 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E60000]">
               {t('Contacto', 'Contact')}
             </h3>
             <div className="space-y-4">
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-neutral-500">
+                <p className="text-[10px] uppercase tracking-wider text-stone-500">
                   {t('Email taller', 'Atelier email')}
                 </p>
                 <a
                   href="mailto:urbanwesttcomunity@gmail.com"
-                  className="mt-1 w-full min-h-[36px] py-1.5 px-2 -mx-2 inline-flex items-center text-white hover:text-[#E60000] hover:bg-white/5 cursor-pointer transition-colors duration-150 break-all"
+                  className="mt-1 w-full min-h-[36px] py-1.5 px-2 -mx-2 inline-flex items-center text-[#111111] hover:text-[#E60000] hover:bg-[#FAF8F4]/70 cursor-pointer transition-colors duration-150 break-all"
                 >
                   <span className="pointer-events-none">
                     urbanwesttcomunity@gmail.com
@@ -1390,23 +1390,23 @@ export function AboutView() {
                 </a>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-neutral-500">
+                <p className="text-[10px] uppercase tracking-wider text-stone-500">
                   LinkedIn
                 </p>
                 <a
                   href="https://www.linkedin.com/in/alba-romero-moral-257045144/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 w-full min-h-[36px] py-1.5 px-2 -mx-2 inline-flex items-center text-white hover:text-[#E60000] hover:bg-white/5 cursor-pointer transition-colors duration-150"
+                  className="mt-1 w-full min-h-[36px] py-1.5 px-2 -mx-2 inline-flex items-center text-[#111111] hover:text-[#E60000] hover:bg-[#FAF8F4]/70 cursor-pointer transition-colors duration-150"
                 >
                   <span className="pointer-events-none">Alba Romero Moral</span>
                 </a>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-neutral-500">
+                <p className="text-[10px] uppercase tracking-wider text-stone-500">
                   {t('Ubicación', 'Location')}
                 </p>
-                <p className="mt-1 text-neutral-300">
+                <p className="mt-1 text-stone-700">
                   {t('Madrid, España', 'Madrid, Spain')}
                 </p>
               </div>
@@ -1419,36 +1419,36 @@ export function AboutView() {
               {t('Horario', 'Hours')}
             </h3>
             <div className="space-y-3.5">
-              <div className="flex items-baseline justify-between gap-3 border-b border-white/15 pb-2">
-                <span className="text-neutral-400 uppercase">
+              <div className="flex items-baseline justify-between gap-3 border-b border-[#111111]/15 pb-2">
+                <span className="text-stone-600 uppercase">
                   {t('Lun - Vie', 'Mon - Fri')}
                 </span>
-                <span className="text-white tabular-nums">10:00 - 19:00</span>
+                <span className="text-[#111111] font-semibold tabular-nums">10:00 - 19:00</span>
               </div>
-              <div className="flex items-baseline justify-between gap-3 border-b border-white/15 pb-2">
-                <span className="text-neutral-400 uppercase">
+              <div className="flex items-baseline justify-between gap-3 border-b border-[#111111]/15 pb-2">
+                <span className="text-stone-600 uppercase">
                   {t('Sábados', 'Saturdays')}
                 </span>
-                <span className="text-white">
+                <span className="text-[#111111] font-semibold">
                   {t('Cita previa', 'By appointment')}
                 </span>
               </div>
               <div className="flex items-baseline justify-between gap-3">
-                <span className="text-neutral-400 uppercase">
+                <span className="text-stone-600 uppercase">
                   {t('Domingos', 'Sundays')}
                 </span>
-                <span className="text-neutral-500">
+                <span className="text-stone-500">
                   {t('Cerrado', 'Closed')}
                 </span>
               </div>
-              <p className="pt-1 text-[11px] text-neutral-400 leading-relaxed">
+              <p className="pt-1 text-[11px] text-stone-600 leading-relaxed">
                 {t(
                   <>
-                    <strong className="text-white">Pedidos custom</strong> y pruebas en
+                    <strong className="text-[#111111]">Pedidos custom</strong> y pruebas en
                     taller con cita por email.
                   </>,
                   <>
-                    <strong className="text-white">Custom orders</strong> &amp; studio
+                    <strong className="text-[#111111]">Custom orders</strong> &amp; studio
                     fittings booked via email.
                   </>
                 )}

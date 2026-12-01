@@ -58,7 +58,7 @@ export class NeedleEngine {
 
   private isInteractive = false;
   private isPressed = false;
-  private isLightSurface = false;
+  private isLightSurface = true;
 
   private hoverBlend = 0;
   private clickBlend = 0;
