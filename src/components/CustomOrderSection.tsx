@@ -1152,106 +1152,109 @@ export function CustomOrderSection() {
           </div>
 
           {/* ========================================================================= */}
-          {/* Right column: Ultra-Minimalist Workshop Ticket (Fixed Size, No Scroll)    */}
+          {/* Right column: Responsive Workshop Ticket (Zero Scroll, Balanced Fit)      */}
           {/* ========================================================================= */}
-          <div className="lg:col-span-5 px-5 sm:px-8 lg:px-10 py-10 sm:py-12 lg:py-16 bg-[#EAE5DA]">
-            <div className="mx-auto w-full max-w-[380px] lg:sticky lg:top-20">
-              {/* Fixed-height, overflow-hidden brutalist receipt block structured with strict CSS Grid */}
+          <div className="lg:col-span-5 px-3 sm:px-6 md:px-10 lg:px-6 xl:px-10 2xl:px-14 py-6 sm:py-10 lg:py-14 xl:py-16 bg-[#EAE5DA]">
+            <div className="mx-auto w-full sm:max-w-[480px] md:max-w-[560px] lg:max-w-[460px] xl:max-w-[540px] 2xl:max-w-[620px] lg:sticky lg:top-24">
+              {/* Zero-scroll, overflow-hidden brutalist receipt block structured with strict responsive CSS Grid */}
               <div
                 aria-label={t('Resumen del pedido en formato ticket', 'Order summary receipt ticket')}
-                className="w-full h-[468px] overflow-hidden bg-[#FFFDF9] text-[#111111] border border-[#111111]/80 shadow-[4px_4px_0px_rgba(17,17,17,0.14)] font-mono grid grid-rows-[auto_1fr_auto] select-none"
+                className="w-full overflow-hidden bg-[#FFFDF9] text-[#111111] border border-[#111111]/80 shadow-[4px_4px_0px_rgba(17,17,17,0.14)] font-mono grid grid-rows-[auto_auto_auto] select-none"
               >
-                {/* ROW 1: Top SVG dotted perforation border + Strict CSS Grid Header */}
+                {/* ROW 1: Top SVG dotted perforation border (non-stretching pattern) + Header */}
                 <div className="bg-[#FFFDF9] overflow-hidden">
-                  <svg
-                    viewBox="0 0 380 10"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className="block w-full h-[10px]"
-                  >
-                    <rect x="0" y="0" width="380" height="10" fill="#F4F1EA" />
-                    <line
-                      x1="8"
-                      y1="5"
-                      x2="372"
-                      y2="5"
-                      stroke="#111111"
-                      strokeWidth="3"
-                      strokeDasharray="1 8"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  <div aria-hidden="true" className="bg-[#F4F1EA] px-2">
+                    <svg className="block w-full h-[10px]">
+                      <defs>
+                        <pattern
+                          id="uw-ticket-perf-top"
+                          width="10"
+                          height="10"
+                          patternUnits="userSpaceOnUse"
+                        >
+                          <circle cx="5" cy="5" r="1.5" fill="#111111" />
+                        </pattern>
+                      </defs>
+                      <rect
+                        width="100%"
+                        height="10"
+                        fill="url(#uw-ticket-perf-top)"
+                      />
+                    </svg>
+                  </div>
 
-                  <div className="px-5 pt-2.5 pb-2 grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1">
-                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-black truncate">
+                  <div className="px-3.5 sm:px-5 xl:px-6 2xl:px-7 pt-3 pb-2.5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5 sm:gap-x-3 gap-y-1">
+                    <span className="text-xs xl:text-sm 2xl:text-[15px] font-bold uppercase tracking-[0.18em] text-[#111111] truncate">
                       URBAN_WESTT
                     </span>
-                    <span className="bg-[#E60000] text-white text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 tabular-nums justify-self-end">
+                    <span className="bg-[#E60000] text-white text-[9.5px] sm:text-[10px] xl:text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 tabular-nums justify-self-end shrink-0">
                       {submittedResult
                         ? submittedResult.result.referenceCode
                         : t('TICKET', 'TICKET')}
                     </span>
 
-                    <span className="text-[10px] uppercase tracking-wider text-neutral-500 truncate">
+                    <span className="text-[9.5px] sm:text-[10.5px] xl:text-[11px] uppercase tracking-wider text-stone-500 truncate">
                       {t('RESUMEN DE PEDIDO // MADRID', 'ORDER SUMMARY // MADRID')}
                     </span>
-                    <span className="text-[10px] uppercase tracking-wider text-neutral-500 tabular-nums justify-self-end">
+                    <span className="text-[9.5px] sm:text-[10.5px] xl:text-[11px] uppercase tracking-wider text-stone-500 tabular-nums justify-self-end shrink-0">
                       {new Date().toLocaleDateString(
                         lang === 'en' ? 'en-GB' : 'es-ES'
                       )}
                     </span>
                   </div>
 
-                  {/* SVG Dotted Horizontal Rule */}
-                  <svg
-                    viewBox="0 0 380 4"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className="block w-full h-[4px]"
-                  >
-                    <line
-                      x1="12"
-                      y1="2"
-                      x2="368"
-                      y2="2"
-                      stroke="#000000"
-                      strokeWidth="1.5"
-                      strokeDasharray="2 5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  {/* Non-stretching SVG Dotted Horizontal Rule */}
+                  <div aria-hidden="true" className="px-3.5 sm:px-5 xl:px-6 2xl:px-7">
+                    <svg className="block w-full h-[4px]">
+                      <defs>
+                        <pattern
+                          id="uw-ticket-rule-top"
+                          width="7"
+                          height="4"
+                          patternUnits="userSpaceOnUse"
+                        >
+                          <circle cx="2" cy="2" r="0.9" fill="#111111" />
+                        </pattern>
+                      </defs>
+                      <rect
+                        width="100%"
+                        height="4"
+                        fill="url(#uw-ticket-rule-top)"
+                      />
+                    </svg>
+                  </div>
                 </div>
 
-                {/* ROW 2: Strict CSS Grid Monospace Data Matrix (Fixed Tracks, Zero Scroll, Overflow Hidden) */}
-                <div className="px-5 py-1.5 overflow-hidden grid grid-rows-[44px_1fr] gap-1">
+                {/* ROW 2: Strict CSS Grid Monospace Data Matrix (Fluid Responsive Rhythm, Zero Scroll) */}
+                <div className="px-3.5 sm:px-5 xl:px-6 2xl:px-7 py-2.5 sm:py-3 xl:py-4 2xl:py-5 overflow-hidden grid grid-rows-[auto_auto] gap-2 sm:gap-2.5 xl:gap-3">
                   {/* Top 2-column primary garment & size grid */}
-                  <div className="grid grid-cols-[1fr_92px] border border-[#111111]/60 bg-[#F4F1EA] divide-x divide-[#111111]/50 overflow-hidden">
-                    <div className="px-2.5 py-1 grid grid-rows-[auto_1fr] items-center overflow-hidden">
-                      <span className="text-[9px] uppercase tracking-widest text-neutral-500 truncate">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] border border-[#111111]/60 bg-[#F4F1EA] divide-x divide-[#111111]/45 overflow-hidden">
+                    <div className="px-2.5 sm:px-3 xl:px-3.5 py-1.5 sm:py-2 xl:py-2.5 grid grid-rows-[auto_auto] gap-0.5 overflow-hidden">
+                      <span className="text-[9px] xl:text-[10px] uppercase tracking-widest text-stone-500 truncate">
                         {t('PRENDA BASE', 'BASE GARMENT')}
                       </span>
-                      <strong className="text-xs font-bold uppercase text-black truncate">
+                      <strong className="text-[11px] sm:text-xs xl:text-[13px] 2xl:text-sm font-bold uppercase text-[#111111] truncate">
                         {localizeGarment(activeData.baseGarment)}
                       </strong>
                     </div>
-                    <div className="px-2.5 py-1 grid grid-rows-[auto_1fr] items-center text-right overflow-hidden">
-                      <span className="text-[9px] uppercase tracking-widest text-neutral-500 truncate">
+                    <div className="min-w-[68px] sm:min-w-[96px] xl:min-w-[116px] px-2.5 sm:px-3 xl:px-3.5 py-1.5 sm:py-2 xl:py-2.5 grid grid-rows-[auto_auto] gap-0.5 text-right overflow-hidden">
+                      <span className="text-[9px] xl:text-[10px] uppercase tracking-widest text-stone-500 truncate">
                         {t('TALLA', 'SIZE')}
                       </span>
-                      <strong className="text-xs font-bold uppercase text-black tabular-nums truncate">
+                      <strong className="text-[11px] sm:text-xs xl:text-[13px] 2xl:text-sm font-bold uppercase text-[#111111] tabular-nums truncate">
                         {localizeSize(activeData.size)}
                       </strong>
                     </div>
                   </div>
 
                   {/* Strict 7-row CSS Grid key/value alignment matrix */}
-                  <dl className="grid grid-rows-7 divide-y divide-dotted divide-black/25 text-[11px] overflow-hidden">
-                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                  <dl className="grid grid-rows-7 divide-y divide-dotted divide-[#111111]/25 text-[10px] sm:text-[11px] xl:text-xs 2xl:text-[13px] overflow-hidden">
+                    <div className="py-2 sm:py-2 xl:py-2.5 2xl:py-3 grid grid-cols-[minmax(72px,auto)_minmax(0,1fr)] sm:grid-cols-[108px_minmax(0,1fr)] xl:grid-cols-[124px_minmax(0,1fr)] items-center gap-2 sm:gap-3 overflow-hidden">
                       <dt
                         className={`uppercase tracking-wider truncate ${
                           visibleInterventionsError
                             ? 'text-[#E60000] font-bold'
-                            : 'text-neutral-500'
+                            : 'text-stone-500'
                         }`}
                       >
                         {visibleInterventionsError ? '! ' : ''}
@@ -1268,12 +1271,12 @@ export function CustomOrderSection() {
                       </dd>
                     </div>
 
-                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                    <div className="py-2 sm:py-2 xl:py-2.5 2xl:py-3 grid grid-cols-[minmax(72px,auto)_minmax(0,1fr)] sm:grid-cols-[108px_minmax(0,1fr)] xl:grid-cols-[124px_minmax(0,1fr)] items-center gap-2 sm:gap-3 overflow-hidden">
                       <dt
                         className={`uppercase tracking-wider truncate ${
                           visibleNameError
                             ? 'text-[#E60000] font-bold'
-                            : 'text-neutral-500'
+                            : 'text-stone-500'
                         }`}
                       >
                         {visibleNameError ? '! ' : ''}
@@ -1281,7 +1284,7 @@ export function CustomOrderSection() {
                       </dt>
                       <dd
                         className={`text-right font-semibold truncate ${
-                          visibleNameError ? 'text-[#E60000]' : 'text-black'
+                          visibleNameError ? 'text-[#E60000]' : 'text-[#111111]'
                         }`}
                       >
                         {activeData.fullName.trim() ||
@@ -1289,12 +1292,12 @@ export function CustomOrderSection() {
                       </dd>
                     </div>
 
-                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                    <div className="py-2 sm:py-2 xl:py-2.5 2xl:py-3 grid grid-cols-[minmax(72px,auto)_minmax(0,1fr)] sm:grid-cols-[108px_minmax(0,1fr)] xl:grid-cols-[124px_minmax(0,1fr)] items-center gap-2 sm:gap-3 overflow-hidden">
                       <dt
                         className={`uppercase tracking-wider truncate ${
                           visibleEmailError
                             ? 'text-[#E60000] font-bold'
-                            : 'text-neutral-500'
+                            : 'text-stone-500'
                         }`}
                       >
                         {visibleEmailError ? '! ' : ''}EMAIL
@@ -1303,7 +1306,7 @@ export function CustomOrderSection() {
                         className={`text-right truncate ${
                           visibleEmailError
                             ? 'text-[#E60000] font-semibold'
-                            : 'text-black'
+                            : 'text-[#111111]'
                         }`}
                       >
                         {activeData.email.trim() ||
@@ -1311,21 +1314,21 @@ export function CustomOrderSection() {
                       </dd>
                     </div>
 
-                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
-                      <dt className="uppercase tracking-wider text-neutral-500 truncate">
+                    <div className="py-2 sm:py-2 xl:py-2.5 2xl:py-3 grid grid-cols-[minmax(72px,auto)_minmax(0,1fr)] sm:grid-cols-[108px_minmax(0,1fr)] xl:grid-cols-[124px_minmax(0,1fr)] items-center gap-2 sm:gap-3 overflow-hidden">
+                      <dt className="uppercase tracking-wider text-stone-500 truncate">
                         INSTAGRAM
                       </dt>
-                      <dd className="text-right text-black truncate">
+                      <dd className="text-right text-[#111111] truncate">
                         {activeData.instagram.trim() || '—'}
                       </dd>
                     </div>
 
-                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                    <div className="py-2 sm:py-2 xl:py-2.5 2xl:py-3 grid grid-cols-[minmax(72px,auto)_minmax(0,1fr)] sm:grid-cols-[108px_minmax(0,1fr)] xl:grid-cols-[124px_minmax(0,1fr)] items-center gap-2 sm:gap-3 overflow-hidden">
                       <dt
                         className={`uppercase tracking-wider truncate ${
                           visibleAddressError
                             ? 'text-[#E60000] font-bold'
-                            : 'text-neutral-500'
+                            : 'text-stone-500'
                         }`}
                       >
                         {visibleAddressError ? '! ' : ''}
@@ -1335,7 +1338,7 @@ export function CustomOrderSection() {
                         className={`text-right truncate ${
                           visibleAddressError
                             ? 'text-[#E60000] font-semibold'
-                            : 'text-black'
+                            : 'text-[#111111]'
                         }`}
                       >
                         {activeData.shippingAddress.trim() ||
@@ -1343,12 +1346,12 @@ export function CustomOrderSection() {
                       </dd>
                     </div>
 
-                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                    <div className="py-2 sm:py-2 xl:py-2.5 2xl:py-3 grid grid-cols-[minmax(72px,auto)_minmax(0,1fr)] sm:grid-cols-[108px_minmax(0,1fr)] xl:grid-cols-[124px_minmax(0,1fr)] items-center gap-2 sm:gap-3 overflow-hidden">
                       <dt
                         className={`uppercase tracking-wider truncate ${
                           visibleRefUrlError
                             ? 'text-[#E60000] font-bold'
-                            : 'text-neutral-500'
+                            : 'text-stone-500'
                         }`}
                       >
                         {visibleRefUrlError ? '! ' : ''}
@@ -1356,7 +1359,7 @@ export function CustomOrderSection() {
                       </dt>
                       <dd
                         className={`text-right tabular-nums truncate ${
-                          visibleRefUrlError ? 'text-[#E60000] font-semibold' : 'text-black'
+                          visibleRefUrlError ? 'text-[#E60000] font-semibold' : 'text-[#111111]'
                         }`}
                       >
                         {activeData.referencePhotos.length}/{MAX_PHOTOS}{' '}
@@ -1365,12 +1368,12 @@ export function CustomOrderSection() {
                       </dd>
                     </div>
 
-                    <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2 overflow-hidden">
+                    <div className="py-2 sm:py-2 xl:py-2.5 2xl:py-3 grid grid-cols-[minmax(72px,auto)_minmax(0,1fr)] sm:grid-cols-[108px_minmax(0,1fr)] xl:grid-cols-[124px_minmax(0,1fr)] items-center gap-2 sm:gap-3 overflow-hidden">
                       <dt
                         className={`uppercase tracking-wider truncate ${
                           visibleDescriptionError
                             ? 'text-[#E60000] font-bold'
-                            : 'text-neutral-500'
+                            : 'text-stone-500'
                         }`}
                       >
                         {visibleDescriptionError ? '! ' : ''}
@@ -1380,7 +1383,7 @@ export function CustomOrderSection() {
                         className={`text-right truncate ${
                           visibleDescriptionError
                             ? 'text-[#E60000] font-semibold'
-                            : 'text-black'
+                            : 'text-[#111111]'
                         }`}
                       >
                         {activeData.description.trim() ||
@@ -1390,48 +1393,55 @@ export function CustomOrderSection() {
                   </dl>
                 </div>
 
-                {/* ROW 3: Bottom Receipt Totals Grid + Barcode + SVG Dotted Border */}
+                {/* ROW 3: Bottom Receipt Totals Grid + Responsive Barcode + SVG Dotted Border */}
                 <div className="bg-[#F4F1EA] overflow-hidden">
-                  {/* SVG Dotted Horizontal Rule */}
-                  <svg
-                    viewBox="0 0 380 4"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className="block w-full h-[4px]"
-                  >
-                    <line
-                      x1="12"
-                      y1="2"
-                      x2="368"
-                      y2="2"
-                      stroke="#000000"
-                      strokeWidth="1.5"
-                      strokeDasharray="2 5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  {/* Non-stretching SVG Dotted Horizontal Rule */}
+                  <div aria-hidden="true" className="px-3.5 sm:px-5 xl:px-6 2xl:px-7">
+                    <svg className="block w-full h-[4px]">
+                      <defs>
+                        <pattern
+                          id="uw-ticket-rule-bottom"
+                          width="7"
+                          height="4"
+                          patternUnits="userSpaceOnUse"
+                        >
+                          <circle cx="2" cy="2" r="0.9" fill="#111111" />
+                        </pattern>
+                      </defs>
+                      <rect
+                        width="100%"
+                        height="4"
+                        fill="url(#uw-ticket-rule-bottom)"
+                      />
+                    </svg>
+                  </div>
 
-                  <div className="px-5 py-2 grid grid-rows-[auto_auto] gap-2">
-                    <div className="grid grid-cols-2 items-center gap-2 text-[10px] uppercase tracking-wider tabular-nums border-b border-black/15 pb-1.5">
-                      <span className="text-neutral-500 truncate">
-                        {t('PLAZO:', 'LEAD TIME:')}{' '}
-                        <strong className="text-black">
+                  <div className="px-3.5 sm:px-5 xl:px-6 2xl:px-7 py-2.5 sm:py-3 xl:py-3.5 grid grid-rows-[auto_auto] gap-2.5">
+                    <div className="grid grid-cols-2 items-start sm:items-center lg:items-start xl:items-center gap-2.5 sm:gap-3 text-[9.5px] sm:text-[10.5px] xl:text-[11px] 2xl:text-xs uppercase tracking-wider tabular-nums border-b border-[#111111]/15 pb-2">
+                      <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:items-baseline lg:items-start xl:items-baseline sm:gap-1.5 lg:gap-0.5 xl:gap-1.5 min-w-0">
+                        <span className="text-stone-500 shrink-0">
+                          {t('PLAZO:', 'LEAD TIME:')}
+                        </span>
+                        <strong className="text-[#111111] truncate">
                           {t('2-4 SEMANAS', '2-4 WEEKS')}
                         </strong>
-                      </span>
-                      <span className="text-neutral-500 text-right truncate">
-                        {t('TOTAL:', 'TOTAL:')}{' '}
-                        <strong className="text-[#E60000] font-bold">
+                      </div>
+                      <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row sm:items-baseline lg:items-end xl:items-baseline sm:justify-end sm:gap-1.5 lg:gap-0.5 xl:gap-1.5 text-right min-w-0">
+                        <span className="text-stone-500 shrink-0">
+                          {t('TOTAL:', 'TOTAL:')}
+                        </span>
+                        <strong className="text-[#E60000] font-bold truncate">
                           {t('A MEDIDA', 'CUSTOM QUOTE')}
                         </strong>
-                      </span>
+                      </div>
                     </div>
 
-                    <div className="grid grid-cols-[1fr_auto] items-center gap-3">
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
                       <svg
                         viewBox="0 0 200 18"
+                        preserveAspectRatio="none"
                         aria-hidden="true"
-                        className="w-40 h-4 text-black"
+                        className="w-full max-w-[130px] sm:max-w-[190px] lg:max-w-[165px] xl:max-w-[230px] 2xl:max-w-[270px] h-4 xl:h-[18px] 2xl:h-5 text-[#111111]"
                       >
                         <g fill="currentColor">
                           <rect x="0" y="0" width="3" height="18" />
@@ -1472,7 +1482,7 @@ export function CustomOrderSection() {
                           <rect x="197" y="0" width="3" height="18" />
                         </g>
                       </svg>
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-black tabular-nums truncate">
+                      <span className="text-[9.5px] sm:text-[10px] xl:text-[11px] 2xl:text-xs font-bold uppercase tracking-widest text-[#111111] tabular-nums shrink-0">
                         *
                         {submittedResult
                           ? submittedResult.result.referenceCode
@@ -1482,32 +1492,33 @@ export function CustomOrderSection() {
                     </div>
                   </div>
 
-                  {/* Bottom SVG dotted perforation border */}
-                  <svg
-                    viewBox="0 0 380 10"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className="block w-full h-[10px]"
-                  >
-                    <rect x="0" y="0" width="380" height="10" fill="#F4F1EA" />
-                    <line
-                      x1="8"
-                      y1="5"
-                      x2="372"
-                      y2="5"
-                      stroke="#111111"
-                      strokeWidth="3"
-                      strokeDasharray="1 8"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  {/* Bottom SVG dotted perforation border (non-stretching pattern) */}
+                  <div aria-hidden="true" className="bg-[#F4F1EA] px-2">
+                    <svg className="block w-full h-[10px]">
+                      <defs>
+                        <pattern
+                          id="uw-ticket-perf-bottom"
+                          width="10"
+                          height="10"
+                          patternUnits="userSpaceOnUse"
+                        >
+                          <circle cx="5" cy="5" r="1.5" fill="#111111" />
+                        </pattern>
+                      </defs>
+                      <rect
+                        width="100%"
+                        height="10"
+                        fill="url(#uw-ticket-perf-bottom)"
+                      />
+                    </svg>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Mobile submit action placed AFTER the order summary so customers review before sending */}
             {!submittedResult && (
-              <div className="lg:hidden mt-6 space-y-3">
+              <div className="lg:hidden mx-auto w-full sm:max-w-[480px] md:max-w-[560px] mt-6 space-y-3">
                 <AnimatePresence initial={false}>
                   {errorMessage && hasVisibleErrors && (
                     <motion.p
@@ -1517,7 +1528,7 @@ export function CustomOrderSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      className="font-mono text-xs uppercase tracking-wider text-[#E60000] border border-[#E60000] px-4 py-3 bg-white"
+                      className="font-mono text-xs uppercase tracking-wider text-[#E60000] border border-[#E60000] px-4 py-3 bg-[#FFFDF9]"
                     >
                       {errorMessage}
                     </motion.p>
@@ -1528,7 +1539,7 @@ export function CustomOrderSection() {
                   type="submit"
                   form="custom-order-form"
                   disabled={isSubmitting}
-                  className="uw-btn-slide uw-btn-slide-red inline-flex items-center justify-center gap-2 w-full h-12 px-6 bg-black text-white font-mono text-xs font-bold uppercase tracking-wider border border-black hover:border-[#E60000] disabled:opacity-50 transition-colors duration-150 whitespace-nowrap"
+                  className="uw-btn-slide uw-btn-slide-red inline-flex items-center justify-center gap-2 w-full h-12 px-6 bg-[#111111] text-[#FAF8F4] font-mono text-xs font-bold uppercase tracking-wider border border-[#111111] hover:border-[#E60000] disabled:opacity-50 transition-colors duration-150 whitespace-nowrap"
                 >
                   <MaterialSymbol name="content_cut" className="w-4 h-4 shrink-0" />
                   <span>
