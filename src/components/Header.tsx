@@ -3,7 +3,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { BRAND_ASSETS } from '../data/catalog';
 import { AppView } from '../types';
 import { MaterialSymbol } from './MaterialSymbol';
-import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
   activeView: AppView;
@@ -122,7 +121,7 @@ export function Header({
           })}
         </nav>
 
-        {/* Zone 3: Language Switcher (ES | EN) + Bolsa + Install prompt + Mobile menu */}
+        {/* Zone 3: Language Switcher (ES | EN) + Bolsa + Mobile menu */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {/* Brutalist ES / EN Language Switcher — full-area clickable toggle & segment buttons */}
           <div
@@ -156,10 +155,6 @@ export function Header({
             >
               <span className="pointer-events-none">EN</span>
             </button>
-          </div>
-
-          <div className="hidden sm:flex">
-            <PWAInstallButton variant="header" />
           </div>
 
           <button
@@ -234,9 +229,6 @@ export function Header({
               </button>
             );
           })}
-          <div className="pt-3">
-            <PWAInstallButton variant="header" />
-          </div>
         </nav>
       )}
     </header>

@@ -2,7 +2,6 @@ import { useLanguage } from '../context/LanguageContext';
 import { BRAND_ASSETS } from '../data/catalog';
 import { AppView } from '../types';
 import { MaterialSymbol } from './MaterialSymbol';
-import { PWAInstallButton } from './PWAInstallButton';
 
 interface FooterProps {
   onNavigate: (view: AppView, sectionId?: string) => void;
@@ -65,9 +64,6 @@ export function Footer({ onNavigate }: FooterProps) {
                   </>
                 )}
               </p>
-            </div>
-            <div>
-              <PWAInstallButton variant="footer" />
             </div>
           </div>
 
